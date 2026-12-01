@@ -1,0 +1,48 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：弹簧振子与振动图像实验台</h2>
+<p class="sub" style="margin-bottom:8px">调振幅、质量和弹簧劲度系数，观察振动快慢怎样变化；右侧 x-t 图像随小球运动实时描绘，绿色描图点与小球严格同步。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的振幅 6 cm、质量 0.5 kg、劲度系数 8 N/m，连续播放至少两个完整往复。",
+  "keep": "三个滑块都不动，只观察小球、橙色虚线和右侧曲线。",
+  "watch": "小球到最高点时描图点是否也到波峰，回到平衡位置时描图点是否也穿过 x=0；橙色虚线是否始终水平。"
+ },
+ {
+  "task": "把振幅先调为 3 cm，从零开始观察；再调为 9 cm，同样从零开始观察。",
+  "keep": "质量仍为 0.5 kg、劲度系数仍为 8 N/m，只改变振幅。",
+  "watch": "曲线的最高点和最低点是否随振幅改变；一次完整往复所需时间是否几乎不变。"
+ },
+ {
+  "task": "把振幅调回 6 cm、劲度系数保持 8 N/m；质量先调为 0.5 kg，再调为 1.5 kg 对比。",
+  "keep": "振幅和劲度系数不变，只改变小球质量。",
+  "watch": "质量变大后小球是否来回得更慢，右侧曲线是否沿时间方向被拉长。"
+ },
+ {
+  "task": "保持振幅 6 cm、质量 0.5 kg；劲度系数先调为 6 N/m，再调为 24 N/m 对比。",
+  "keep": "振幅和质量不变，只改变弹簧劲度系数。",
+  "watch": "弹簧越硬，小球是否来回得越快，曲线相邻两个波峰的时间间隔是否变短。"
+ },
+ {
+  "task": "先调为质量 0.5 kg、劲度系数 8 N/m；再调为质量 2.0 kg、劲度系数 32 N/m。",
+  "keep": "振幅保持 6 cm；第二组把质量和劲度系数都调为原来的 4 倍。",
+  "watch": "两组的一次完整往复时间是否接近；想一想为什么只说“质量大就慢”还必须说明弹簧不变。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 360" role="img" aria-label="弹簧振子与振动图像同步实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="离开平衡位置的最大距离。改变后计时和图像重新开始。"><label><span>振幅 A</span><output id="oamp">6 cm</output></label><input id="inAmp" type="range" min="2" max="10" step="0.5" value="6"></div>
+<div class="ctl" data-tip="小球质量。只改变它，可定性观察质量对振动快慢的影响。改变后重新开始。"><label><span>小球质量 m</span><output id="omass">0.5 kg</output></label><input id="inMass" type="range" min="0.5" max="2" step="0.1" value="0.5"></div>
+<div class="ctl" data-tip="弹簧劲度系数。只改变它，可定性观察弹簧软硬对振动快慢的影响。改变后重新开始。"><label><span>劲度系数 k</span><output id="ok">8 N/m</output></label><input id="inK" type="range" min="4" max="32" step="1" value="8"></div>
+<div class="ctl" data-tip="暂停或继续振动；重置会让小球从平衡位置、向上运动的状态重新计时。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">蓝色虚线是平衡位置；向上为位移正方向。橙色虚线把小球当前高度与绿色描图点连接起来，用来检查“同一位移、同一纵坐标”。右侧前 8 s 从左向右描绘，画满后保持滚动时间窗，绿色点始终位于最新时刻。“一次全振动时间”是按理想弹簧振子模型计算的读数，用来比较快慢；为什么由质量和劲度系数决定，将在后续学习。竖直振子的平衡位置已经考虑重力影响。</p>
+</section>

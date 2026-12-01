@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：带电粒子加速与偏转实验台</h2>
+<p class="sub" style="margin-bottom:8px">调节粒子的入射速度、加速电压和偏转电压，观察它穿过加速区、偏转极板和荧光屏前漂移区的完整轨迹。偏转极板长度和间距固定为教材例题的 6.0 cm、2.0 cm；偏转电压为正是指上极板电势高于下极板。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择电子，把加速电压调为 0 V、入射速度调为 3.0×10⁷ m/s、偏转电压调为 +200 V，重置后完整观察一次。",
+  "keep": "偏转极板长度 6.0 cm、间距 2.0 cm 不变，只使用教材例题这组数据。",
+  "watch": "出射偏转位移是否约为 0.35 cm，偏转角是否约为 6.7°；轨迹在极板内弯曲、出极板后是否为直线。"
+ },
+ {
+  "task": "保持入射速度 3.0×10⁷ m/s、加速电压 0 V，分别把偏转电压调为 +100 V、+200 V、+300 V 并重新开始。",
+  "keep": "粒子种类、入射速度和加速电压不变，只改变偏转电压大小。",
+  "watch": "出射偏转位移和偏转角是否近似与偏转电压成正比；粒子向上偏转的方向是否不变。"
+ },
+ {
+  "task": "保持偏转电压 +200 V、加速电压 0 V，分别把入射速度调为 2.0×10⁷ m/s 和 4.0×10⁷ m/s 并重新开始。",
+  "keep": "粒子种类、偏转电压和加速电压不变，只改变入射速度。",
+  "watch": "速度增大后穿越时间、偏转位移和偏转角怎样变；能否看出它们约随 v₀² 成反比。"
+ },
+ {
+  "task": "保持入射速度 3.0×10⁷ m/s、加速电压 0 V、偏转电压 +200 V，先选电子，再切换为正电子并重新开始。",
+  "keep": "三个电压和速度参数不变，只改变电荷符号。",
+  "watch": "电子与正电子的偏转方向是否相反；在本实验台两者质量相同，偏转量大小是否相同。"
+ },
+ {
+  "task": "选择电子，保持入射速度 2.0×10⁷ m/s、偏转电压 +200 V，分别把加速电压调为 0 V 和 800 V 并重新开始。",
+  "keep": "入射速度、偏转电压和粒子种类不变，只改变加速电压。",
+  "watch": "进入偏转极板时的速度怎样变；加速电压增大后偏转位移、偏转角为什么变小。"
+ },
+ {
+  "task": "选择电子，把加速电压调为 0 V、入射速度调为 1.0×10⁷ m/s，再把偏转电压逐渐调到 +600 V，最后重新开始。",
+  "keep": "低入射速度和零加速电压不变，只增大偏转电压。",
+  "watch": "粒子是否还没出极板就打在上极板或下极板；此时出射读数为什么显示“无定义”而不是数值。"
+ }
+]
+</script>
+<div id="xp-race">
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="带电粒子加速与偏转交互模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="电子带负电，正电子带正电；两者质量相同。加速区会自动调整电场方向，使所选粒子向右加速。"><label><span>粒子</span><output id="oParticle">电子 q=−e</output></label><div class="modebar" style="margin-top:4px"><button id="cpfElectron" class="on">电子</button><button id="cpfPositron">正电子</button></div></div>
+<div class="ctl" data-tip="粒子进入加速区时的水平速度。教材例题进入偏转极板时的速度为 3.0×10⁷ m/s。"><label><span>入射速度 v入</span><output id="oVin">3.0×10⁷ m/s</output></label><input id="cpfVin" type="range" min="1" max="5" step="0.1" value="3"></div>
+<div class="ctl" data-tip="加速区两端电压大小。粒子在 4.0 cm 的加速区内被向右加速。"><label><span>加速电压 U加</span><output id="oUa">0 V</output></label><input id="cpfUa" type="range" min="0" max="2000" step="50" value="0"></div>
+<div class="ctl" data-tip="偏转电压的符号表示上极板相对下极板的电势高低。+200 V 可复现教材例题的电场方向。"><label><span>偏转电压 U偏</span><output id="oUd">+200 V</output></label><input id="cpfUd" type="range" min="-600" max="600" step="20" value="200"></div>
+<div class="ctl" data-tip="开始或暂停模拟；重置让粒子回到加速区入口。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="cpfGo" class="on">▶ 开始</button><button id="cpfReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">水平与竖直使用同一比例尺。灰色虚线是按当前参数算出的完整可达轨迹，橙色曲线是粒子已经走过的部分；蓝色箭头是水平分速度 v₀，绿色箭头是垂直分速度 v⊥，紫色箭头是合速度 v，三者从粒子中心出发且同帧内严格按比例绘制。加速、漂移和偏转三阶段的模拟时长比例与真实时间比例一致，整体慢放。若粒子打到极板，出射偏转量、偏转角和屏上位置都显示“无定义”；按本实验台几何，凡穿出极板的粒子都会打在荧光屏范围内。</p>
+</div>
+</section>

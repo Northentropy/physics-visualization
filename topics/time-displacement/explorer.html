@@ -1,0 +1,39 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">让小车先向东、再向西。拖动运动进度，实时对比位置坐标、位移和路程。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点“单向直行”，再点“↺ 回到起点”，把运动进度从 0% 慢慢拖到 100%。",
+  "keep": "初位置 x₀、向东距离和向西距离不变，只改变运动进度。",
+  "watch": "时刻、位置坐标、位移和路程怎样同步增加；整段没有折返时，位移大小是否始终等于路程。"
+ },
+ {
+  "task": "点“先东后西”，再点“↺ 回到起点”，把运动进度先停在 75%，再拖到 100%。",
+  "keep": "初位置、向东 30 m、向西 10 m 的设置不变，只改变运动进度。",
+  "watch": "75% 时小车刚好完成向东 30 m；此后继续运动时，路程怎样增加，位移和位移大小又怎样变化。"
+ },
+ {
+  "task": "把运动进度固定为 100%，保持向东 30 m 不变，只把向西距离依次调为 0、10、30、40 m。",
+  "keep": "初位置、向东距离和运动进度不变，只改变向西距离。",
+  "watch": "路程是否一直增加；位移大小是否也一直增加；向西距离超过 30 m 后，位移的正负号怎样变化。"
+ },
+ {
+  "task": "固定向东 30 m、向西 10 m、运动进度 100%，再把初位置依次调为 -20、0、10 m。",
+  "keep": "两段距离和运动进度不变，只改变初位置坐标。",
+  "watch": "位置坐标 x 是否随初位置一起变化；位移 Δx 和路程 s 是否保持不变。"
+ }
+]
+</script>
+<div class="modebar" id="xpreset"><button data-preset="back" class="on" data-tip="默认情景：向东 30 m，再向西 10 m。">先东后西</button><button data-preset="one" data-tip="只向东走 30 m，观察单向直线运动时位移大小和路程相等。">单向直行</button><button data-preset="home" data-tip="向东 30 m，再向西 30 m，最后回到起点。">返回起点</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="直线运动位置位移路程实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="小车的初位置坐标。向东为正方向。"><label><span>初位置 x₀</span><output id="ox0">0 m</output></label><input id="inX0" type="range" min="-20" max="10" step="5" value="0"></div>
+<div class="ctl" data-tip="第一段向东运动的距离。"><label><span>向东距离</span><output id="od1">30 m</output></label><input id="inD1" type="range" min="0" max="40" step="5" value="30"></div>
+<div class="ctl" data-tip="第二段向西运动的距离。"><label><span>向西距离</span><output id="od2">10 m</output></label><input id="inD2" type="range" min="0" max="40" step="5" value="10"></div>
+<div class="ctl" data-tip="拖动这里，查看运动过程中任意时刻的读数。"><label><span>运动进度</span><output id="opg">100%</output></label><input id="inProg" type="range" min="0" max="100" step="1" value="100"></div>
+</div>
+<div class="modebar"><button id="xplay" data-tip="按恒定速率 5 m/s 播放这段运动；播放动画为示意。">▶ 播放运动</button><button id="xreset" data-tip="把运动进度调回起点。">↺ 回到起点</button></div>
+<div class="readout" id="readout"></div>
+<p class="note">橙色线表示向东走过的路，紫色线表示向西走过的路；红色箭头表示从初位置指向当前位置的位移。坐标轴和路线是示意，播放速率假设恒为 5 m/s。</p>
+</section>

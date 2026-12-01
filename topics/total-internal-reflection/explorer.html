@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：临界角与全反射实验台</h2>
+<p class="sub" style="margin-bottom:8px">调入射角和两种介质的折射率，实时看折射光怎样贴近界面、减弱并消失；读数严格按折射定律、反射定律和临界角关系计算。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把下方介质 n₁ 调为 1.33、上方介质 n₂ 调为 1.00，把入射角依次调为 30°、45°、50°。",
+  "keep": "两个折射率保持不变，只改入射角。",
+  "watch": "折射角怎样变大；50° 时折射光是否消失、只剩反射光。"
+ },
+ {
+  "task": "保持 n₁=1.33、n₂=1.00，把入射角分别调为 48.5°、48.8°、49.2°。",
+  "keep": "折射率不变，只在临界角附近微调入射角。",
+  "watch": "状态读数怎样依次从“普通折射”经“临界状态”变成“全反射”；临界角读数是否为 48.8°。"
+ },
+ {
+  "task": "把入射角固定为 50°、n₂ 固定为 1.00，把 n₁ 依次调为 1.20、1.33、1.50、2.42。",
+  "keep": "入射角和 n₂ 不变，只改下方介质折射率。",
+  "watch": "临界角是否随 n₁ 增大而减小；哪些情况已经发生全反射。"
+ },
+ {
+  "task": "把 n₁ 固定为 1.33、入射角固定为 50°，把 n₂ 依次调为 1.00、1.20、1.30。",
+  "keep": "n₁ 和入射角不变，只改上方介质折射率。",
+  "watch": "临界角怎样随 n₂ 接近 n₁ 而变大；全反射是否变成普通折射。"
+ },
+ {
+  "task": "把 n₁ 调为 1.00、n₂ 调为 1.33，再把入射角调到 80°。",
+  "keep": "保持这个折射率大小关系，只观察大入射角。",
+  "watch": "即使入射角很大，是否仍不会出现全反射；原因是不是方向条件不满足。"
+ },
+ {
+  "task": "点击“玻璃 1.50”预设，保持 n₂=1.00，把入射角从 41.7° 调到 41.9°。",
+  "keep": "预设折射率不变，只把入射角增大 0.2°。",
+  "watch": "临界角读数是否约 41.8°；状态怎样从“普通折射”变成“全反射”，绿色折射光是否消失、蓝色反射光是否保留。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 540" role="img" aria-label="全反射实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="入射角从法线量起，不是从界面量起；步进 0.1°，便于跨过临界角。"><label><span>入射角 i</span><output id="otiri">35.0°</output></label><input id="tirI" type="range" min="0" max="85" step="0.1" value="35"></div>
+<div class="ctl" data-tip="下方入射侧介质的折射率。光从这里射向界面。"><label><span>入射侧 n₁</span><output id="otirn1">1.33</output></label><input id="tirN1" type="range" min="1" max="2.42" step="0.01" value="1.33"></div>
+<div class="ctl" data-tip="上方出射侧介质的折射率。把它保持为 1.00 时，教材公式 sin C=1/n 适用。"><label><span>出射侧 n₂</span><output id="otirn2">1.00</output></label><input id="tirN2" type="range" min="1" max="1.80" step="0.01" value="1"></div>
+<div class="ctl" data-tip="常用材料快捷键；都会把出射侧设为空气近似值 1.00。"><label><span>射入空气预设</span></label><div class="modebar" style="margin-top:4px"><button data-tirpreset="1.33">水 1.33</button><button data-tirpreset="1.50">玻璃 1.50</button><button data-tirpreset="2.42">金刚石 2.42</button></div></div>
+<div class="ctl" data-tip="一键跳到当前材料的临界角，便于观察临界状态。"><label><span>临界角</span></label><div class="modebar" style="margin-top:4px"><button id="tirGoC">调到临界角</button></div></div>
+<div class="ctl" data-tip="显示或隐藏量角刻度。刻度用于核对，角度仍从法线起算。"><label><span>量角刻度</span></label><div class="modebar" style="margin-top:4px"><button id="tirPro">显示量角器</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">橙色是入射光，绿色是折射光，蓝色是反射光；颜色只用于区分，不代表真实颜色。折射角严格满足 n₁sin i=n₂sin r，反射角等于入射角。临界状态时折射方向达到 90°，教材描述为折射光完全消失；光的粗细和亮暗只表示强弱变化趋势，具体光强还与偏振有关。</p>
+</section>

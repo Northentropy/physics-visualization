@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：圆周运动实验台</h2>
+<p class="sub" style="margin-bottom:8px">先调一个物体做匀速圆周运动的半径和角速度，看线速度、周期和转速；再切换到教材式传动装置，比较 A、B、C 三点的 v、ω、r。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“单个圆周运动”中，把角速度调为 1.2 rad/s；依次把半径调为 1.0 m、2.0 m、3.0 m，记下每组线速度。",
+  "keep": "角速度不变，只改变半径；每次都看同一套读数。",
+  "watch": "v 是否随 r 成倍增大；T 和 n 是否因 r 改变而变化；绿色线速度箭头的长短变化是否符合读数。"
+ },
+ {
+  "task": "把半径固定为 1.5 m，依次把角速度调为 0.8 rad/s、1.6 rad/s、2.4 rad/s。",
+  "keep": "半径不变，只改变角速度。",
+  "watch": "角速度加倍时 v 是否也加倍；T 是否减半、n 是否加倍；画面转动快慢是否与角速度比例一致。"
+ },
+ {
+  "task": "依次调成四组：r=0.5 m、ω=3.0 rad/s；r=1.0 m、ω=1.5 rad/s；r=1.5 m、ω=1.0 rad/s；r=3.0 m、ω=0.5 rad/s。",
+  "keep": "让线速度始终为 1.5 m/s；r 增大时同步把 ω 调小。",
+  "watch": "v 相同时，r 加倍为什么要求 ω 减半；四组的 T、n 是否相同；这能不能说明“r 越大转得越慢”必须先说明前提。"
+ },
+ {
+  "task": "切到“传动装置比较”，把大轮角速度调为 1.0 rad/s，比较对象选 AB；再把大轮角速度调为 0.5 rad/s 和 1.5 rad/s。",
+  "keep": "比较对象始终是 A、B，装置半径不变，只改变大轮角速度。",
+  "watch": "A、B 的线速度读数是否始终相等；B 的角速度是否始终是 A 的 2 倍；皮带不打滑是哪一个前提。"
+ },
+ {
+  "task": "保持传动模式，比较对象改选 AC，大轮角速度调为 1.0 rad/s。",
+  "keep": "A、C 在同一个大轮上转动，角速度相同；只比较半径不同带来的影响。",
+  "watch": "C 的半径是 A 的一半时，vC 是否也是 vA 的一半；两个绿色箭头长短是否符合这个比例。"
+ },
+ {
+  "task": "比较对象改选 BC，大轮角速度仍调为 1.0 rad/s，并记录三点的 v、ω、r。",
+  "keep": "B、C 到各自转轴的距离相同，只比较角速度不同带来的影响。",
+  "watch": "B 的角速度是 C 的 2 倍时，vB 是否也是 vC 的 2 倍；能否用一句带前提的话概括“r 相同时 v 与 ω 成正比”。"
+ }
+]
+</script>
+<div class="modebar" id="xmodes"><button data-xmode="single" class="on" data-tip="调整半径和角速度，直接观察 v=ωr、T=2π/ω、n=1/T。">单个圆周运动</button><button data-xmode="drive" data-tip="大轮半径是小轮的 2 倍，C 在大轮半径中点；皮带不可伸长且不打滑。">传动装置比较</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="圆周运动实验动画"><g id="xscene"></g></svg>
+<div id="xp-single">
+<div class="controls">
+<div class="ctl" data-tip="运动轨迹的半径。改变后可以从同一个角速度比较半径的影响。"><label><span>半径 r</span><output id="orad">1.5 m</output></label><input id="inRad" type="range" min="0.5" max="3" step="0.1" value="1.5"></div>
+<div class="ctl" data-tip="物体绕圆心转动的角速度。画面转动快慢按同一比例随它变化。"><label><span>角速度 ω</span><output id="oomega">1.2 rad/s</output></label><input id="inOmega" type="range" min="0.2" max="3" step="0.1" value="1.2"></div>
+<div class="ctl" data-tip="暂停或继续转动；重置会让物体回到最高处。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+</div>
+<div id="xp-drive" hidden>
+<div class="controls">
+<div class="ctl" data-tip="大轮角速度。小轮角速度由皮带不打滑的条件自动计算。"><label><span>大轮角速度 ω大</span><output id="odw">1.0 rad/s</output></label><input id="inDriveW" type="range" min="0.2" max="2.5" step="0.1" value="1"></div>
+<div class="ctl" data-tip="选择要突出比较的两个点，对应 v=ωr 中三种“谁相同、谁成正比”的关系。"><label><span>比较对象</span></label><div class="modebar" id="pairpick" style="margin-top:4px"><button data-pair="ab" class="on" data-tip="A、B 都在两轮边缘，皮带不打滑使线速度大小相等。">AB</button><button data-pair="ac" data-tip="A、C 在同一个大轮上，角速度相同。">AC</button><button data-pair="bc" data-tip="B 到小轮轴、C 到大轮轴的距离相等。">BC</button></div></div>
+<div class="ctl" data-tip="暂停或继续转动；重置会让三点回到初始位置。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay2" class="on">❚❚ 暂停</button><button id="xreset2">↺ 重置</button></div></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">绿色箭头是线速度，从运动点出发并沿切线；蓝色线段是半径；橙色扇形是半径扫过的角。传动模式中，大轮半径 2 m、小轮半径 1 m、C 到大轮轴 1 m，皮带不可伸长且不打滑；这里用皮带装置比较 v、ω、r 的大小关系，不比较转向。动画角速度按同一比例换算，所以两轮快慢比例与物理量比例一致。</p>
+</section>

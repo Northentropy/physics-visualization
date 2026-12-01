@@ -1,0 +1,57 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：向心加速度怎样变化</h2>
+<p class="sub" style="margin-bottom:8px">先选择用哪一组量作输入，再调节滑杆观察 v、ω、r 与 aₙ。三者满足 v＝ωr，所以不能同时独立设定。红色箭头指向圆心，绿色箭头沿切线。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选“输入 v 和 r”，把线速度固定为 4.0 m/s；依次把半径调为 0.50 m、1.00 m、2.00 m，记录 aₙ。",
+  "keep": "线速度不变，只改变半径；角速度由实验台自动算出。",
+  "watch": "半径加倍时 aₙ 是否减半；ω 读数是否跟着变小；这正是 aₙ=v²/r 的适用前提。"
+ },
+ {
+  "task": "改选“输入 ω 和 r”，把角速度固定为 2.0 rad/s；依次把半径调为 0.50 m、1.00 m、2.00 m。",
+  "keep": "角速度不变，只改变半径；线速度由实验台自动算出。",
+  "watch": "半径加倍时 aₙ 是否也加倍；v 读数为什么不再是固定值；这与上一张卡的结论为什么不矛盾。"
+ },
+ {
+  "task": "回到“输入 v 和 r”，把半径固定为 1.20 m；依次把线速度调为 2.0 m/s、4.0 m/s、8.0 m/s。",
+  "keep": "半径不变，只改变线速度。",
+  "watch": "线速度加倍时 aₙ 是否变为 4 倍；红色箭头变长是否与读数趋势一致。"
+ },
+ {
+  "task": "改选“输入 ω 和 r”，把半径固定为 1.20 m；依次把角速度调为 1.0 rad/s、2.0 rad/s、4.0 rad/s。",
+  "keep": "半径不变，只改变角速度。",
+  "watch": "角速度加倍时 aₙ 是否变为 4 倍；v 与 T 各自怎样变化。"
+ },
+ {
+  "task": "进入“正反比对比”，固定 v=4.0 m/s、ω=2.0 rad/s；把比较半径依次调为 0.50 m、1.00 m、2.00 m、3.00 m。",
+  "keep": "两条线各自固定的 v 和 ω 不变，只移动比较半径。",
+  "watch": "蓝线为什么下降、橙线为什么上升；在 r=2.00 m 处两点是否相遇；回答“aₙ 与 r 成正比还是反比”前必须先说什么前提。"
+ }
+]
+</script>
+<div class="modebar" id="xmodes"><button data-xmode="vr" class="on" data-tip="直接设定线速度和半径，角速度由 v=ωr 算出。">输入 v 和 r</button><button data-xmode="wr" data-tip="直接设定角速度和半径，线速度由 v=ωr 算出。">输入 ω 和 r</button><button data-xmode="compare" data-tip="在同一半径坐标中对比 v 一定的反比曲线与 ω 一定的正比直线。">正反比对比</button></div>
+<div id="xp-live">
+<svg id="xsvg" viewBox="0 0 680 350" role="img" aria-label="匀速圆周运动与向心加速度模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="线速度。输入 v 和 r 模式下可直接调；输入 ω 和 r 模式下由 v=ωr 自动算出。"><label><span>线速度 v</span><output id="ov">4 m/s</output></label><input id="inV" type="range" min="1" max="10" step="0.1" value="4"></div>
+<div class="ctl" data-tip="角速度。输入 ω 和 r 模式下可直接调；输入 v 和 r 模式下由 ω=v/r 自动算出。"><label><span>角速度 ω</span><output id="ow">2 rad/s</output></label><input id="inW" type="range" min="0.5" max="6" step="0.1" value="2"></div>
+<div class="ctl" data-tip="圆周运动半径。它同时影响 v=ωr 的联动关系和向心加速度。"><label><span>半径 r</span><output id="or">1.2 m</output></label><input id="inR" type="range" min="0.4" max="3" step="0.05" value="1.2"></div>
+<div class="ctl" data-tip="暂停或继续转动；重置会把物体带回上方起点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnRun" class="on">❚❚ 暂停</button><button id="btnHome">↺ 重置位置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note" id="liveNote"></p>
+<p class="note">红色箭头表示向心加速度，从运动物体出发、指向圆心；绿色箭头表示速度，沿切线方向。箭头长度采用压缩比例，只用于比较相对大小，不按真实比例。画面转动统一慢放，但保持“角速度大则转得快”的比例关系；计算数值不慢放。</p>
+</div>
+<div id="xp-compare" hidden>
+<svg id="xcsvg" viewBox="0 0 680 350" role="img" aria-label="向心加速度与半径关系对比图"><g id="xcscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="反比曲线的固定线速度。调大它会整体抬高 a=v²/r 曲线。"><label><span>固定 v</span><output id="ocv">4 m/s</output></label><input id="inCV" type="range" min="2" max="8" step="0.1" value="4"></div>
+<div class="ctl" data-tip="正比直线的固定角速度。调大它会整体抬高 a=ω²r 直线。"><label><span>固定 ω</span><output id="ocw">2 rad/s</output></label><input id="inCW" type="range" min="1" max="5" step="0.1" value="2"></div>
+<div class="ctl" data-tip="当前比较的圆周半径。移动它，看两条关系线上的点怎样变化。"><label><span>比较半径 r</span><output id="ocr">1.5 m</output></label><input id="inCR" type="range" min="0.5" max="3" step="0.05" value="1.5"></div>
+</div>
+<div class="readout" id="creadout"></div>
+<p class="note" id="compareNote"></p>
+<p class="note">蓝线是 v 一定时的 a＝v²/r，半径越大加速度越小；橙线是 ω 一定时的 a＝ω²r，半径越大加速度越大。两者坐标相同，便于直接比较。自行车中，链条连接的两轮边缘 v 相同；同轴转动的点 ω 相同。</p>
+</div>
+</section>

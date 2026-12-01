@@ -1,0 +1,63 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ /* 实验台 SVG 在移动端保持等比缩放，不额外放大字号，避免坐标不变导致压图。 */
+ .controls{grid-template-columns:1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#mtPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#mtPanel h3{margin:0 0 6px;font-size:17px}
+#mtModes{display:flex;flex-wrap:wrap;max-width:100%}
+#mtModes button{flex:0 0 auto;white-space:nowrap}
+</style>
+<h2 style="margin-top:0">试一试：布朗运动、分子力与油膜法</h2>
+<p class="sub" style="margin-bottom:8px">三个实验台对应本节三条主线。布朗运动模拟只复现趋势：温度越高、微粒越小，运动越明显；分子力台拖动 r/r₀ 看引力、斥力分量和合力方向；油膜法台按教材数据改浓度、每毫升滴数和格子数，计算 d=V/S。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"在“布朗运动”中保持微粒大小为 1.0，把温度从 20 ℃调到 80 ℃。",
+  "keep":"微粒大小不变，观察同一颗橙色微粒。",
+  "watch":"微粒折线轨迹是否更密、抖动是否更剧烈；蓝色分子运动是否也更快。"
+ },
+ {
+  "task":"把温度调回 20 ℃，再把微粒大小从 1.8 调到 0.6。",
+  "keep":"温度不变，不切换模式。",
+  "watch":"小颗粒是否比大颗粒更容易突然改变方向；轨迹是否始终是折线或抖动，而不是平滑曲线。"
+ },
+ {
+  "task":"进入“分子间作用力”，把 r/r₀ 从 1.00 慢慢调到 0.80。",
+  "keep":"只看同一个双分子模型。",
+  "watch":"合力符号是否变为正，图中是否标注斥力；引力分量是否仍然存在而不是消失。"
+ },
+ {
+  "task":"先把 r/r₀ 调回 1.00，再慢慢调到 1.60。",
+  "keep":"开始往大调后不要折返。",
+  "watch":"合力符号是否变为负，图中是否标注引力；曲线是否在 r₀ 处穿过横轴。"
+ },
+ {
+  "task":"进入“油膜法”，恢复默认：每 10³ mL 溶液含纯油酸 1.0 mL、58 滴为 1 mL、250 格。",
+  "keep":"每格边长 1 cm 不变。",
+  "watch":"纯油酸体积是否约 1.72×10⁻¹¹ m³，面积是否为 2.50×10⁻² m²，直径是否约 6.90×10⁻¹⁰ m。"
+ },
+ {
+  "task":"只把格子数从 250 调到 200，再调到 300。",
+  "keep":"浓度和每毫升滴数不变。",
+  "watch":"面积增大时 d 是否变小，面积减小时 d 是否变大；结果是否仍保持 10⁻¹⁰ m 数量级。"
+ }
+]
+</script>
+<div class="modebar" id="mtModes"><button data-mtmode="brown" class="on" data-tip="模拟悬浮微粒在分子撞击下的无规则运动。">布朗运动</button><button data-mtmode="force" data-tip="拖动分子间距，读 F-r 曲线和引力斥力分量。">分子间作用力</button><button data-mtmode="oil" data-tip="按教材数据改变测量量，估算分子直径。">油膜法估测</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="分子动理论实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="mtTempBox" data-tip="温度是分子热运动剧烈程度的标志。这里只复现趋势，不模拟真实速率数值。"><label><span>温度</span><output id="mtOTemp">20 ℃</output></label><input id="mtTemp" type="range" min="10" max="80" step="1" value="20"></div>
+<div class="ctl" id="mtSizeBox" data-tip="微粒越小，撞击不平衡越明显，运动状态越容易改变。"><label><span>微粒大小</span><output id="mtOSize">1.0×</output></label><input id="mtSize" type="range" min="0.6" max="1.8" step="0.1" value="1"></div>
+<div class="ctl hidden" id="mtDistBox" data-tip="r₀ 是合力为 0 的平衡位置。拖动比值观察正负号变化。"><label><span>分子间距 r/r₀</span><output id="mtODist">1.00</output></label><input id="mtDist" type="range" min="0.75" max="2.5" step="0.01" value="1"></div>
+<div class="ctl hidden" id="mtConcBox" data-tip="教材练习数据：每 10³ mL 油酸酒精溶液中含纯油酸 1 mL。"><label><span>纯油酸含量</span><output id="mtOConc">1.0 mL / 10³ mL</output></label><input id="mtConc" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+<div class="ctl hidden" id="mtDropsBox" data-tip="教材练习数据：58 滴这样的溶液为 1 mL。滴数越多，每滴体积越小。"><label><span>每毫升滴数</span><output id="mtODrops">58 滴/mL</output></label><input id="mtDrops" type="range" min="40" max="80" step="1" value="58"></div>
+<div class="ctl hidden" id="mtGridBox" data-tip="教材练习按图数得 250 格；不足半格舍去，多于半格算一格。"><label><span>重新计数格数</span><output id="mtOGrid">250 格</output></label><input id="mtGrid" type="range" min="150" max="350" step="1" value="250"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="mtPanel" aria-live="polite"></div>
+<p class="note">教学模型：分子、悬浮微粒和油膜都不按真实比例绘制。布朗运动实验台只表现定性趋势；轨迹用采样位置连成折线。分子力曲线用简化函数 x⁻¹²−x⁻⁶ 表示方向与变化快慢，只用于区分 r<r₀、r=r₀、r>r₀ 的合力表现，不用于定量计算。油膜法默认数据取自教材练习：每 10³ mL 溶液含纯油酸 1 mL，58 滴为 1 mL，250 个 1 cm² 方格；左侧固定轮廓按半格规则计入 250 格，滑块表示重新计数结果；默认计算使用未舍入体积，因此显示约 6.90×10⁻¹⁰ m，教材按两位有效数字的 1.7×10⁻¹¹ m³ 得 6.8×10⁻¹⁰ m。</p>
+</section>

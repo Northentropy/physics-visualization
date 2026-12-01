@@ -1,0 +1,43 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：v = v₀ + at 实验台</h2>
+<p class="sub" style="margin-bottom:8px">调初速度 v₀ 和恒定加速度 a（都可正可负），拖动时间或按播放。上方小车运动，下方 v-t 图同步标出当前点；蓝色是速度和初速度 v₀，橙色是加速度 a，紫色是速度变化量 at，绿色是 v-t 图线和当前点。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把加速度固定为 1 m/s²，依次把初速度 v₀ 调为 0、4、8 m/s，每次都播放一遍。",
+  "keep": "加速度 a 不变，只改变初速度 v₀。",
+  "watch": "三条 v-t 图线的倾斜程度（斜率）是否相同；图线在纵轴上的起点怎样随 v₀ 平移。"
+ },
+ {
+  "task": "把初速度固定为 4 m/s，依次把加速度调为 0.5、1、2 m/s²，拖动时间到同一时刻（如 t=5 s）比较。",
+  "keep": "初速度 v₀ 和观察时刻 t 不变，只改变加速度 a。",
+  "watch": "图线斜率怎样变陡；紫色线段 at 和读数“变化量 at”在相同时刻怎样随 a 增大。"
+ },
+ {
+  "task": "按“减速到零后反向”预设，播放并盯住 t=4 s 前后。",
+  "keep": "预设参数不变（v₀=8 m/s、a=-2 m/s²），让时间连续走完。",
+  "watch": "t=4 s 时速度 v 是否为 0；之后 v 的正负号怎样变；“运动状态”读数在速度变号前后由“速率减小”变成什么。"
+ },
+ {
+  "task": "把加速度调为 0，初速度任选（如 6 m/s），播放一遍。",
+  "keep": "初速度 v₀ 不变，只把 a 调为 0。",
+  "watch": "v-t 图线是否变成水平线；读数“变化量 at”是否一直为 0；小车的快慢是否不变。"
+ },
+ {
+  "task": "把初速度调为 -4 m/s、加速度调为 -1 m/s²（或用“负向加速”预设），播放一遍。",
+  "keep": "v₀ 与 a 同为负这一点不变，播放观察全过程。",
+  "watch": "“运动状态”读数显示“v 与 a 同号：速率增大”还是减小；小车是否越走越快——加速度为负是否一定意味着减速。"
+ }
+]
+</script>
+<div class="modebar" id="presets"><button data-preset="start" data-tip="从静止开始，加速度沿正方向：速度从 0 均匀增大。">从静止加速</button><button data-preset="brake" data-tip="初速度为正、加速度为负且恒定：先减速到 0；若加速度仍保持，之后向负方向运动。真实刹车通常不会自动倒车，这里只是理想模型。">减速到零后反向</button><button data-preset="negative" data-tip="初速度和加速度都为负：二者同号，向负方向的速率越来越大。">负向加速</button><button data-preset="cruise" data-tip="加速度为 0：v-t 图像是水平线，速度不变。">匀速运动</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="匀变速直线运动速度与时间实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="初始速度。正数向右，负数向左，0 表示从静止开始。改变后会回到 t=0。"><label><span>初速度 v₀</span><output id="ov0">4 m/s</output></label><input id="inV0" type="range" min="-10" max="10" step="0.5" value="4"></div>
+<div class="ctl" data-tip="恒定加速度。正数沿正方向，负数沿负方向，0 表示匀速。改变后会回到 t=0。"><label><span>加速度 a</span><output id="oa">1 m/s²</output></label><input id="inA" type="range" min="-3" max="3" step="0.1" value="1"></div>
+<div class="ctl" data-tip="直接选择任意时刻。拖动后模拟暂停；也可以按播放让时间连续增加。"><label><span>时刻 t</span><output id="ot">0 s</output></label><input id="inT" type="range" min="0" max="10" step="0.1" value="0"></div>
+<div class="ctl" data-tip="播放、暂停或重新开始 10 秒模拟。"><label><span>模拟控制</span><output id="oplaystate">已就绪</output></label><div class="modebar" style="margin-top:4px"><button id="btnPlay" data-tip="播放或暂停模拟。结束后再次播放会从头开始。">▶ 播放</button><button id="btnReset" data-tip="回到 t = 0，清空已画出的绿色曲线。">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">理想化模拟：只研究一维直线运动，取向右为正，加速度恒定；不模拟摩擦、空气阻力和真实车辆的动力限制。虚线是 0～10 s 的完整预测 v-t 图线，绿色实线是当前时刻之前已经历的部分；蓝色水平虚线表示 v₀，紫色竖线段表示 at。</p>
+</section>

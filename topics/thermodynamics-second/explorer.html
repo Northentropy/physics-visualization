@@ -1,0 +1,41 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #tdBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#tdPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#tdPanel h3{margin:0 0 6px;font-size:17px}
+#tdBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#tdBtns button.on{outline:2px solid var(--accent,#2563eb);font-weight:700}
+.tdRec{display:block;margin:4px 0;padding:5px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--border-strong);font-size:13px}
+</style>
+<h2 style="margin-top:0">试一试：看热往哪流，冰箱为什么要耗电</h2>
+<p class="sub" style="margin-bottom:8px">自发热传递模式：调节两块物体的温度并接触它们，热量总是自发地从高温流向低温，温度逐渐趋近平衡；断开接触则温度不再变化。冰箱循环模式：调节冷藏室和室温的温度、每循环吸热量，观察压缩机每做一份功 W，就能把 Q_c＋W 的热量排到高温区，验证 Q_h＝Q_c＋W。</p>
+<script type="application/json" data-guided-tasks>
+[
+  {"task":"在自发热传递模式，把物体 A 的温度调到 70 ℃、物体 B 调到 10 ℃，保持“接触”开启。","keep":"两块物体都保持接触；先别动滑块，看箭头和温度读数。","watch":"热流箭头是否从 A 指向 B；两块物体的温度是否逐渐靠近彼此、最终趋于相同——热总是自发地从高温传到低温。"},
+  {"task":"等两块物体温度接近后，把 A 调到 10 ℃、B 调到 70 ℃（或点“A 冷 B 热”预设）。","keep":"保持接触开启；注意热流箭头的方向是否自动反转。","watch":"箭头是否自动改为从 B 指向 A——方向永远跟着“谁更热”走，不需要人工指定；温度再次逐渐趋近。"},
+  {"task":"点“断开接触”，把温度差拉大（如 A=80 ℃、B=−10 ℃），观察一会儿。","keep":"保持断开状态；只调温度滑块。","watch":"两块物体的温度是否都不再变化——没有接触就没有热交换，温度保持设定值；热流箭头是否消失。"},
+  {"task":"切到冰箱循环模式，把冷藏室调到 5 ℃、室温调到 35 ℃，等它跑完几个循环。","keep":"只看每循环读数 Q_c、W、Q_h；冷藏室温度保持低于室温。","watch":"每循环从冷藏室吸热 Q_c、压缩机做功 W、向室温放热 Q_h；验证 Q_h 是否恰好等于 Q_c＋W——能量守恒。"},
+  {"task":"把室温从 35 ℃ 拉到 20 ℃（温差变小），再拉回 45 ℃（温差变大），各观察几个循环。","keep":"冷藏室温度和每循环吸热量不变；只动室温滑块。","watch":"温差小时 W 是否变小、性能系数 COP 是否变大——理想情况下温差越小压缩机越省功；Q_h＝Q_c＋W 关系是否始终成立。"},
+  {"task":"把冷藏室温度调到 −10 ℃ 再调到 10 ℃，对比两次的 COP 和 W。","keep":"室温和吸热量不变；只动冷藏室温度滑块。","watch":"冷藏室越冷（与室温温差越大）COP 越小、W 越大——越冷的地方越难“制造冷”，这正是热二定律的方向性约束。"}
+]
+</script>
+<div class="modebar" id="tdModes"><button data-tddmode="spontaneous" class="on" data-tip="自发热传递：两块物体接触时，热量总是自发地从高温物体传到低温物体，温度趋于相同；断开接触则没有热交换。">自发热传递</button><button data-tddmode="fridge" data-tip="冰箱循环：压缩机做功 W，从冷藏室吸热 Q_c，向室温放热 Q_h＝Q_c＋W。低温→高温的热传递必须有外界做功。">冰箱循环</button></div>
+<div id="tdBtns"><button id="tdContact" class="on" data-tip="接触/断开：接触时两块物体交换热量，温度逐渐趋同；断开后相当于绝热，温度不再变化。">接触中</button><button data-tdpreset="hotA" data-tip="一键把 A 设为高温、B 设为低温。">A 热 B 冷</button><button data-tdpreset="hotB" data-tip="一键把 A 设为低温、B 设为高温。">A 冷 B 热</button><button data-tdpreset="same" data-tip="一键把两块物体设为同温 30 ℃。">同温</button><button data-tdpreset="d10" class="hidden" data-tip="把室温设为冷藏室温度＋10 K。">温差 10 K</button><button data-tdpreset="d25" class="hidden" data-tip="把室温设为冷藏室温度＋25 K。">温差 25 K</button><button id="tdReset" data-tip="恢复各模式的初始设置。">复位</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="热传递方向与冰箱循环实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="tdABox" data-tip="物体 A 的温度：接触时它会和 B 的温度逐渐趋同。"><label><span>物体 A 温度</span><output id="tdOTA">60 ℃</output></label><input id="tdTA" type="range" min="-20" max="80" step="1" value="60" aria-label="物体 A 温度"></div>
+<div class="ctl" id="tdBBox" data-tip="物体 B 的温度：接触时它会和 A 的温度逐渐趋同。"><label><span>物体 B 温度</span><output id="tdOTB">20 ℃</output></label><input id="tdTB" type="range" min="-20" max="80" step="1" value="20" aria-label="物体 B 温度"></div>
+<div class="ctl hidden" id="tdTcBox" data-tip="冷藏室温度：冰箱每循环从这里吸热 Q_c，必须低于室温。"><label><span>冷藏室 T_c</span><output id="tdOTc">5 ℃</output></label><input id="tdTc" type="range" min="-10" max="10" step="1" value="5" aria-label="冷藏室温度"></div>
+<div class="ctl hidden" id="tdThBox" data-tip="室温（高温热库）：冰箱把热排到这里，必须高于冷藏室温度。"><label><span>室温 T_h</span><output id="tdOTh">35 ℃</output></label><input id="tdTh" type="range" min="15" max="45" step="1" value="35" aria-label="室温"></div>
+<div class="ctl hidden" id="tdQcBox" data-tip="每循环从冷藏室吸收的热量 Q_c：压缩机把它连同做的功 W 一起排到室温。"><label><span>每循环 Q_c</span><output id="tdOQc">20 J</output></label><input id="tdQc" type="range" min="5" max="30" step="1" value="20" aria-label="每循环吸热量"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="tdPanel" aria-live="polite"></div>
+<p class="note">教学模型：自发传热模式把两块物体简化为热容相等的理想物体，接触时温度按指数规律趋同（时间常数约 1.6 s，仅为演示节奏），热流方向严格由温度高低决定——这正是克劳修斯表述“热量不能自发地从低温传到高温”的体现；断开接触相当于绝热，温度不再变化。冰箱模式采用理想卡诺循环估算：性能系数 COP＝T_c/(T_h−T_c)（温度为开尔文温度），每循环吸热 Q_c、做功 W＝Q_c/COP、放热 Q_h＝Q_c＋W；真实冰箱受不可逆损失影响，实际 COP 低于此理想上限，数值仅用于展示方向性与能量守恒关系。分子圆点、热流箭头和能量流动画均为示意。</p>
+</section>

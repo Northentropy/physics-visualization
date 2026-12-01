@@ -1,0 +1,43 @@
+<section class="explorer card" aria-label="摩擦力交互实验台">
+<h2 style="margin-top:0">试一试：逐渐拉大木块</h2>
+<p class="sub" style="margin-bottom:8px">拖动拉力滑杆，或让它自动缓慢增大。观察：静摩擦力先跟着拉力变大，超过最大静摩擦力后木块滑动，摩擦力转为近似恒定的滑动摩擦力。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "复位后保持拉力 0 N，把正压力和动摩擦因数随意调几个值。",
+  "keep": "拉力始终为 0 N，只改变正压力或动摩擦因数。",
+  "watch": "木块与木板一直接触，但当前摩擦力和摩擦力箭头是否出现；由此判断“接触就有摩擦力”对不对。"
+ },
+ {
+  "task": "复位后把正压力调为 30 N、动摩擦因数调为 0.30；点“自动增大拉力”，在木块滑动前再点一次停止。",
+  "keep": "正压力和动摩擦因数不变，只让拉力逐渐增大。",
+  "watch": "滑动前当前摩擦力是否始终等于拉力；图像蓝点是否沿斜线上升，紫色“运动趋势”和红色摩擦力方向是否相反。"
+ },
+ {
+  "task": "复位后仍用正压力 30 N、动摩擦因数 0.30；点“自动增大拉力”，这次让拉力一直增大到木块滑动后。",
+  "keep": "正压力和动摩擦因数不变，只改变拉力大小。",
+  "watch": "蓝点到达 Fmax 后是否突然落到 F滑；状态圆点、速度读数和摩擦力读数怎样同时变化。"
+ },
+ {
+  "task": "复位后固定 μ 为 0.30，把拉力直接调到 30 N 让木块滑动；分别在正压力 20、30、40 N 下重复观察，每次先复位。",
+  "keep": "动摩擦因数和拉力操作方式不变，只改变正压力。",
+  "watch": "滑动后“当前摩擦力”和“滑动摩擦 μF压”是否随正压力同倍变化；图像中水平段高度怎样变化。"
+ },
+ {
+  "task": "复位后固定正压力为 30 N，用拉力 30 N 让木块滑动；分别在 μ 为 0.10、0.30、0.50 下重复观察，每次先复位。",
+  "keep": "正压力和拉力操作方式不变，只改变动摩擦因数。",
+  "watch": "滑动摩擦力是否随 μ 同倍变化；Fmax 与 F滑 两条参考线是否一起变高或变低。"
+ }
+]
+</script>
+
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="拉力逐渐增大时摩擦力变化实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="水平拉力。静止时它不能超过最大静摩擦力；超过后木块开始滑动。"><label><span>拉力 F拉</span><output id="frPullOut">0 N</output></label><input id="frPull" type="range" min="0" max="35" step="0.1" value="0"></div>
+<div class="ctl" data-tip="接触面上的正压力。这里可把它理解为额外压紧程度，不一定等于木块重力。"><label><span>正压力 F压</span><output id="frNOut">30 N</output></label><input id="frN" type="range" min="10" max="50" step="1" value="30"></div>
+<div class="ctl" data-tip="动摩擦因数 μ，由接触面的材料和粗糙程度决定。滑动摩擦力 F滑＝μF压。"><label><span>动摩擦因数 μ</span><output id="frMuOut">0.30</output></label><input id="frMu" type="range" min="0.1" max="0.5" step="0.01" value="0.3"></div>
+<div class="ctl" data-tip="自动模式会让拉力从零开始缓慢增大；也可以随时拖动滑杆手动改变。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px"><button id="frAuto" data-tip="拉力以约 2 N/s 缓慢增大，方便观察图像。">自动增大拉力</button><button id="frReset" data-tip="把拉力、速度和位置都恢复为零。">复位</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">模型简化：木块质量取 2 kg；为便于演示，把最大静摩擦力取为滑动摩擦力的 1.2 倍。真实接触面的最大静摩擦力要由实验测量，并不都严格满足这个比例。木块位置循环显示，重点看力和图像。</p>
+</section>

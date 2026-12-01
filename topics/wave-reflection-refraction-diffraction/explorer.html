@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：水波槽反射、折射与衍射实验台</h2>
+<p class="sub" style="margin-bottom:8px">在衍射模式中调缝宽 d 和波长 λ，看缝后波面从“近似直线”变成“接近半圆”；再切换反射、折射模式，核对角度关系和波速变化引起的偏折。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“衍射”模式保持缝宽 50、波长 35，连续播放至少十秒。",
+  "keep": "模式、缝宽和波长都不动，只观察挡板前后的波面。",
+  "watch": "入射波面是否水平推进；缝后波面是否在边缘弯曲；正前方和两侧波线是否仍与波面垂直。"
+ },
+ {
+  "task": "保持波长 35，把缝宽先调到 140，再调到 30，各观察一段完整传播。",
+  "keep": "波长 35、衍射模式和播放状态不变，只改缝宽。",
+  "watch": "d/λ 读数怎样变；宽缝时中间直线部分是否更明显；窄缝时缝后波面是否更接近半圆。"
+ },
+ {
+  "task": "把缝宽调回 50，再把波长分别调到 20 和 65，比较两次实验。",
+  "keep": "缝宽 50 和衍射模式不变，只改波长。",
+  "watch": "相邻波面间距怎样变；λ/d 读数增大时绕到挡板后方是否更明显。"
+ },
+ {
+  "task": "切到“反射”模式，把入射角分别设为 20° 和 50°。",
+  "keep": "每次设置后观察画面和读数，不改其他滑块。",
+  "watch": "反射角读数是否总等于入射角；入射波线与反射波线是否分居法线两侧。"
+ },
+ {
+  "task": "切到“折射”模式，保持速度比 v₂/v₁ 为 0.70，把入射角从 25° 调到 45°。",
+  "keep": "速度比不变，观察折射角、波长比和波面弯折。",
+  "watch": "折射角是否始终小于入射角；sin i/sin r 是否仍等于 v₁/v₂；下方介质中的波面间距是否更短。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 540" role="img" aria-label="波的反射折射衍射实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="衍射模式调节缝宽和波长；反射模式调节入射角；折射模式调节入射角和速度比。"><label><span>实验模式</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-rrmode="diffraction">衍射</button><button data-rrmode="reflection">反射</button><button data-rrmode="refraction">折射</button></div></div>
+<div class="ctl" data-tip="缝宽 d 使用页面统一尺度。真正重要的是它与波长 λ 的相对大小。"><label><span>缝宽 d</span><output id="orrslit">50</output></label><input id="rrSlit" type="range" min="20" max="150" step="5" value="50"></div>
+<div class="ctl" data-tip="波长 λ 使用与缝宽相同的页面尺度。相邻波面间距会同步变化。"><label><span>波长 λ</span><output id="orrlambda">35</output></label><input id="rrLambda" type="range" min="15" max="70" step="5" value="35"></div>
+<div class="ctl" data-tip="入射角 i 从法线量起，用于反射和折射模式；衍射模式不使用。"><label><span>入射角 i</span><output id="orrangle">35°</output></label><input id="rrAngle" type="range" min="15" max="60" step="5" value="35"></div>
+<div class="ctl" data-tip="折射模式中第二种介质的波速与第一种介质波速之比。比值小于 1 表示波进入较慢介质。"><label><span>速度比 v₂/v₁</span><output id="orrratio">0.70</output></label><input id="rrRatio" type="range" min="0.5" max="1" step="0.05" value="0.7"></div>
+<div class="ctl" data-tip="暂停或继续动画；重置只把计时清零，不改变实验参数。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">衍射画面是俯视水波槽的概念图：蓝色线是波峰等相位面，灰色块是挡板，绿色和橙色箭头是始终垂直于波面的波线。缝后波面按缝上各点发出子波的包络来画，宽度接近或小于波长时接近半圆；这是定性模型，忽略能量衰减；“明显程度”随 λ/d 连续变化，页面分层只是粗略判断，没有精确临界值。反射、折射模式中角度都从法线量起；折射模式默认 v₂/v₁≤1，频率不变，因此 λ₂/λ₁=v₂/v₁。</p>
+</section>

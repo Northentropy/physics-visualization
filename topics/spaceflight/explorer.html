@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：宇宙航行实验台</h2>
+<p class="sub" style="margin-bottom:8px">模式一：从山顶水平发射物体，调发射速度，看它是落回地面、绕地球转圈、走椭圆还是永远离开。模式二：调圆轨道的高度，看卫星速度和周期怎样变化。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“发射速度实验”中，把发射速度调为 6.0 km/s，点“重新发射”，看完轨迹。",
+  "keep": "发射点、发射方向和地球模型不变，只把速度设在 7.9 km/s 以下。",
+  "watch": "物体是否落回地面；机械能读数是否为“E < 0：束缚”，红色引力箭头怎样不断改变速度方向。"
+ },
+ {
+  "task": "把发射速度准确调为 7.9 km/s，点“重新发射”，完整观察一圈。",
+  "keep": "发射点、发射方向和地球模型不变，只把速度调到第一宇宙速度。",
+  "watch": "轨迹是否近似为圆；物体并没有摆脱地球引力，而是引力正好提供圆周运动所需的向心力。"
+ },
+ {
+  "task": "把发射速度调为 9.0 km/s，点“重新发射”，完整观察一圈。",
+  "keep": "发射点、发射方向和地球模型不变，只把速度调到 7.9～11.2 km/s 之间。",
+  "watch": "轨迹为什么是椭圆而不是圆；物体离地球远近变化时，绿色速度箭头的方向和轨迹弯曲情况怎样变。"
+ },
+ {
+  "task": "把发射速度调为 11.2 km/s，再调为 12.0 km/s，分别点“重新发射”。",
+  "keep": "发射点、发射方向和地球模型不变，只把速度提到第二宇宙速度附近或以上。",
+  "watch": "机械能读数是否变成“E ≥ 0：逃逸”；轨迹是否不再闭合，物体是否一去不回。"
+ },
+ {
+  "task": "切到“圆轨道比较”，把轨道高度从约 200 km 慢慢调到约 36 000 km。",
+  "keep": "地球质量和半径不变，卫星都做圆轨道运动，只改变轨道高度 h。",
+  "watch": "高度越高，环绕速度 v 是否越小、周期 T 是否越长；接近同步轨道时，你的卫星与紫色同步卫星的快慢怎样接近。"
+ }
+]
+</script>
+<div class="modebar" id="xmodes"><button data-xmode="launch" class="on" data-tip="按万有引力定律（平方反比引力）数值计算的理想化模拟：忽略大气阻力、地球自转、太阳和月球等影响。用来理解规律，不是对真实发射的验证。">发射速度实验</button><button data-xmode="orbit" data-tip="圆轨道卫星：由 v=√(Gm地/r) 与 T=2π√(r³/Gm地) 计算，轨道高度可调。">圆轨道比较</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="宇宙航行实验动画"><g id="xscene"></g></svg>
+<div id="xp-launch">
+<div class="controls">
+<div class="ctl" data-tip="在地面附近水平发射的速度。7.9 km/s 是第一宇宙速度（恰好的圆轨道），11.2 km/s 是第二宇宙速度（脱离地球）。"><label><span>发射速度 v</span><output id="ov0">7.9 km/s</output></label><input id="inV0" type="range" min="5" max="12.5" step="0.1" value="7.9"></div>
+<div class="ctl" data-tip="重新从山顶发射一次。拖动速度滑块也会自动重新发射。"><label><span>发射</span></label><div class="modebar" style="margin-top:4px"><button id="xrelaunch" data-tip="按当前速度重新发射。">↺ 重新发射</button><button id="xplay" class="on" data-tip="暂停或继续动画。画面时间做了压缩。">❚❚ 暂停</button></div></div>
+<div class="ctl" data-tip="三个宇宙速度是教材数值；滑块可以精确停在 7.9 km/s。"><label><span>参考</span></label><div style="font-size:13px;color:var(--text2);line-height:1.5">7.9 环绕 · 11.2 脱离地球 · 16.7 挣脱太阳</div></div>
+</div>
+</div>
+<div id="xp-orbit" hidden>
+<div class="controls">
+<div class="ctl" data-tip="卫星轨道距地面的高度，按对数刻度调节，范围 200～36000 km。36000 km 附近就是同步卫星。"><label><span>轨道高度 h</span><output id="oheight">510 km</output></label><input id="inH" type="range" min="0" max="100" step="1" value="18"></div>
+<div class="ctl" data-tip="暂停或继续卫星绕转。两颗卫星（你的轨道与同步轨道）的角速度之比按真实周期之比绘制。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay2" class="on">❚❚ 暂停</button><button id="xreset2" data-tip="卫星回到正上方起点。">↺ 重置</button></div></div>
+<div class="ctl" data-tip="紫色虚线是同步卫星轨道（高度约36000 km，周期24小时），供对照。"><label><span>对照</span></label><div style="font-size:13px;color:var(--text2);line-height:1.5">紫色虚线：同步轨道（h≈36 000 km，T≈24 h）</div></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">发射速度实验按万有引力定律（平方反比引力）数值积分计算，是理想化模拟：忽略大气阻力、地球自转、太阳和月球等影响，用来理解规律，<b>不是对真实发射的验证</b>。是否逃逸由机械能符号判定（E&lt;0束缚、E≥0逃逸），是否落回由近地点是否低于地面判定，分类与积分一致；发射点在地表附近（约64 km的理想化高山），山顶按真实比例只是小突起。绿色箭头是速度、红色箭头是地球引力，都从物体所在位置出发；画面时间做了压缩。圆轨道比较中，轨道半径按真实比例绘制（同步轨道半径约为地球半径的6.6倍），速度与周期由 v=√(Gm地/r)、T=2πr/v 用真实数据（G=6.67×10⁻¹¹ N·m²/kg²，m地=5.98×10²⁴ kg，R=6400 km）计算。</p>
+</section>

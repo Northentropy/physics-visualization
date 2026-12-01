@@ -1,0 +1,44 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：电路能量分配实验台</h2>
+<p class="sub" style="margin-bottom:8px">切换“纯电阻 / 电动机”，调节电压、电阻、工作电流和通电时间。观察总电功率 UI、焦耳热功率 I²R、机械功率以及一段时间内各能量的大小。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择“纯电阻”，点“纯电阻对照”预设，保持 U=220 V、R=44 Ω、t=10 s。",
+  "keep": "纯电阻模式、电阻和通电时间不变，只读取当前数据。",
+  "watch": "P电=UI 与 P热=I²R 是否都约为 1100 W；能量分配条是否全部是橙色内能。"
+ },
+ {
+  "task": "仍在纯电阻模式，把电压从 220 V 慢慢调到 110 V，再调回 220 V。",
+  "keep": "R=44 Ω、t=10 s 和纯电阻模式不变，只改变电压。",
+  "watch": "电流是否随电压减半；P电、P热是否都变为原来的约四分之一；两个功率是否始终相等。"
+ },
+ {
+  "task": "切换到“电动机”，点“教材电动机例题”预设，使 U=220 V、线圈 R=0.4 Ω、I=5 A。",
+  "keep": "电动机模式和通电时间不变，直接使用预设的三个工作数据。",
+  "watch": "P电是否为 1100 W，P热是否为 10 W，P机是否为 1090 W；绿色机械能部分是否占绝大部分但不是全部。"
+ },
+ {
+  "task": "保持电动机 U=220 V、R=0.4 Ω，把工作电流从 5 A 调到 8 A，再调回 5 A。",
+  "keep": "电压、线圈电阻和通电时间不变，只改变工作电流。",
+  "watch": "P热=I²R 是否按电流二次方增大；P电=UI 是否只按电流一次方增大；机械功率和效率怎样变化。"
+ },
+ {
+  "task": "在电动机模式保持 I=5 A，把通电时间从 10 s 调到 30 s。",
+  "keep": "U、R、I 和电动机模式不变，只改变通电时间。",
+  "watch": "三个功率是否不变；W电、W机、Q 是否都随时间成正比增大，且始终满足 W电=W机+Q。"
+ }
+]
+</script>
+<div class="modebar" id="ceModes"><button data-cemode="resistor" class="on" data-tip="电热元件这类纯电阻：输入电能全部转化为内能。">纯电阻</button><button data-cemode="motor" data-tip="电动机不是纯电阻：输入电能分成机械能和内能。">电动机</button></div>
+<div class="modebar" style="margin-left:8px"><button id="cePresetRes" type="button" data-tip="设为 220 V、44 Ω、10 s。此时纯电阻电流为 5 A，功率为 1100 W。">纯电阻对照</button><button id="cePresetMotor" type="button" data-tip="设为教材例题：220 V、线圈 0.4 Ω、电流 5 A、10 s。">教材电动机例题</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电路能量分配实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="用电器两端的电压。理想电源输出电压保持为所选值。"><label><span>电压 U</span><output id="ceOU">220 V</output></label><input id="ceU" type="range" min="20" max="240" step="5" value="220"></div>
+<div class="ctl" data-tip="纯电阻模式中是电热元件电阻；电动机模式中是线圈电阻。"><label><span id="ceRLabel">电阻 R</span><output id="ceOR">44 Ω</output></label><input id="ceR" type="range" min="2" max="80" step="1" value="44"></div>
+<div class="ctl" id="ceCtlI" data-tip="电动机的工作电流由负载决定，不能用 U/R 直接计算。上限不超过堵转电流 U/R，且滑块最高 8 A。"><label><span>负载（工作电流 I）</span><output id="ceOI">5 A</output></label><input id="ceI" type="range" min="0.5" max="8" step="0.1" value="5"></div>
+<div class="ctl" data-tip="通电时间只影响电功、热量和机械能这些累积量，不影响功率。"><label><span>通电时间 t</span><output id="ceOT">10 s</output></label><input id="ceT" type="range" min="1" max="60" step="1" value="10"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">紫色圆点表示常规电流方向，不表示电子本身。能量条严格按当前计算值的比例分段；纯电阻中输入电能全部转为内能，电动机中按教材简化模型只分成机械能和线圈内能。电动机模式中的电流表示由负载决定的实测工作电流，不能用 U=IR 直接求；滑块上限不超过堵转电流 U/R，且最高 8 A。</p>
+</section>

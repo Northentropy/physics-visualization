@@ -1,0 +1,49 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：鸡蛋落在硬面和软垫上</h2>
+<p class="sub" style="margin-bottom:8px">两只同样的鸡蛋以同样的速率落下，左侧落在硬面，右侧落在软垫。调碰前速率和两种作用时间，比较同样的动量变化量如何对应宽窄不同的 F-t 面积、不同大小的平均作用力。竖直实验取向上为正。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点“常用对比”，再点“重放落下”，保持默认 m=0.050 kg、速率3.0 m/s、硬面0.020 s、软垫0.180 s。",
+  "keep": "不改任何滑块，只观察这一次硬面与软垫对比。",
+  "watch": "两侧的冲量面积是否都约等于+0.150 kg·m/s；硬面的平均合外力是否明显更大。"
+ },
+ {
+  "task": "把碰前速率从3.0 m/s调到5.0 m/s，再重放落下。",
+  "keep": "保持鸡蛋质量、硬面0.020 s、软垫0.180 s不变。",
+  "watch": "两条曲线的面积是否一起变大；硬面和软垫的平均力是否都随速率增大。"
+ },
+ {
+  "task": "把软垫作用时间从0.180 s调到0.300 s，再重放落下。",
+  "keep": "保持质量、速率和硬面作用时间不变，只改软垫时间。",
+  "watch": "软垫曲线是否变宽变低但面积仍等于新的 Δp；软垫平均力是否减小。"
+ },
+ {
+  "task": "把硬面作用时间从0.020 s调到0.040 s，再重放落下。",
+  "keep": "保持质量、速率和软垫作用时间不变，只改硬面时间。",
+  "watch": "硬面平均力是否约减半；硬面面积是否仍等于同样的 Δp。"
+ },
+ {
+  "task": "点“极端对比”，观察硬面0.010 s、软垫0.400 s的曲线与读数。",
+  "keep": "保持预设中的质量和速率不变，不再手动微调。",
+  "watch": "两侧面积是否仍相同；硬面平均力与软垫平均力的倍数关系是否接近40倍。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 500" role="img" aria-label="鸡蛋落硬面和软垫实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="两只鸡蛋相同。质量影响 Δp，本实验通常保持不变。"><label><span>鸡蛋质量</span><output id="mtOmass">0.050 kg</output></label><input id="mtMass" type="range" min="0.03" max="0.08" step="0.001" value="0.05"></div>
+<div class="ctl" data-tip="鸡蛋刚接触表面时的速率，只填大小。取向上为正时，碰前速度是负值。"><label><span>碰前速率</span><output id="mtOv">3.0 m/s</output></label><input id="mtV" type="range" min="1" max="6" step="0.1" value="3"></div>
+<div class="ctl" data-tip="鸡蛋在硬面上从接触减速到速率为0所用的时间。"><label><span>硬面作用时间</span><output id="mtOhard">0.020 s</output></label><input id="mtHard" type="range" min="0.01" max="0.08" step="0.005" value="0.02"></div>
+<div class="ctl" data-tip="鸡蛋在软垫上从接触减速到速率为0所用的时间。"><label><span>软垫作用时间</span><output id="mtOsoft">0.180 s</output></label><input id="mtSoft" type="range" min="0.08" max="0.4" step="0.01" value="0.18"></div>
+<div class="ctl" data-tip="载入典型参数或重放当前实验。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="mtPresetBase" type="button">常用对比</button><button id="mtPresetExtreme" type="button">极端对比</button><button id="mtReplay" type="button">重放落下</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">动画显著放慢，硬面和软垫的接触时长按同一放慢比例绘制，长短关系真实保留。F-t 图表示鸡蛋减速阶段所受合外力；曲线下面积按半正弦模型精确等于 Δp，横轴和纵轴都按图中刻度线性缩放。平均合外力由 Δp/Δt 算出；支持力平均值等于平均合外力加鸡蛋重力。鸡蛋是否破碎还受壳体强度、接触形状等影响，本实验台不判断“会不会碎”。</p>
+</section>

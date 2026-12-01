@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：对比落体实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个小球同时从静止释放。蓝色是 A 球、紫色是 B 球；默认忽略空气阻力，可打开明确标注的空气阻力效果示意来比较趋势。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把两球高度都调为 20 m，A 球质量调为 0.5 kg、B 球质量调为 5 kg，空气阻力保持关闭，点“释放”。",
+  "keep": "两球高度相同、空气阻力关闭，只让质量不同。",
+  "watch": "两球下落过程中是否始终一样高、是否同时落地；读数中两球的速度是否每一刻都相同。"
+ },
+ {
+  "task": "把两球质量都调为 1 kg，A 球高度 5 m、B 球高度 20 m，点“释放”。",
+  "keep": "两球质量相同、空气阻力关闭，只让高度不同。",
+  "watch": "哪个球先落地；读数中两者落地时间相差多少——高度变为 4 倍，落地时间是不是也变为 4 倍。"
+ },
+ {
+  "task": "切到“落地时间计算”，把高度调为 20 m 记下落地时间，再切回对比实验验证。",
+  "keep": "都用 h=20 m、忽略空气阻力这一条件。",
+  "watch": "计算器给出的 t=√(2h/g) 与模拟中 20 m 小球的实际落地时间是否一致；落地速度 v=gt 的读数是否对得上。"
+ },
+ {
+  "task": "回到对比实验，两球高度都调为 20 m，A 质量 0.5 kg、B 质量 5 kg，这次打开空气阻力效果示意后再释放。",
+  "keep": "高度相同、只打开阻力示意开关，其他与第一张卡相同。",
+  "watch": "两球是否还同时落地；哪只球更慢；与第一张卡的结果对比，差别是由质量直接造成的还是阻力造成的。"
+ },
+ {
+  "task": "保持阻力示意打开，把两球质量都调为 1 kg、高度都调为 20 m，释放一次。",
+  "keep": "质量、高度都相同，阻力示意保持打开。",
+  "watch": "两球是否恢复同时落地、读数是否一致；想一想：在阻力示意里，真正让下落变快变慢的是质量本身还是质量与阻力的相对关系。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="compare" class="on" data-tip="同时释放两个小球，观察下落高度、速度和落地时间。">对比落体实验</button><button data-mode="calc" data-tip="输入高度，按自由落体公式估算落地时间和落地速度。">落地时间计算</button></div>
+<div id="xp-compare">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="两个小球自由落体对比模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="A 球释放点到地面的高度。改变后模拟重新开始。"><label><span>A 球高度</span><output id="oha">20 m</output></label><input id="inHa" type="range" min="5" max="45" step="1" value="20"></div>
+<div class="ctl" data-tip="B 球释放点到地面的高度。改变后模拟重新开始。"><label><span>B 球高度</span><output id="ohb">20 m</output></label><input id="inHb" type="range" min="5" max="45" step="1" value="20"></div>
+<div class="ctl" data-tip="A 球质量。理想自由落体中质量不影响下落；打开空气阻力示意后才会产生影响。"><label><span>A 球质量</span><output id="oma">1.0 kg</output></label><input id="inMa" type="range" min="0.5" max="5" step="0.5" value="1"></div>
+<div class="ctl" data-tip="B 球质量。理想自由落体中质量不影响下落；打开空气阻力示意后才会产生影响。"><label><span>B 球质量</span><output id="omb">3.0 kg</output></label><input id="inMb" type="range" min="0.5" max="5" step="0.5" value="3"></div>
+<div class="ctl" data-tip="播放、暂停或重置本次下落。模拟时间按真实秒数推进。"><label><span>模拟控制</span><output id="oplaystate">已就绪</output></label><div class="modebar" style="margin-top:4px"><button id="btnPlay" data-tip="从静止同时释放两个小球；再次点击暂停。">▶ 释放</button><button id="btnReset" data-tip="回到释放前状态。">↺ 重置</button></div></div>
+<div class="ctl" data-tip="这是一个定性示意开关：用极简模型表现空气阻力影响趋势，不能精确预测真实物体。默认关闭，关闭时才是理想自由落体。"><label><span>空气阻力效果示意</span><output id="odrag">关闭</output></label><label style="font-size:13px;color:var(--text2);display:flex;gap:7px;align-items:center;margin:0"><input id="inDrag" type="checkbox" style="width:16px;height:16px"> 打开（仅示意，非精确模型）</label></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">默认模型：只受重力、初速度为 0，g 取 9.8 m/s²，因此质量不影响下落。打开“空气阻力效果示意”后，质量较小的球通常更慢，但这只是趋势演示；真实阻力还与形状、姿态、速度和空气密度有关。画面竖直比例统一，球的大小不按质量比例绘制。</p>
+</div>
+<div id="xp-calc" hidden>
+<div class="controls">
+<div class="ctl" data-tip="物体从静止自由落下的高度。计算忽略空气阻力，g 取 9.8 m/s²。"><label><span>下落高度 h</span><output id="ohcalc">20 m</output></label><input id="inHcalc" type="range" min="1" max="100" step="1" value="20"></div>
+<div class="ctl" data-tip="本计算器使用的两个自由落体公式。"><label><span>公式</span></label><div style="font-size:18px;font-weight:650;line-height:1.8">h = ½gt²<br>v = gt</div></div>
+</div>
+<div class="readout" id="calcout"></div>
+<p class="note">由 h=½gt² 可得 t=√(2h/g)，落地速度 v=gt。只适用于只受重力、从静止开始的理想自由落体；有空气阻力时只能作为近似。</p>
+</div>
+</section>

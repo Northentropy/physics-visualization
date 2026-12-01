@@ -1,0 +1,44 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个玩法：切换参考系看同一个人怎样“变速”；做质点判断小测验。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "先把船速调为 2.0 m/s、人相对船调为 0 m/s，参考系选“地面”；看清画面和读数后，只把参考系切到“小船”。",
+  "keep": "船速和人相对船的速度不变，只改变参考系。",
+  "watch": "在地面参考系里人是否随船运动；切到小船参考系后，人是否静止、岸边景物又怎样运动。"
+ },
+ {
+  "task": "保持小船参考系和人相对船 +1.0 m/s 不变，把船速依次调为 0、2、6 m/s。",
+  "keep": "参考系、人相对船的速度不变，只改变船速。",
+  "watch": "在小船参考系中人来回走动的快慢是否相同；“人相对船”的读数大小是否保持 1.0 m/s（正负号会随转身变化），岸上景物后退的快慢又怎样变。"
+ },
+ {
+  "task": "回到地面参考系，把船速固定为 2.0 m/s；人相对船先调为 +1.0 m/s，再调为 -2.0 m/s。",
+  "keep": "船速不变，只改变人相对船的速度大小和方向。",
+  "watch": "当“人相对船”显示为 -2.0 m/s 时，“人相对地面”为什么是 0；人转身后这个读数又怎样变。"
+ },
+ {
+  "task": "切到“质点判断测验”，完成一轮 7 题；每题回答前先说出“研究的问题是什么”，再判断。",
+  "keep": "判断标准不变：只看大小、形状或转动是否影响研究问题，不按物体大小直接判断。",
+  "watch": "地球、列车等同一类物体在不同问题中的结论是否会改变；答错时记录自己用了哪条错误标准。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="frame" class="on" data-tip="同一个人的运动，在不同参考系里看起来完全不同。">参考系切换</button><button data-mode="masspoint" data-tip="判断各个情景中物体能否看成质点。">质点判断测验</button></div>
+<div id="xp-frame">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="参考系演示动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="船相对地面的速度。也就是水流行船的速度。"><label><span>船速 v船</span><output id="ovb">2.0 m/s</output></label><input id="inVb" type="range" min="0" max="6" step="0.5" value="2"></div>
+<div class="ctl" data-tip="人相对船的走动速度。正数表示先朝船头（向右），负数表示先朝船尾（向左），走到端点会转身；0 表示站在船上不动。"><label><span>人相对船 v人</span><output id="ovp">1.0 m/s</output></label><input id="inVp" type="range" min="-3" max="3" step="0.5" value="1"></div>
+<div class="ctl" data-tip="选择用哪个参考系来观察。画面会切换到跟着这个参考系一起动。"><label><span>参考系</span></label><div class="modebar" id="framepick" style="margin-top:4px"><button data-fr="ground" class="on">地面</button><button data-fr="boat">小船</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">画面是示意动画，尺寸不按真实比例；虚线轨迹是人在所选参考系中走过的路径。</p>
+</div>
+<div id="xp-mp" hidden>
+<div id="mpquiz"></div>
+<div class="readout" id="mpscore"></div>
+<p class="note">判断标准只有一条：研究的问题里，物体的大小和形状是否会影响结论。</p>
+</div>
+</section>

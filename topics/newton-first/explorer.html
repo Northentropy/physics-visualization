@@ -1,0 +1,37 @@
+<section class="explorer card" aria-label="伽利略斜面理想实验台">
+<h2 style="margin-top:0">试一试：伽利略斜面理想实验</h2>
+<p class="sub" style="margin-bottom:8px">按伽利略的推理顺序操作：先把等效摩擦调到 0（在思想中去掉摩擦），再减小第二个斜面的倾角，最后放到 0°。有摩擦时倾角越小，耗能路程越长，最高高度反而可能更低，这并不推翻理想推理。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把等效摩擦 μ 调为 0、释放高度调为 1.2 m；分别在第二个斜面倾角 24°、14°、6° 下点击释放，等小球到达右侧最高点后记录读数。",
+  "keep": "摩擦和释放高度不变，只改变第二个斜面的倾角。",
+  "watch": "三种倾角下“右侧最高”是否都接近释放高度；倾角越小，冲上斜面的水平距离是否越长。"
+ },
+ {
+  "task": "保持 μ 为 0、释放高度为 1.2 m，把第二个斜面倾角调为 0°，点击释放后观察一段时间，必要时用暂停按钮停下来读数。",
+  "keep": "摩擦和释放高度不变，只把第二个斜面完全放平。",
+  "watch": "小球是否一直前进；“离坡底距离”是否持续增加；蓝色速度箭头的长度是否基本不变，理论判断是否显示“不停下”。"
+ },
+ {
+  "task": "把第二个斜面倾角调为 0°、释放高度固定为 1.2 m；把 μ 依次调为 0、0.10、0.20，每次都重新释放并比较小球在水平面上的运动。",
+  "keep": "倾角和释放高度不变，只改变等效摩擦。",
+  "watch": "μ 为 0 时小球是否不停下；μ 越大时停止距离怎样变化、红色阻力箭头怎样变化；由此说明水平面上停下是阻力改变了运动状态，不是缺少维持运动的力。"
+ },
+ {
+  "task": "保持倾角为 14°、μ 为 0，把释放高度依次调为 0.6 m、1.0 m、1.5 m，每次都重新释放。",
+  "keep": "倾角和摩擦不变，只改变释放高度。",
+  "watch": "释放高度改变后，小球是否仍回到接近原来的高度；改变实验尺度会不会改变“无摩擦时回到原高度”的推理结论。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="伽利略斜面理想实验模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="第二个斜面的倾角。请先把 μ 调为 0，再比较不同倾角下的运动距离；0° 表示右侧完全放平。"><label><span>第二个斜面倾角</span><output id="xang">24°</output></label><input id="inAng" type="range" min="0" max="28" step="1" value="24"></div>
+<div class="ctl" data-tip="等效阻力系数。伽利略推理的第一步是在思想中把它去掉（调为 0）；有摩擦时，减小倾角会增加耗能路程。"><label><span>等效摩擦 μ</span><output id="xmu">0.00</output></label><input id="inMu" type="range" min="0" max="0.2" step="0.01" value="0"></div>
+<div class="ctl" data-tip="小球释放高度。高度只改变运动快慢和尺度，不改变“无摩擦时回到原高度”的推理。"><label><span>释放高度</span><output id="xh0">1.20 m</output></label><input id="inH" type="range" min="0.6" max="1.5" step="0.1" value="1.2"></div>
+<div class="ctl" data-tip="从左侧斜面顶端由静止释放小球。拖动滑杆后会回到待释放状态，需要再次点击释放。"><label><span>实验控制</span></label><div class="modebar" style="margin-top:4px"><button id="xrelease" data-tip="重新释放小球。">↻ 重新释放</button><button id="xfreeze" data-tip="暂停或继续模拟。">暂停</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">简化说明：用质点/滑块模拟小球，阻力用滑动摩擦近似，画面长度不按真实实验装置比例；摄像机会跟随小球。伽利略理想实验是无法真实完成的、建立在实验事实上的理想化推理；动画统一慢放，不改变各物理量之间的比例关系。</p>
+</section>

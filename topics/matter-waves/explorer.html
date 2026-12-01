@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：物质波实验台</h2>
+<p class="sub" style="margin-bottom:8px">上方切换三个探究。波长按 λ=h/p 精确计算（h=6.62607015×10⁻³⁴ J·s）；衍射环半径只按“随波长增大而增大”的定性关系绘制。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“德布罗意波长计算器”中选择“电子”，把速度指数从 5.00 调到 7.00。",
+  "keep": "粒子保持电子不变，只改变速度。",
+  "watch": "动量 p 和波长 λ 如何变化；λ 是否从约 7.3×10⁻⁹ m 缩短到约 7.3×10⁻¹¹ m；对数标尺上电子标记是否向短波方向移动。"
+ },
+ {
+  "task": "把粒子换成“子弹（宏观示例）”，速度保持默认附近的量级。",
+  "keep": "只切换粒子种类，观察同一速度量级下的差别。",
+  "watch": "子弹的 λ 是否落在 10⁻³⁴ m 量级，远离原子尺度；读数区是否提示波动性不可观察。"
+ },
+ {
+  "task": "切到“电子衍射”，把加速电压从 400 V 降到 10 V。",
+  "keep": "其他设置不变，只改变加速电压。",
+  "watch": "波长 λ 是否变长；屏上衍射环半径是否随 λ 变大而增大，环数是否变化。"
+ },
+ {
+  "task": "保持电压不变，把模式切到“同动能对比”，选择“电子 vs 质子”，把动能指数从 1.00 调到 4.00。",
+  "keep": "两种粒子的动能始终相同，只改变动能大小。",
+  "watch": "电子的 λ 是否始终大于质子；两者波长之比是否约等于 √(mp/me)≈43，不随动能改变。"
+ },
+ {
+  "task": "在“同动能对比”中把质子换成中子再比较一次。",
+  "keep": "动能保持不变，只换比较对象。",
+  "watch": "中子与质子质量几乎相同，它们的 λ 是否几乎一样；这说明 λ=h/p 只与质量和动量有关。"
+ }
+]
+</script>
+<div class="modebar" id="mwModes"><button data-mwmode="calc" class="on" data-tip="选择粒子和速度，计算德布罗意波长 λ=h/p。">德布罗意波长计算器</button><button data-mwmode="diff" data-tip="调节加速电压，观察电子束穿过晶体后的衍射环。">电子衍射</button><button data-mwmode="ke" data-tip="电子、质子、中子动能相同时比较德布罗意波长。">同动能对比</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="物质波实验台"><g id="xscene"></g></svg>
+<div class="controls" id="mwCalcControls">
+<div class="ctl" data-tip="选择粒子种类。质量越大，同样速度下动量越大、波长越短。"><label><span>粒子</span><output id="mwOPart">电子</output></label><select id="mwPart" style="width:100%"><option value="e" selected>电子 e⁻（9.11×10⁻³¹ kg）</option><option value="p">质子 p（1.67×10⁻²⁷ kg）</option><option value="n">中子 n（1.67×10⁻²⁷ kg）</option><option value="a">α 粒子/氦核（6.64×10⁻²⁷ kg）</option><option value="b">子弹（0.01 kg 示例）</option></select></div>
+<div class="ctl" data-tip="速度用对数滑块：显示的是 log₁₀(v/ m·s⁻¹)。例如 6.00 表示 v=10⁶ m/s，覆盖从日常物体到近光速电子的范围。"><label><span>速度指数 log₁₀(v / m·s⁻¹)</span><output id="mwOV">6.00</output></label><input id="mwV" type="range" min="-1" max="8" step="0.01" value="6"></div>
+</div>
+<div class="controls" id="mwDiffControls" hidden>
+<div class="ctl" data-tip="电子经电压 U 加速后动能 eU=½mv²，德布罗意波长 λ=h/√(2m·e·U)。电压越低波长越长。"><label><span>加速电压 U</span><output id="mwOU">100 V</output></label><input id="mwU" type="range" min="10" max="400" step="5" value="100"></div>
+<div class="ctl" data-tip="波长标尺按 λ=h/p 计算；衍射环半径只表示随波长增大而增大的定性关系。"><label><span>演示</span><output id="mwOAnim">动画中</output></label><label style="justify-content:flex-start;gap:8px;color:var(--text)"><input id="mwAnim" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--accent)">播放电子运动</label></div>
+</div>
+<div class="controls" id="mwKeControls" hidden>
+<div class="ctl" data-tip="两种粒子的动能始终相同。动能用对数滑块：显示 log₁₀(E/eV)，例如 1.00 表示 10 eV。"><label><span>动能指数 log₁₀(E/eV)</span><output id="mwOLogE">1.00</output></label><input id="mwLogE" type="range" min="0" max="6" step="0.01" value="1"></div>
+<div class="ctl" data-tip="比较的两种粒子。注意质子和中子质量几乎相同，波长也几乎相同。"><label><span>粒子对</span><output id="mwOPair">电子 vs 质子</output></label><select id="mwPair" style="width:100%"><option value="e-p" selected>电子 vs 质子</option><option value="e-n">电子 vs 中子</option><option value="p-n">质子 vs 中子</option></select></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">λ=h/p 中 p 是动量（p=mv），不是速度也不是动能。对数标尺每跨一个数量级相差 10 倍。电子经电压加速按非相对论近似 λ=h/√(2m·e·U)，与教材“100 V 加速后 λ≈0.12 nm”一致；动能很大时相对论修正会使结果偏小，本台未计入。同动能下 λ∝1/√(mE)，所以轻粒子的波长更长。</p>
+</section>

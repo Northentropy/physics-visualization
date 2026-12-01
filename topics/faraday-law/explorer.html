@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.fd-actions{grid-column:span 2}}
+.fd-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：法拉第电磁感应定律实验台</h2>
+<p class="sub" style="margin-bottom:8px">线圈两端接电压表（教材"做一做"的接法）。点击插入或拔出，青色是穿过线圈的磁通量，粉色是感应电动势。磁通量、变化率和电动势由同一教学模型逐帧计算：E = n·ΔΦ/Δt 严格成立，速度加倍则峰值电动势加倍，匝数加倍也加倍。磁铁静止时磁通量可以最大，但变化率为零，电动势就是零。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认匝数，把运动速度调到最慢（16 %/s），点击“插入”，等磁铁完全进入线圈。",
+  "keep": "匝数、插入起点和终点不变，只用较慢的速度插入。",
+  "watch": "插入过程中电压表偏转；读数栏“本次峰值 |E|”记下来——这是慢插的峰值电动势。"
+ },
+ {
+  "task": "点击重置，把运动速度调到 32 %/s（正好两倍），再点击“插入”到同一终点。",
+  "keep": "匝数不变，插入起点和终点与上一张卡相同——磁通量变化量 ΔΦ 完全相同，只是时间减半。",
+  "watch": "本次峰值 |E| 是否约为上次的两倍：同样的 ΔΦ，Δt 减半，变化率加倍，电动势加倍。"
+ },
+ {
+  "task": "磁铁完全插入后保持不动，观察至少 2 秒。",
+  "keep": "不要点击拔出，也不要移动插入深度滑块。",
+  "watch": "磁通量 Φ 是否保持在最大值附近；变化率和电动势是否都回到 0——磁通量最大时电动势反而是零。"
+ },
+ {
+  "task": "点击重置，把匝数从 500 调到 1000，保持速度不变再插入一次。",
+  "keep": "运动速度、插入起点终点与上一次相同，只改变匝数。",
+  "watch": "磁通量和变化率读数是否与匝数无关、保持不变；峰值电动势是否按匝数比例放大（约两倍）。"
+ },
+ {
+  "task": "磁铁在线圈中时点击“拔出”，观察一次完整的拔出过程。",
+  "keep": "匝数和速度保持不动，只改变运动方向。",
+  "watch": "电动势符号是否反过来（电压表反向偏转）；峰值大小规律是否和插入时相同——方向由楞次定律管，大小由变化率管。"
+ },
+ {
+  "task": "用鼠标快速来回拖动“插入深度”滑块几次。",
+  "keep": "不按自动插入按钮，只手动拖动。",
+  "watch": "拖得越快电动势越大；滑块停下的瞬间，无论停在什么位置，电动势都立刻归零。"
+ }
+]
+</script>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="法拉第电磁感应定律实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl fd-actions" data-tip="磁铁自动插入或拔出。停下后磁通量不再变化，感应电动势立刻为零。"><label><span>磁铁操作</span></label><div class="modebar" style="margin-top:4px"><button id="fdInsert">↓ 插入</button><button id="fdPull">↑ 拔出</button><button id="fdStop">停止</button><button id="fdReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="0 表示磁铁远离线圈，100 表示完全插入。手动拖动也会造成磁通量变化，可以拖得很快。"><label><span>插入深度</span><output id="fdOPos">8%</output></label><input id="fdPos" type="range" min="4" max="96" step="1" value="8"></div>
+<div class="ctl" data-tip="只改变运动快慢。同样的起终点，速度加倍则变化率加倍、电动势加倍。"><label><span>运动速度</span><output id="fdOSpeed">16 %/s</output></label><input id="fdSpeed" type="range" min="16" max="90" step="2" value="16"></div>
+<div class="ctl" data-tip="线圈匝数。每匝磁通量相同，n 匝相当于 n 个单匝电源串联，电动势按匝数放大。"><label><span>线圈匝数 n</span><output id="fdOTurns">500 匝</output></label><input id="fdTurns" type="range" min="100" max="1000" step="50" value="500"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">符号约定：取向下为磁通量正方向（N 极朝线圈，原磁场向下）。电动势按 E = −n·ΔΦ/Δt 计算，负号体现楞次定律的方向（插入时与拔出时相反），电压表向哪边偏只取决于接线约定；实验台重点关注大小 |E| = n·|ΔΦ/Δt|。磁通量按单匝等效值显示；单匝最大磁通量 0.384 mWb 来自 0.32 T、12 cm² 的教学模型。电压表正负偏转只是接线方向的约定；满度 0.2 V，超出时指针停在满度但读数栏仍显示真实计算值。画面中的磁铁、线圈和电压表都是示意画法。</p>
+</section>

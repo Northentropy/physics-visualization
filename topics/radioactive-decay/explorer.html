@@ -1,0 +1,60 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #itBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#itPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#itPanel h3{margin:0 0 6px;font-size:17px}
+#itBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#itEq{margin-top:10px;background:var(--surface1);border:1px solid var(--border-strong);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.9;text-align:center}
+#itEq .ck{color:var(--text2);font-size:13px;display:block}
+.eqbtn.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.isobtn.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+</style>
+<h2 style="margin-top:0">试一试：原子核随机衰变与半衰期</h2>
+<p class="sub" style="margin-bottom:8px">上半部分是一群原子核：每个核都有一个随机的衰变时刻，时间轴以“半衰期”为单位。点“播放衰变”或拖动时间，看蓝色未衰变核逐渐变成绿色已衰变核；下方曲线是理论值 N=N₀(1/2)^(t/T₁/₂)（虚线为各半衰期倍数的参考线）。切换核素，半衰期数值变了，但“过一个半衰期剩一半”的规律不变。下面还有衰变方程演示，核对质量数和电荷数守恒。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"保持氡-222，点“播放衰变”，等时间轴走到 t=1（一个半衰期）附近暂停。",
+  "keep":"播放过程中不要拖动时间轴；只看蓝色和绿色圆点的数量比例。",
+  "watch":"剩余蓝色核是否约为初始的一半；对照下方理论曲线，实测点是否落在附近（统计涨落允许偏差）。"
+ },
+ {
+  "task":"继续播放到 t=2、t=3，分别记录剩余核数占初始的比例。",
+  "keep":"同一核素、同一组原子核，不要中途换核素或复位。",
+  "watch":"剩余比例是否依次约为 1/4、1/8；体会指数下降不是线性下降。"
+ },
+ {
+  "task":"切换到碳-14（半衰期 5 730 年），再播放到 t=1。",
+  "keep":"只换核素，时间轴单位仍是“该核素的半衰期”。",
+  "watch":"虽然实际半衰期天差地别，但“过一个半衰期剩一半”的规律是否一样；说明半衰期是各核素自身的属性。"
+ },
+ {
+  "task":"在下方方程演示中依次点 α衰变、β衰变两张卡。",
+  "keep":"只看方程上方的守恒核对行（质量数、电荷数）。",
+  "watch":"α 衰变质量数减 4、电荷数减 2；β 衰变质量数不变、电荷数加 1；两边是否都守恒。"
+ },
+ {
+  "task":"点 β衰变实质卡，再对照核素选择区的碳-14。",
+  "keep":"先看 ¹₀n→¹₁H+⁰₋₁e 这张卡，再看碳-14 的衰变方程。",
+  "watch":"中子变成质子加电子后，新核为什么质量数不变、电荷数加 1；为什么说 β 电子不是核外电子跑出来的。"
+ }
+]
+</script>
+<div id="itBtns"><button class="isobtn on" data-itiso="rn222" data-tip="氡-222：半衰期 3.8 d，α 衰变为钋-218。">氡-222</button><button class="isobtn" data-itiso="th234" data-tip="钍-234：半衰期 24 d，β 衰变为镤-234。">钍-234</button><button class="isobtn" data-itiso="c14" data-tip="碳-14：半衰期 5 730 年，β 衰变为氮-14。">碳-14</button><button id="itPlay" data-tip="让时间轴从 0 自动走到 4 个半衰期。">播放衰变</button><button id="itReset" data-tip="时间归零、原子核全部复原。">复位</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="放射性衰变模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="初始未衰变原子核的个数；圆点数量按此数缩放到固定网格。"><label><span>初始原子核数 N₀</span><output id="itON">200</output></label><input id="itN0" type="range" min="40" max="240" step="20" value="200"></div>
+<div class="ctl" data-tip="时间以该核素半衰期为单位：1 表示经过一个半衰期。"><label><span>时间 t / T₁/₂</span><output id="itOT">0.00</output></label><input id="itT" type="range" min="0" max="4" step="0.02" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="itEqBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="eqbtn" data-iteq="alpha" data-tip="铀-238 的 α 衰变方程。">α 衰变</button><button class="eqbtn" data-iteq="beta" data-tip="钍-234 的 β 衰变方程。">β 衰变</button><button class="eqbtn" data-iteq="betaN" data-tip="β 衰变的微观实质：中子转化。">β 衰变实质</button><button class="eqbtn" data-iteq="gamma" data-tip="γ 射线伴随 α/β 衰变的能级跃迁。">γ 伴随</button></div>
+<div id="itEq" aria-live="polite"></div>
+<div id="itPanel" aria-live="polite"></div>
+<p class="note">教学模型：每个原子核分配一个服从指数分布的随机衰变时刻（尺度为所选核素半衰期），所以任意时刻的实测剩余数围绕理论值 N=N₀(1/2)^(t/T₁/₂) 波动——这正是半衰期“统计规律”的直观体现；半衰期实际值氡-222 为 3.8 d、钍-234 为 24 d、碳-14 为 5 730 年。原子核圆点数量按 N₀ 映射到固定网格，颜色只表示“未衰变/已衰变”两种状态，不区分衰变产物；衰变类型（α/β/γ）只在方程演示区展示。</p>
+</section>

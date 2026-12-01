@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：碰撞类型与质量比实验台</h2>
+<p class="sub" style="margin-bottom:8px">调两球质量与一维初速度，切换弹性、一般非弹性或完全非弹性碰撞，观察末速度、总动量、总动能和动能损失比例。页面统一取向右为正；小球 1 初始在左，小球 2 初始在右，只有 v₁&gt;v₂ 时才会相撞。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "设 m₁=m₂=0.600 kg、v₁=+0.800 m/s、v₂=0，选择“弹性碰撞”，点“重放碰撞”。",
+  "keep": "保持两球质量相等，且小球 2 碰前静止；恢复系数滑块不参与弹性模式。",
+  "watch": "碰后是否 v₁′=0、v₂′=+0.800 m/s，像交换速度；动能损失比例是否为 0。"
+ },
+ {
+  "task": "保持弹性碰撞，设 m₁=2.000 kg、m₂=0.020 kg、v₁=+0.800 m/s、v₂=0，重放。",
+  "keep": "只改变两个质量，不改变初速度和碰撞类型。",
+  "watch": "v₁′是否很接近 +0.800 m/s，v₂′是否很接近 +1.600 m/s；这就是 m₁≫m₂ 时 v₂′≈2v₁ 的趋势。"
+ },
+ {
+  "task": "把质量反过来：m₁=0.020 kg、m₂=2.000 kg，其他不变，重放。",
+  "keep": "仍为弹性碰撞，v₁=+0.800 m/s、v₂=0。",
+  "watch": "v₁′是否为负并很接近 −0.800 m/s，v₂′是否很小但不为 0；理解“轻物弹回、重物近似不动”。"
+ },
+ {
+  "task": "恢复成 m₁=m₂=0.600 kg、v₁=+0.800 m/s、v₂=0，切换到“完全非弹性”，重放。",
+  "keep": "保持等质量和小球 2 静止，只改变碰撞类型。",
+  "watch": "两球是否以 +0.400 m/s 共同运动；动能损失比例是否为 50%，而不是 100%。"
+ },
+ {
+  "task": "切换到“一般非弹性”，把恢复系数调为 0.45，重放。",
+  "keep": "保持刚才的质量与初速度不变，只改变碰撞类型和恢复系数。",
+  "watch": "两球是否仍分开但分离速度变小；动能损失是否大于弹性碰撞、小于完全非弹性碰撞。"
+ },
+ {
+  "task": "点“教材粘连练习”预设，核对 m₁=0.400 kg、m₂=0.200 kg、v₁=+0.150 m/s、v₂=−0.100 m/s。",
+  "keep": "不再改任何滑块，直接读碰后共同速度和能量读数。",
+  "watch": "共同速度是否约为 +0.0667 m/s，动能损失是否约为 0.00417 J（即 4.17×10⁻³ J）；方向是否与 +15 cm/s 的滑块原方向一致。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="碰撞类型实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="小球 1 的质量。两球外壳大小相同，只作为一维运动物体的质点化代表；内部色芯大小随质量略有变化。"><label><span>m₁ 质量</span><output id="coOm1">0.600 kg</output></label><input id="coM1" type="range" min="0.02" max="2" step="0.001" value="0.6"></div>
+<div class="ctl" data-tip="小球 2 的质量。两球外壳大小相同，只作为一维运动物体的质点化代表；内部色芯大小随质量略有变化。"><label><span>m₂ 质量</span><output id="coOm2">0.600 kg</output></label><input id="coM2" type="range" min="0.02" max="2" step="0.001" value="0.6"></div>
+<div class="ctl" data-tip="碰撞前小球 1 的有正负号速度；向右为正，向左为负。小球 1 初始在左。"><label><span>v₁ 初速度</span><output id="coOv1">+0.800 m/s</output></label><input id="coV1" type="range" min="-1.2" max="1.2" step="0.001" value="0.8"></div>
+<div class="ctl" data-tip="碰撞前小球 2 的有正负号速度；向右为正，向左为负。小球 2 初始在右。"><label><span>v₂ 初速度</span><output id="coOv2">0 m/s</output></label><input id="coV2" type="range" min="-1.2" max="1.2" step="0.001" value="0"></div>
+<div class="ctl" data-tip="选择一维碰撞类型。弹性碰撞 e=1；完全非弹性碰撞 e=0，碰后粘连；一般非弹性碰撞 0<e<1。"><label><span>碰撞类型</span></label><div class="modebar" id="coTypes" style="margin-top:4px;flex-wrap:wrap"><button data-cotype="elastic" class="on">弹性碰撞</button><button data-cotype="inelastic">一般非弹性</button><button data-cotype="sticky">完全非弹性</button></div></div>
+<div class="ctl" data-tip="恢复系数 e 只用于一般非弹性碰撞：e 越接近 1，动能损失越小；e 越接近 0，越接近完全非弹性碰撞。"><label><span>恢复系数 e</span><output id="coOe">0.45</output></label><input id="coE" type="range" min="0.1" max="0.9" step="0.01" value="0.45"></div>
+<div class="ctl" data-tip="载入一组便于观察的预设，或重放当前参数下的碰撞。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="coPresetEqual" type="button">等质量弹性</button><button id="coPresetHeavy" type="button">重撞轻</button><button id="coPresetLight" type="button">轻撞重</button><button id="coPresetText" type="button">教材粘连练习</button><button id="coReplay" type="button">重放碰撞</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">碰撞动画被放慢，速度箭头长度只在同一次演示内按速度大小成比例；极小速度会用最短可见长度画出，此时长度不代表比例。画面宽度有限，空间比例会随参数自动缩放，并为速度箭头预留活动空间。两球边缘刚好接触时才改变速度，不穿模；完全非弹性碰撞后保持接触并共同运动。若 v₁≤v₂，小球 1 追不上小球 2，不会碰撞。碰撞时间视为极短，因此三种类型在碰撞瞬间都按动量守恒计算；“一般非弹性”用恢复系数 e 表示相对分离速度与相对接近速度之比。动能损失比例由 (Ek−Ek′)/Ek 真实计算。完全非弹性碰撞在相同初态和动量守恒约束下末动能最小，但总动量不为 0 时不会损失全部动能。</p>
+</section>

@@ -1,0 +1,46 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：谁来提供向心力</h2>
+<p class="sub" style="margin-bottom:8px">调节质量、半径和角速度，观察线速度与向心力怎样变化；再切换具体情境，判断向心力由谁提供。红色箭头始终从受力物体出发、指向圆心。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "情境选“细线拉小球”，把半径调为 0.80 m、角速度调为 2.0 rad/s；依次把质量调为 0.20 kg、0.40 kg、0.80 kg。",
+  "keep": "半径、角速度和具体情境不变，只改变质量。",
+  "watch": "质量加倍时向心力 Fₙ 是否也加倍；v 的读数是否不变；这对应 Fₙ=mω²r 中哪个量的作用。"
+ },
+ {
+  "task": "保持细线小球情境，把质量调为 0.50 kg、半径调为 1.00 m；依次把角速度调为 1.0 rad/s、2.0 rad/s、4.0 rad/s。",
+  "keep": "质量和半径不变，只改变角速度。",
+  "watch": "角速度加倍时 Fₙ 是否变为 4 倍；v 怎样变化；周期 T 怎样反向变化。"
+ },
+ {
+  "task": "把质量固定为 0.50 kg、角速度固定为 2.0 rad/s；依次把半径调为 0.50 m、1.00 m、2.00 m。",
+  "keep": "质量和角速度不变，只改变半径。",
+  "watch": "半径加倍时 v 和 Fₙ 是否都加倍；红色箭头变长与哪个读数对应。"
+ },
+ {
+  "task": "质量固定为 0.50 kg，依次调成三组：r=0.50 m、ω=4.0 rad/s；r=1.00 m、ω=2.0 rad/s；r=2.00 m、ω=1.0 rad/s。",
+  "keep": "让线速度始终为 2.0 m/s；半径增大时同步把角速度调小。",
+  "watch": "v 不变时，半径加倍，Fₙ 是否减半；这与“ω 不变时 Fₙ 随 r 增大”为什么不矛盾。"
+ },
+ {
+  "task": "把质量调为 0.50 kg、半径 1.00 m、角速度 2.0 rad/s；依次切换细线小球、转台小物体、空中飞椅、地球绕太阳四个情境。",
+  "keep": "三个滑杆数值不变，只改变具体情境；每次都读“提供者”和情境分析。",
+  "watch": "红色箭头仍指向圆心，但向心力分别由哪种真实力或哪几个力的合力提供；受力分析时能不能再额外画一个“向心力”。"
+ }
+]
+</script>
+<div id="xp-centripetal">
+<svg id="xsvg" viewBox="0 0 680 360" role="img" aria-label="圆周运动与向心力模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="受力物体的质量。质量越大，所需向心力越大。"><label><span>质量 m</span><output id="om">0.20 kg</output></label><input id="inM" type="range" min="0.05" max="2" step="0.05" value="0.2"></div>
+<div class="ctl" data-tip="圆周轨道半径。角速度不变时，半径越大，所需向心力越大。"><label><span>半径 r</span><output id="or">0.80 m</output></label><input id="inR" type="range" min="0.2" max="2" step="0.05" value="0.8"></div>
+<div class="ctl" data-tip="角速度。向心力与角速度的平方成正比，加倍会变成四倍。"><label><span>角速度 ω</span><output id="ow">2 rad/s</output></label><input id="inW" type="range" min="0.5" max="8" step="0.1" value="2"></div>
+<div class="ctl" data-tip="切换教材中的典型情境，看具体由哪种力提供向心力。"><label><span>具体情境</span></label><select id="inCase" style="width:100%;margin-top:2px"><option value="string">细线拉小球（光滑桌面）</option><option value="disk">转台上的小物体</option><option value="swing">空中飞椅</option><option value="earth">地球绕太阳</option></select></div>
+<div class="ctl" data-tip="暂停或继续转动；重置会把物体带回上方起点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnRun" class="on">❚❚ 暂停</button><button id="btnHome">↺ 重置位置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note" id="caseNote"></p>
+<p class="note">红色箭头表示向心力，从受力物体出发并指向圆心；绿色箭头表示速度，沿切线方向。箭头长度为了放进画面采用压缩比例，只用于比较相对大小，不按真实比例。画面转动做了慢放，但各量的计算不慢放。实验台按理想化匀速圆周运动直接计算，忽略空气阻力等次要因素。</p>
+</div>
+</section>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 可视化讲解</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>{{TITLE}}</h1>
+<p class="sub">{{SUBTITLE}}</p>
+
+<section class="walk" aria-label="分步导览">
+<svg viewBox="{{VIEWBOX}}" role="img" aria-label="{{TITLE}}分步动画"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/></marker></defs><g id="dyn"></g><text id="startHint" class="th" x="{{HINT_X}}" y="{{HINT_Y}}" text-anchor="middle" dominant-baseline="central">{{START_HINT}}</text></svg>
+<div id="cap" aria-live="polite"><div id="capch"></div><p id="captext"></p><div id="caphint"></div></div>
+<div id="scrub" data-tip="拖动这里，可以跳到动画的任意位置。刻度表示章节开始。"><div class="track"></div><div class="fill"></div><div id="ticks"></div><div class="knob"></div></div>
+<div class="prow"><button id="play" data-tip="播放或暂停导览。每讲完一步会自动暂停。">▶ 播放</button><button id="replay" data-tip="回到当前这一步的开头重新播放。">↺ 重播本步</button><button id="prev" data-tip="回到上一步的开头。">◂ 上一步</button><button id="next" data-tip="跳到下一步的开头。">下一步 ▸</button><select id="speed" data-tip="调整播放速度。"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span id="time"></span></div>
+<div id="chips"></div>
+</section>
+
+{{EXPLORER_SECTION}}
+
+{{TEACHING_DESIGN}}
+
+<section class="sources">
+<h2>简化说明</h2>
+<p>{{SIMPLIFICATIONS}}</p>
+<h2>来源</h2>
+<ol>
+{{SOURCES}}
+</ol>
+</section>
+<div id="tip"></div>
+</main>
+
+<script>
+{{CORE_PRE}}
+{{PACKS}}
+{{TOPIC_JS}}
+{{CORE_POST}}
+if(typeof initExplorer==='function')initExplorer();
+seek(0,false);requestAnimationFrame(tick);
+</script>
+</body>
+</html>

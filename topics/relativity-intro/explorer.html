@@ -1,0 +1,41 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：速度多快，时间和长度差多少</h2>
+<p class="sub" style="margin-bottom:8px">调节物体速度与光速的比值 v/c，观察时间延缓和长度收缩的比例，再看看在不同速度下，牛顿力学的经典近似误差有多大。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把 v/c 依次调为 0、0.2、0.5、0.99，记录每次的“时间延缓”和“长度收缩”读数。",
+  "keep": "观察对象和计算公式不变，只改变速度与光速的比值 v/c。",
+  "watch": "v/c 越接近 1，Δt/Δτ 是否越大、l/l₀ 是否越小；变化是不是均匀增加，还是在接近光速时急剧变大。"
+ },
+ {
+  "task": "依次点击“8 km/s”和“0.99c”两个预设，比较底部结论条和 μ 子平均寿命读数。",
+  "keep": "观察项目和计算公式不变，只改变速度。",
+  "watch": "8 km/s 时相对论效应为什么微乎其微；0.99c 时 μ 子寿命为什么由 3.0 μs 变为约 21 μs。"
+ },
+ {
+  "task": "点击“0.99c”，按重置后让动画运行，观察两只钟指针；过一会儿暂停，再继续观察。",
+  "keep": "速度保持 0.99c 不变，只比较同一段时间内两只钟的走动。",
+  "watch": "地面上的钟是否转得更快；这不是钟坏了，而是地面参考系测得运动参考系中的时间进程变慢。"
+ },
+ {
+  "task": "点击“0.2c”，同时记录“时间延缓 Δt/Δτ”和“长度收缩 l/l₀”两个读数。",
+  "keep": "速度保持 0.2c 不变，只比较同一速度下的两种相对论效应。",
+  "watch": "两个读数是否互为倒数，乘积是否约为 1；时间变长和长度变短说的是不同测量量，不能混为一谈。"
+ },
+ {
+  "task": "从 0 开始缓慢拖动 v/c 滑块直到 0.99，盯住“经典近似偏差”这一行。",
+  "keep": "比较标准不变：都看 (Δt−Δτ)/Δτ 的百分比，只改变速度。",
+  "watch": "低速时偏差为什么可以忽略，牛顿力学为什么是很好的近似；接近光速时经典结果怎样明显失效。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 330" role="img" aria-label="相对论效应实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="物体速度与真空中光速的比值。0 表示静止，0.99 表示光速的 99%。拖动滑块连续改变速度。"><label><span>速度 v/c</span><output id="obeta">0.6</output></label><input id="inBeta" type="range" min="0" max="0.99" step="0.001" value="0.6"></div>
+<div class="ctl" data-tip="一键设为教材或现实中典型的速度，看看效应大小相差多少。"><label><span>典型速度</span></label><div class="modebar" id="xpresets" style="margin-top:4px;flex-wrap:wrap"><button data-beta="0.0000266858" data-tip="教材练习中的飞船速度 8 km/s，约是光速的十万分之二点七。">8 km/s</button><button data-beta="0.2" data-tip="教材开头问题中星际飞船的速度 0.2c。">0.2c</button><button data-beta="0.5" data-tip="光速的一半。">0.5c</button><button data-beta="0.99" data-tip="教材中 μ 子的飞行速度 0.99c。">0.99c</button></div></div>
+<div class="ctl" data-tip="暂停或继续两只钟表的转动；重置让指针回到正上方。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">两只钟的指针转速按时间延缓的比例绘制：地面上的钟走一圈时，运动的钟走不完一圈，速度越接近光速差别越明显。右侧杆长沿运动方向绘制：虚线框是与杆相对静止时测得的杆长 l₀，橙色杆是在杆以速度 v 运动的参考系中（即以 v 相对杆运动的观察者）测得的长度 l。所有数值按教材公式 Δt=Δτ/√(1−(v/c)²) 与 l=l₀√(1−(v/c)²) 直接计算；物体速度不能超过光速，所以 v/c 最大取 0.99。</p>
+</section>

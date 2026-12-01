@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：横波与纵波的形成实验台</h2>
+<p class="sub" style="margin-bottom:8px">切换绳上的横波和弹簧中的纵波，改变波速、周期、振幅，并标记一个质点。重点核对：波形向前传播，介质质点不随波迁移。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持横波模式、波速 1.2 m/s、周期 1.6 s、振幅 8 cm、标记质点 8，连续播放至少两个周期。",
+  "keep": "四个滑块和模式都不动，只观察红色质点和它旁边的竖直虚线。",
+  "watch": "红色质点是否只沿竖直虚线上下运动，水平位置是否始终不变；绿色波前是否一直向右推进。"
+ },
+ {
+  "task": "把标记质点从 8 改为 13，再从零开始播放。",
+  "keep": "仍为横波，波速 1.2 m/s、周期 1.6 s、振幅 8 cm。",
+  "watch": "质点 13 是否比质点 8 更晚开始振动；它开始振动后的运动方式是否与前面的质点相同。"
+ },
+ {
+  "task": "在横波模式中，把波速先调为 0.6 m/s，从零观察；再调为 2.4 m/s，同样从零观察。",
+  "keep": "周期保持 1.6 s、振幅保持 8 cm、标记质点保持 13。",
+  "watch": "绿色波前推进快慢和同一时刻波形沿绳展开的长度怎样变化；质点振动一个往复的快慢是否由波速决定。"
+ },
+ {
+  "task": "切换到纵波模式，保持波速 1.2 m/s、周期 1.6 s、振幅 8 cm、标记质点 8，从零播放。",
+  "keep": "不再改滑块，只观察红色弹簧圈和“密部”“疏部”标签。",
+  "watch": "红色弹簧圈是否只沿水平方向左右往复；密部、疏部是否交替向右传播。"
+ },
+ {
+  "task": "分别在横波和纵波模式中暂停一会儿，对比画面中的两个方向。",
+  "keep": "两种模式用同一组波速、周期、振幅和标记质点。",
+  "watch": "横波中质点振动方向与波传播方向是否垂直；纵波中二者是否在同一直线上。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="横波与纵波形成实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="横波：质点振动方向与传播方向垂直。纵波：质点振动方向与传播方向在同一直线上。"><label><span>波的类型</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-wfmode="transverse">横波 · 绳</button><button data-wfmode="longitudinal">纵波 · 弹簧</button></div></div>
+<div class="ctl" data-tip="振动状态在介质中传播的速度。它不同于某个质点往复振动的速度。改变后从零重新计时。"><label><span>波传播速度 v</span><output id="owfv">1.2 m/s</output></label><input id="wfV" type="range" min="0.6" max="2.4" step="0.1" value="1.2"></div>
+<div class="ctl" data-tip="波源完成一次全振动的时间。只改变它，可观察质点振动快慢变化。改变后从零重新计时。"><label><span>振动周期 T</span><output id="owft">1.6 s</output></label><input id="wfT" type="range" min="0.8" max="2.4" step="0.1" value="1.6"></div>
+<div class="ctl" data-tip="质点离开平衡位置的最大距离。改变后从零重新计时。"><label><span>振幅 A</span><output id="owfa">8 cm</output></label><input id="wfA" type="range" min="4" max="14" step="1" value="8"></div>
+<div class="ctl" data-tip="选择要特别观察的质点。横波中它的水平坐标不变；纵波中它只在平衡位置附近沿水平方向往复。"><label><span>标记质点编号</span><output id="owfp">8</output></label><input id="wfP" type="range" min="1" max="18" step="1" value="8"></div>
+<div class="ctl" data-tip="暂停或继续动画；重置会让波源从平衡位置、向正方向起振的状态重新计时。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">蓝色虚线标出平衡位置或平衡排列；绿色虚线是当前振动传到的最前位置。横波位移取向上为正，纵波位移取向右为正，读数正负按此规定。横波中红色质点只上下振动，纵波中红色弹簧圈只左右振动。页面统一把相邻质点平衡间距画成 0.2 m，用正弦波源在均匀介质中的理想模型计算；忽略衰减、反射和端点影响。“密部、疏部”按相邻质点瞬时间距自动标出，位置会随时间变化。</p>
+</section>

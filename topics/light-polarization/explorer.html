@@ -1,0 +1,48 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：旋转检偏器，观察透射光强弱</h2>
+<p class="sub" style="margin-bottom:8px">自然光先通过起偏器 P 变成偏振光，再射向检偏器 Q。分别转动 P、Q，重点比较两片透振方向的夹角：平行时最亮，垂直时最暗，中间角度有不同程度的透射。角度以正视图中的竖直方向为 0°。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点击“与 P 平行（夹角 0°）”，不要拖动其他滑块，先观察屏上亮条和两个正视小图。",
+  "keep": "P=0°、Q=0°，入射自然光不变。",
+  "watch": "Q 的透振方向是否与通过 P 后的偏振方向一致；屏上是否最亮；亮度条是否接近满格。"
+ },
+ {
+  "task": "把 Q 从 0° 慢慢拖到 90°，可以中途停在 30°、45°、60°。",
+  "keep": "P=0° 不变，只改变 Q。",
+  "watch": "角度越大光是否越暗；90° 时屏上是否几乎看不见透射光；中间角度是否不是全有或全无。"
+ },
+ {
+  "task": "从 90° 继续把 Q 拖到 180°。",
+  "keep": "P=0° 不变，只继续旋转同一个 Q。",
+  "watch": "越过最暗位置后是否重新变亮；180° 时透振方向是否与 0° 等效，屏上是否恢复最亮。"
+ },
+ {
+  "task": "分别设置 Q=30° 和 Q=60°，来回比较两次透射光。",
+  "keep": "P=0° 不变，每次只改 Q，不改其他设置。",
+  "watch": "30° 是否比 60° 更亮；明暗变化是否连续，而不是到 90° 前都保持不变。"
+ },
+ {
+  "task": "先把 P 拖到 40°，再把 Q 拖到 130°，最后把 Q 改到 40°。",
+  "keep": "不再改入射光；每次操作后等画面更新再读角度。",
+  "watch": "P=40°、Q=130° 时夹角为 90° 是否最暗；Q 改到 40° 与 P 平行后是否恢复最亮。亮度取决于相对夹角，不是只看 Q 上标的数字。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 620" role="img" aria-label="偏振片检偏实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="起偏器 P 的透振方向。自然光通过 P 后，偏振方向与这个方向一致。"><label><span>起偏器 P 角度</span><output id="olpp">0°</output></label><input id="lpP" type="range" min="0" max="180" step="1" value="0"></div>
+<div class="ctl" data-tip="检偏器 Q 的透振方向。真正决定明暗的是 Q 与 P 的相对夹角。"><label><span>检偏器 Q 角度</span><output id="olpq">0°</output></label><input id="lpQ" type="range" min="0" max="180" step="1" value="0"></div>
+<div class="ctl" data-tip="快速设置教材演示中的两个关键角度。"><label><span>关键情形</span></label><div class="modebar" style="margin-top:4px"><button id="lpParallel" class="on">与 P 平行（夹角 0°）</button><button id="lpCross">垂直 90°</button></div></div>
+<div class="ctl" data-tip="恢复 P、Q 都为竖直方向。"><label><span>复位</span></label><div class="modebar" style="margin-top:4px"><button id="lpReset">复位到 P=0°，Q=0°</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">偏振片上的平行线只是透振方向的形象标记，真实偏振片上没有机械狭缝。正视圆盘准确表示垂直于传播方向平面内的角度；左侧光路是侧视示意，斜线只是投影记号。本实验台只要求定性规律：平行最强、垂直最弱、中间角度连续变化；内部为平滑绘制亮度采用余弦平方趋势，但不把马吕斯定律作为教材公式。自然光不是没有振动方向，而是包含垂直于传播方向的一切方向振动。</p>
+</section>

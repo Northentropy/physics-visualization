@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：双缝干涉与测量头实验台</h2>
+<p class="sub" style="margin-bottom:8px">调双缝间距 d、缝屏距离 l 和波长 λ，观察屏上条纹间距如何严格按 Δy=lλ/d 改变；再用模拟测量头对准第 1 条和第 6 条亮纹，练习多读几条条纹取平均并反推波长。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点击“教材例题参数”，保持 d=0.30 mm、l=1.2 m、λ=652 nm，先观察屏上条纹和读数区。",
+  "keep": "三个参数都不再改变，只读 Δy、lλ/d 核算值和条纹颜色。",
+  "watch": "Δy 是否约为 2.608 mm；d、l、λ 的单位是否已在计算中统一；条纹中心是否等间距排列。"
+ },
+ {
+  "task": "把双缝间距 d 从 0.30 mm 先调到 0.15 mm，再调到 0.35 mm。",
+  "keep": "l=1.2 m、λ=652 nm 不变，每次只改 d。",
+  "watch": "d 变小条纹是否变疏，d 变大条纹是否变密；Δy 是否分别按反比关系变化，而不是凭画面感觉变化。"
+ },
+ {
+  "task": "恢复 d=0.30 mm，把缝屏距离 l 从 1.2 m 先调到 0.8 m，再调到 1.6 m。",
+  "keep": "d=0.30 mm、λ=652 nm 不变，只改 l。",
+  "watch": "l 加倍时 Δy 是否也加倍；l 变小时条纹是否按比例变密；右侧 5 mm 比例尺是否能帮助判断画面缩放。"
+ },
+ {
+  "task": "恢复 l=1.2 m，把波长从 652 nm 先调到 470 nm，再调到 700 nm。",
+  "keep": "d=0.30 mm、l=1.2 m 不变，只改波长。",
+  "watch": "光的颜色和条纹间距是否一起改变；470 nm 时条纹是否更密，700 nm 时是否更疏，间距比是否与波长比一致。"
+ },
+ {
+  "task": "恢复教材例题参数，先点“对准第1条·中央”并记为第1条读数，再点“对准第6条”并记为第6条读数。",
+  "keep": "d、l、λ 不变；只用测量头按钮和位置滑块，不改实验装置。",
+  "watch": "两次读数差是否约等于 5 个条纹间距；测量波长是否接近 652 nm；若故意拖偏刻线，光强读数是否不再是最大值。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 620" role="img" aria-label="双缝干涉与测量波长实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="两条狭缝中心间距。实验题常用 0.1～0.3 mm 量级；画面中的缝距是夸大示意，但条纹间距按真实数值计算。"><label><span>双缝间距 d</span><output id="olxd">0.30 mm</output></label><input id="lxD" type="range" min="0.15" max="0.35" step="0.01" value="0.30"></div>
+<div class="ctl" data-tip="双缝到屏的距离。l 越大，同一波长下的条纹间距越大。"><label><span>缝屏距离 l</span><output id="olxl">1.2 m</output></label><input id="lxL" type="range" min="0.8" max="1.6" step="0.05" value="1.2"></div>
+<div class="ctl" data-tip="单色光波长。可见光范围更宽，本实验台取 400～700 nm 作为调节范围；滑块以 1 nm 为步长，避免把小数值四舍五入成 0。"><label><span>波长 λ</span><output id="olxlambda">652 nm</output></label><input id="lxLambda" type="range" min="400" max="700" step="1" value="652"></div>
+<div class="ctl" data-tip="分划板中心刻线相对中央亮纹的位置。单位是毫米；读数零点任意，本实验把中央亮纹处设为 2.333 mm 以呼应教材例题。行程上限会随条纹变宽自动扩大，保证能移动到第 6 条亮纹。"><label><span>分划板位置</span><output id="olxpos">0 mm</output></label><input id="lxPos" type="range" min="-2" max="17" step="0.001" value="0"></div>
+<div class="ctl" data-tip="准确移动分划板到中央亮纹或其后第 6 条亮纹中心；本实验台把中央亮纹指定为计数第 1 条，便于重复教材的多条纹平均方法。也可以用位置滑块手动对准，观察光强下降。"><label><span>测量头</span></label><div class="modebar" style="margin-top:4px"><button id="lxToFirst">对准第1条·中央</button><button id="lxToSixth">对准第6条</button></div></div>
+<div class="ctl" data-tip="记录两次手轮读数。这里的第1条是本实验台指定的中央亮纹，不是一级亮纹；第1条到第6条之间有 5 个相邻间距，所以计算时除以 5。"><label><span>读数</span></label><div class="modebar" style="margin-top:4px"><button id="lxMarkFirst">记第1条·中央</button><button id="lxMarkSixth">记第6条</button></div></div>
+<div class="ctl" data-tip="恢复教材练习的 d、l、λ，并清空已记录的测量读数。"><label><span>预设</span></label><div class="modebar" style="margin-top:4px"><button id="lxExample" class="on">教材例题参数</button><button id="lxClear">清空读数</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">屏上条纹以固定比例 8 px/mm 绘制，亮纹中心间距由 Δy=lλ/d 直接计算；屏内右侧画出 5 mm 比例尺。本页把条纹变化方向画成竖直方向并记作 y，教材实物图常把该方向画成水平并记作 x，字母不同不影响公式。测量头读数零点任意，本实验把中央亮纹对应读数设为 2.333 mm，并把中央亮纹指定为计数第 1 条；第1条到第6条亮纹之间有 5 个间隔。教材例题读数本身含千分位测量舍入，本模拟对准理想亮纹中心，末位读数可与例题相差约 0.003 mm，不影响 652 nm 这一有效数字结果。真实光的波长只有几百纳米，双缝和波形在图中均为夸大示意。</p>
+</section>

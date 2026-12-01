@@ -1,0 +1,22 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：功与功率实验台</h2>
+<p class="sub" style="margin-bottom:8px">先调力、夹角和位移，看功何时为正、为负或为零；再调汽车输出功率和速度，看 P=Fv 怎样把功率、牵引力和速度联系起来。</p>
+<div class="modebar" id="xwpModes"><button data-xwpmode="work" class="on" data-tip="探索 W=Fl cosα。改变力、夹角和位移，观察功的大小与正负。">功的正负与大小</button><button data-xwpmode="power" data-tip="探索 P=Fv。默认在水平直路上，牵引力方向与速度方向一致。">汽车功率与牵引力</button></div>
+<svg id="xsvg" viewBox="0 0 680 370" role="img" aria-label="功与功率实验动画"><g id="xscene"></g></svg>
+<div id="xwp-work">
+<div class="controls">
+<div class="ctl" data-tip="力的大小。调为 0 时，不论夹角怎样，力都不做功。"><label><span>力 F</span><output id="xwpOF">60 N</output></label><input id="xwpF" type="range" min="0" max="100" step="1" value="60"></div>
+<div class="ctl" data-tip="力与位移的夹角。小于 90° 做正功，等于 90° 不做功，大于 90° 做负功。"><label><span>夹角 α</span><output id="xwpOA">37°</output></label><input id="xwpA" type="range" min="0" max="180" step="1" value="37"></div>
+<div class="ctl" data-tip="物体在参考方向上的位移大小。位移为 0 时，力不做功。"><label><span>位移 l</span><output id="xwpOL">5 m</output></label><input id="xwpL" type="range" min="0" max="10" step="0.1" value="5"></div>
+</div>
+</div>
+<div id="xwp-power" hidden>
+<div class="controls">
+<div class="ctl" data-tip="发动机当前实际输出功率。红色标线是 60 kW 的额定功率示例；超过它只能理解为短时间输出。"><label><span>实际功率 P</span><output id="xwpOP">60 kW</output></label><input id="xwpP" type="range" min="5" max="80" step="1" value="60"></div>
+<div class="ctl" data-tip="汽车行驶速度。功率一定时，速度越大，能提供的牵引力越小。"><label><span>速度 v</span><output id="xwpOV">54 km/h</output></label><input id="xwpV" type="range" min="5" max="120" step="1" value="54"></div>
+<div class="ctl" data-tip="按教材例题2的额定功率 60 kW 作参照。这里不模拟完整车辆动力学，只计算 P=Fv 的瞬时关系。"><label><span>额定功率参照</span><output>60 kW</output></label><div style="font-size:13px;color:var(--text2);line-height:1.45">实际功率通常小于额定功率；需要时短时间可更大。</div></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">绿色箭头表示位移或速度，红色箭头表示力，橙色虚线箭头表示力在位移方向上的分力；所有矢量都从物体或共同起点出发。功模式中，位移箭头长度按比例表示位移大小，力箭头长度按比例表示力的大小。功率模式假设汽车在水平直路上且牵引力与速度同向，直接用 P=Fv 计算牵引力；它不模拟加速过程，也不把牵引力自动等同于阻力。</p>
+</section>

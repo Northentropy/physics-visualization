@@ -1,0 +1,65 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+#freeControls[hidden],#measureControls[hidden]{display:none!important}
+</style>
+<h2 style="margin-top:0">试一试：单摆实验台与测重力加速度</h2>
+<p class="sub" style="margin-bottom:8px">自由探究模式调摆长、摆角、摆球质量和重力加速度，摆动按真实时间运行，核对周期读数与摆动快慢；测量模式模拟教材实验：量摆长、用停表测 30 次全振动、算 g。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在自由探究模式保持默认摆长 1 m、摆角 5°、重力加速度 9.8 m/s²，播放并盯住摆球和周期读数。",
+  "keep": "四个滑块都不动，勾选对比摆（摆长也是 1 m）。",
+  "watch": "摆球每完成一次全振动的时间是否与读数 T≈2.01 s 一致；主摆与对比摆是否始终同步。"
+ },
+ {
+  "task": "把摆长先调为 0.25 m，再调为 1 m，最后调为 2 m，每次都从头观察几次全振动。",
+  "keep": "摆角 5°、质量 0.1 kg、重力加速度 9.8 m/s² 不变，对比摆保持勾选。",
+  "watch": "摆长 4 倍（0.25 m 到 1 m）时周期是否约为 2 倍；摆长 2 m 时主摆是否明显比对比摆慢。"
+ },
+ {
+  "task": "摆长调回 1 m，把摆角先调为 2°，再调为 8° 对比。",
+  "keep": "摆长 1 m、质量 0.1 kg、重力加速度 9.8 m/s² 不变。",
+  "watch": "周期读数是否完全没有变；想一想这就是“周期与振幅无关”，但摆角超过约 5° 时简谐近似本身已经开始变差。"
+ },
+ {
+  "task": "把摆球质量先调为 0.05 kg，再调为 0.5 kg 对比。",
+  "keep": "摆长 1 m、摆角 5°、重力加速度 9.8 m/s² 不变。",
+  "watch": "周期读数和摆动快慢是否不变；变化的只有摆球图示的大小。"
+ },
+ {
+  "task": "把重力加速度从 9.8 m/s² 调为 1.6 m/s²（月球表面），观察后调回。",
+  "keep": "摆长 1 m、摆角 5°、质量 0.1 kg 不变，对比摆（g 仍为 9.8）保持勾选。",
+  "watch": "周期读数是否变成约 4.97 s；主摆是否明显比对比摆慢，对应教材“秒摆拿到月球做 50 次全振动约 250 s”。"
+ },
+ {
+  "task": "切换到测量模式：摆长调到约 1 m，释放摆球，在摆球经过最低点的瞬间开始计时，数到 30 次全振动时停止，读取算出的 g。",
+  "keep": "计时期间不改变摆长；开始和停止都尽量卡在摆球经过最低点的瞬间。",
+  "watch": "测得的 g 与真实值 9.8 m/s² 相差多少；再测一次只数 3 次全振动，比较哪次更接近。"
+ }
+]
+</script>
+<div class="modebar" role="tablist" style="margin-bottom:10px">
+<button data-xmode="free" class="on" data-tip="自由调参数，观察摆动和周期。">自由探究</button>
+<button data-xmode="measure" data-tip="模拟教材实验：用单摆测量重力加速度。">测量重力加速度</button>
+</div>
+<svg id="xsvg" viewBox="0 0 680 400" role="img" aria-label="单摆实验台"><g id="xscene"></g></svg>
+<div class="controls" id="freeControls">
+<div class="ctl" data-tip="悬点到摆球中心的距离。改变后摆动重新开始。"><label><span>摆长 l</span><output id="olen">1 m</output></label><input id="inLen" type="range" min="0.25" max="2" step="0.05" value="1"></div>
+<div class="ctl" data-tip="释放时摆线与竖直方向的夹角。周期公式只在摆角很小（约 5° 以内）时准确。改变后重新开始。"><label><span>摆角 θ₀</span><output id="oang">5°</output></label><input id="inAng" type="range" min="2" max="8" step="0.5" value="5"></div>
+<div class="ctl" data-tip="摆球质量。单摆周期与质量无关，改变它只改变摆球图示大小。"><label><span>摆球质量 m</span><output id="omass">0.1 kg</output></label><input id="inMass" type="range" min="0.05" max="0.5" step="0.05" value="0.1"></div>
+<div class="ctl" data-tip="重力加速度。参考：月球表面 1.6 m/s²，地球表面约 9.8 m/s²，木星表面约 24.8 m/s²。改变后重新开始。"><label><span>重力加速度 g</span><output id="ograv">9.8 m/s²</output></label><input id="inGrav" type="range" min="1.6" max="24.8" step="0.1" value="9.8"></div>
+<div class="ctl" data-tip="并排显示一个摆长 1 m、g 取 9.8 m/s²、摆角 5° 的参考摆，方便直接比较快慢。"><label><span>对比摆</span></label><div class="modebar" style="margin-top:4px"><button id="xcmp" class="on">对比摆：开</button></div></div>
+<div class="ctl" data-tip="暂停或继续摆动；重置让摆球回到释放位置重新计时。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="controls" id="measureControls" hidden>
+<div class="ctl" data-tip="实验用单摆的摆长（悬点到球心）。实验中先用刻度尺量好，再开始计时。"><label><span>摆长 l</span><output id="omlen">1 m</output></label><input id="inMLen" type="range" min="0.5" max="1.5" step="0.05" value="1"></div>
+<div class="ctl" data-tip="释放摆球开始摆动；在摆球经过最低点的瞬间按“开始计时”，数够全振动次数后在经过最低点的瞬间按“停止”。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px"><button id="xrelease">释放摆球</button><button id="xtime" disabled>开始计时</button></div></div>
+<div class="ctl" data-tip="测 1～3 次误差大，测 30 次误差被分摊。教材建议测几十次。"><label><span>计时方式</span></label><div class="modebar" style="margin-top:4px"><button data-xn="3" class="on">数 3 次</button><button data-xn="30">数 30 次</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">所有摆动按 θ=θ₀cos(2πt/T)、T=2π√(l/g) 逐帧计算，动画按真实时间运行；周期读数就是公式计算值。对比摆固定为摆长 1 m、g 取 9.8 m/s²、摆角 5°。摆角超过约 5° 时，真实单摆会略微偏离简谐运动，本实验台仍按简谐运动模型绘制，偏差在 5° 以内不到约 0.2%。测量模式的重力加速度真实值为 9.8 m/s²，计时误差来自你自己按按钮的时机——这正是真实实验中“测几十次全振动求平均”要对付的误差。</p>
+</section>

@@ -1,0 +1,58 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：磁感应强度与磁通量实验台</h2>
+<p class="sub" style="margin-bottom:8px">上方切换两个探究。磁通量模式中，θ 是“线圈平面与磁场方向”的夹角：θ=90° 时平面垂直磁场，θ=0° 时平面平行磁场。定义模式中默认通电导线与磁场方向垂直。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "切到“磁通量探究”，把磁感应强度调到 0.80 T、面积调到 0.40 m²、倾角 θ 调到 90°。",
+  "keep": "调好三项后先不再拖动。",
+  "watch": "绿色投影面积是否等于线圈面积；磁通量读数是否为 0.32 Wb。"
+ },
+ {
+  "task": "保持 B=0.80 T、S=0.40 m²，把 θ 依次调到 60°、30°、0°。",
+  "keep": "磁感应强度和线圈面积不变，只改变倾角。",
+  "watch": "投影面积和磁通量是否按 sinθ 减小；θ=0° 时是否变为 0。"
+ },
+ {
+  "task": "把 θ 调回 90°、面积保持 0.40 m²，把 B 从 0.20 T 调到 1.60 T。",
+  "keep": "面积和倾角不变，只改变磁场强弱。",
+  "watch": "磁感线是否变密，磁通量是否从 0.080 Wb 增大到 0.64 Wb。"
+ },
+ {
+  "task": "保持 B=0.80 T、θ=90°，把面积从 0.10 m² 调到 0.80 m²。",
+  "keep": "磁场强弱和倾角不变，只改变线圈面积。",
+  "watch": "投影面积是否同步变大，磁通量是否与面积成正比。"
+ },
+ {
+  "task": "先设 B=0.50 T、S=0.80 m²、θ=90°，再改设 B=1.00 T、S=0.40 m²、θ=90°。",
+  "keep": "每次只把三项调到指定值，倾角都保持 90°。",
+  "watch": "两次磁通量是否都是 0.40 Wb，体会乘积 BS 相同可以对应不同组合。"
+ },
+ {
+  "task": "切到“磁感应强度定义”，保持 B=1.00 T，先后只改变电流 I、导线长度 l，再改变 B。",
+  "keep": "每次只改变一个量；导线始终与磁场垂直。",
+  "watch": "力 F 是否随 I、l 改变；F/(I·l) 在 B 不变时是否保持 1.00 T，改变 B 后比值是否跟着变。"
+ }
+]
+</script>
+<div class="modebar" id="fxModes"><button data-fxmode="flux" class="on" data-tip="改变线圈面积、磁场强弱和平面倾角，观察磁通量。">磁通量探究</button><button data-fxmode="define" data-tip="改变电流、导线长度和磁场强弱，检验 F/(I·l) 是否只由磁场决定。">磁感应强度定义</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="磁感应强度与磁通量实验台"><g id="xscene"></g></svg>
+<div class="controls" id="fluxControls">
+<div class="ctl" data-tip="匀强磁场的磁感应强度。磁感线越密表示磁场越强。"><label><span>磁感应强度 B</span><output id="fxOB">0.80 T</output></label><input id="fxB" type="range" min="0.2" max="1.6" step="0.05" value="0.8"></div>
+<div class="ctl" data-tip="平面线圈的面积。图形边长按面积平方根缩放。"><label><span>线圈面积 S</span><output id="fxOS">0.40 m²</output></label><input id="fxS" type="range" min="0.1" max="0.8" step="0.02" value="0.4"></div>
+<div class="ctl" data-tip="θ 是线圈平面与磁场方向的夹角，不是法线夹角。90°表示平面垂直磁场，0°表示平面平行磁场。"><label><span>平面—磁场夹角 θ</span><output id="fxOT">90°</output></label><input id="fxT" type="range" min="0" max="90" step="1" value="90"></div>
+</div>
+<div class="controls" id="defineControls" hidden>
+<div class="ctl" data-tip="匀强磁场的磁感应强度。改变它时，F/(I·l) 会跟着改变。"><label><span>磁感应强度 B</span><output id="fxOBD">1.00 T</output></label><input id="fxBD" type="range" min="0.2" max="2" step="0.05" value="1"></div>
+<div class="ctl" data-tip="通电导线中的电流。导线与磁场方向保持垂直。"><label><span>电流 I</span><output id="fxOI">2.0 A</output></label><input id="fxI" type="range" min="0.5" max="5" step="0.1" value="2"></div>
+<div class="ctl" data-tip="处在磁场中的导线长度。增大它时，受力按比例增大。"><label><span>导线长度 l</span><output id="fxOL">0.20 m</output></label><input id="fxL" type="range" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">磁通量模式中，青色竖直箭头是匀强磁场，橙色是线圈，绿色半透明图形是线圈在垂直于磁场方向上的投影；定义模式中，橙色圆点是通电导线横截面，橙色斜线用透视表示处在磁场中的长度。实验台角度 θ 始终指“平面与磁场方向”的夹角；若改用“法线与磁场方向”的夹角 θₙ，则 θₙ=90°−θ，磁通量也可写成 Φ=B·S·cosθₙ。</p>
+</section>

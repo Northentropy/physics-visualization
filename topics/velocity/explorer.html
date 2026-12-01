@@ -1,0 +1,42 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：拖动时间窗口</h2>
+<p class="sub" style="margin-bottom:8px">选择一种直线运动，再拖动观察时刻 t₀ 和时间窗口 Δt。看平均速度怎样随窗口缩短而接近瞬时速度。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选“先快后慢”，把 t₀ 调为 2.0 s；把 Δt 依次调为 3.00、1.00、0.20、0.05 s。",
+  "keep": "运动类型和观察时刻 t₀ 不变，只改变时间窗口 Δt。",
+  "watch": "平均速度怎样接近 t₀ 时刻的瞬时速度，“与瞬时速度差”怎样变化；下方蓝色割线怎样接近红色短线。"
+ },
+ {
+  "task": "仍选“先快后慢”，把 Δt 固定为 1.00 s，把 t₀ 依次调为 0.5、2.0、5.0、9.0 s。",
+  "keep": "运动类型和时间窗口 Δt 不变，只改变观察时刻 t₀。",
+  "watch": "瞬时速度和同一窗口内的平均速度是否都随时间变小；红色短线的倾斜程度怎样变化。"
+ },
+ {
+  "task": "把 t₀ 固定为 2.0 s、Δt 固定为 1.00 s，先选“先快后慢”，再切到“起步加速”。",
+  "keep": "观察时刻和时间窗口不变，只改变运动类型。",
+  "watch": "两种运动的速度方向是否都为正；减速运动中平均速度相对瞬时速度偏小还是偏大，加速运动中又怎样。"
+ },
+ {
+  "task": "选“往返运动”，把 t₀ 调为 6.0 s、Δt 调为 3.00 s，再把 Δt 逐步缩到 0.05 s。",
+  "keep": "运动类型和观察时刻 t₀ 不变，只改变时间窗口 Δt。",
+  "watch": "t₀ 时刻的瞬时速度是否为 0；窗口内的平均速度为什么会为负，窗口缩小时又怎样接近 0。"
+ },
+ {
+  "task": "在“往返运动”中把 Δt 固定为 1.00 s，比较 t₀ 为 4.0 s 和 8.0 s 两种情况。",
+  "keep": "运动类型和时间窗口 Δt 不变，只改变观察时刻 t₀。",
+  "watch": "速度正负号和红色箭头方向怎样变化；正负号表示的是方向，还是运动的快慢。"
+ }
+]
+</script>
+<div class="modebar" id="motionpick" data-tip="三种运动都是沿一条直线、向右为正方向的理想化运动。"><button data-motion="fastslow" class="on" data-tip="开始快，后来越来越慢。">先快后慢</button><button data-motion="accelerate" data-tip="从较小速度开始，后来越来越快。">起步加速</button><button data-motion="roundtrip" data-tip="先向右，再折返向左；位移和速度会改变正负号。">往返运动</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="平均速度接近瞬时速度实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="要研究哪一个时刻的瞬时速度。也可以拖动下方图像里的红色圆点。"><label><span>观察时刻 t₀</span><output id="ot0">2.0 s</output></label><input id="inT0" type="range" min="0.5" max="9" step="0.1" value="2"></div>
+<div class="ctl" data-tip="从 t₀ 到 t₀+Δt 的时间窗口。窗口越小，平均速度通常越接近瞬时速度。也可以拖动下方图像里的蓝色圆点。"><label><span>时间窗口 Δt</span><output id="odt">2.0 s</output></label><input id="inDt" type="range" min="0.05" max="3" step="0.05" value="2"></div>
+<div class="ctl" data-tip="让观察时刻自动向前走，观察同一窗口宽度下平均速度和瞬时速度的变化。"><label><span>演示</span><output>自动移动 t₀</output></label><button id="playx" type="button" style="width:100%;margin-top:4px">▶ 让 t₀ 自动前进</button></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">下方位置—时间辅助图用来显示位移和时间窗口：红色点是 t₀，蓝色点是窗口末端；蓝色割线斜率对应平均速度，红色短线斜率对应瞬时速度。位置与画面长度是示意比例，数值以读数卡片为准。</p>
+</section>

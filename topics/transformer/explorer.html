@@ -1,0 +1,60 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.tr-actions{grid-column:span 2}}
+.tr-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+.explorer>h2{line-height:1.3;margin-bottom:6px}
+.explorer>.sub{margin-top:0;line-height:1.65}
+@media(max-width:480px){.explorer>h2{font-size:20px;margin-bottom:4px}.explorer>.sub{font-size:13px;line-height:1.55}}
+</style>
+<h2 style="margin-top:0">试一试：可拆变压器探究实验台</h2>
+<p class="sub" style="margin-bottom:8px">像教学用可拆变压器一样选择原、副线圈匝数，调节低压交流输入和负载。交流模式下采用理想变压器模型，输出电压严格符合匝数比；切换到直流，会看到磁通不再变化、副线圈输出为 0。再断开或改变负载，追踪“输出决定输入”的功率因果链。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的交流 6 V、原线圈 240 匝、副线圈 120 匝、负载 30 Ω，观察变压器和电表读数。",
+  "keep": "电源、匝数和负载都先保持默认。",
+  "watch": "输出电压是 3 V；U1/U2=2，n1/n2=2；青色磁通箭头方向随交流不断反向。"
+ },
+ {
+  "task": "把副线圈匝数从 120 匝调到 240 匝，再调到 480 匝。",
+  "keep": "保持交流输入 6 V、原线圈 240 匝和负载 30 Ω 不变。",
+  "watch": "输出电压依次变为 6 V、12 V；副线圈匝数多于原线圈时是升压，电压比始终等于匝数比。"
+ },
+ {
+  "task": "把副线圈调回 120 匝，再把原线圈从 240 匝调到 480 匝。",
+  "keep": "保持交流输入 6 V、副线圈 120 匝和负载 30 Ω 不变。",
+  "watch": "输出电压变成 1.5 V；是 n1/n2 等于 U1/U2，不是把原副线圈上下写反。"
+ },
+ {
+  "task": "把原线圈调回 240 匝，点击“断开负载”。",
+  "keep": "保持交流输入、匝数比和负载电阻数字不变，只断开负载开关。",
+  "watch": "副线圈仍有 3 V 输出电压，但 I2、输出功率和理想输入电流都变为 0；空载时没有能量送给负载。"
+ },
+ {
+  "task": "重新接通负载，把负载电阻从 30 Ω 调到 15 Ω。",
+  "keep": "保持交流输入 6 V、原线圈 240 匝、副线圈 120 匝不变。",
+  "watch": "输出电压仍是 3 V；I2 加倍，输出功率加倍，理想输入电流和输入功率也跟着加倍。"
+ },
+ {
+  "task": "把电源切换到直流，观察磁通箭头和副线圈电表；再切回交流。",
+  "keep": "保持输入电压、匝数和负载不变，只改变电源类型。",
+  "watch": "直流下磁通箭头停止交替，副线圈电压、电流和输出功率都是 0；切回交流后变压恢复。"
+ }
+]
+</script>
+<div class="modebar" id="trSources"><button data-trsource="ac" class="on" data-tip="低压交流电源。电压读数按有效值计。">交流</button><button data-trsource="dc" data-tip="恒定直流。磁通稳定后不再变化，副线圈无感应电动势。">直流</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="变压器实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl tr-actions" data-tip="负载开关与动画控制。断开负载时输出电压仍由匝数比决定，但没有输出电流。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="trLoad">断开负载</button><button id="trPlay">❚❚ 暂停</button><button id="trReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="原线圈输入电压 U1。教材实验要求只能使用不超过 12 V 的低压交流电源。"><label><span>输入电压 U1</span><output id="trOU1">6 V</output></label><input id="trU1" type="range" min="2" max="12" step="0.5" value="6"></div>
+<div class="ctl" data-tip="原线圈匝数 n1。可拆变压器可从不同接线柱选取匝数。"><label><span>原线圈 n1</span><output id="trON1">240 匝</output></label><input id="trN1" type="range" min="120" max="480" step="60" value="240"></div>
+<div class="ctl" data-tip="副线圈匝数 n2。改变它可以直接检验输出电压与匝数比。"><label><span>副线圈 n2</span><output id="trON2">120 匝</output></label><input id="trN2" type="range" min="60" max="480" step="60" value="120"></div>
+<div class="ctl" data-tip="负载电阻 R。用电器增加相当于总电阻变小。"><label><span>负载 R</span><output id="trOR">30 Ω</output></label><input id="trR" type="range" min="10" max="200" step="5" value="30"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：交流模式是没有能量损耗的理想变压器，电压、电流都是有效值；U2=U1·n2/n1，I2=U2/R（接通负载时），P2=U2I2，理想输入功率 P1=P2，I1=P1/U1。断开负载时输出电压仍存在，但输出电流、输出功率和理想输入电流为 0。直流模式额外假定原线圈铜线电阻为 2 Ω，所以原线圈会有恒定电流并发热；稳定后磁通不变，副线圈感应电动势为 0，这不是“变压出了 0 V 的直流”，而是变压器根本没有完成变压。铁芯中的青色箭头表示磁通回路方向，不表示粒子流动；线圈画面圈数只按匝数比例示意。</p>
+</section>

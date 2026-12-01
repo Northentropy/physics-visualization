@@ -1,0 +1,69 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .sp-inputrow{grid-template-columns:1fr!important}.sp-bandgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+@media(max-width:480px){.explorer>h2{font-size:20px;margin-bottom:4px}.explorer>.sub{font-size:13px;line-height:1.55}.modebar{max-width:100%;overflow-x:auto}}
+.sp-inputrow{display:grid;grid-template-columns:1fr 76px;gap:7px;align-items:center}
+.sp-inputrow input{font:inherit;width:100%;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:9px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.sp-inputrow select{width:100%;padding:6px 6px;font-size:13px}
+#spPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+#spPanel h3{margin:0 0 7px;font-size:17px;line-height:1.3}
+#spPanel .sp-range{font-size:13px;color:var(--text2);margin-bottom:8px}
+.sp-bandgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.sp-mini{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 9px;font-size:13px;line-height:1.45}
+.sp-mini b{display:block;font-size:12px;color:var(--text2);margin-bottom:2px}
+#xsvg [data-spband]{cursor:pointer}
+#spModes{display:flex;flex-wrap:wrap;max-width:100%}
+#spModes button{flex:0 0 auto;white-space:nowrap}
+</style>
+<h2 style="margin-top:0">试一试：交互式电磁波谱与 c=λf 换算</h2>
+<p class="sub" style="margin-bottom:8px">点击六个波段展开教材特性卡；输入波长自动算频率，或输入频率自动算波长，换算始终严格按 c=λf（本页取 c=3.00×10⁸ m/s）。横轴是对数坐标：向左波长变长，向右波长变短、频率变高。波段边界的交叠和教学近似会在卡片中明示。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"点击“无线电波”，在谱条和特性卡中找“微波”。",
+  "keep":"不要手动输入数值或拖动滑块；只点击波段按钮。",
+  "watch":"无线电波是否比 1 mm 更长；雷达、移动通信、电视、导航和射电天文是否都落在微波相关应用中。"
+ },
+ {
+  "task":"在波长输入框输入 10，单位选 m。",
+  "keep":"只改波长，不手动改频率框。",
+  "watch":"频率是否自动变成 3×10⁷ Hz，也就是 30 MHz；谱标是否落入无线电波。"
+ },
+ {
+  "task":"把波长改成 600，单位选 nm。",
+  "keep":"仍只改波长，让频率自动联动。",
+  "watch":"频率是否变成 500 THz；谱标是否落入很窄的可见光区域。"
+ },
+ {
+  "task":"改在频率输入框输入 1，单位选 GHz。",
+  "keep":"只改频率，不手动改波长框。",
+  "watch":"波长是否自动变成 0.3 m；体会反向输入也满足同一个 c=λf。"
+ },
+ {
+  "task":"点击“红外线”，再点击“可见光”，比较两张特性卡。",
+  "keep":"不要手动输入数值或拖动滑块；只切换波段卡。",
+  "watch":"红外线是否写着所有物体都辐射、热物体更强；可见光是否只有 400～760 nm。"
+ },
+ {
+  "task":"依次点击“紫外线”“X射线”“γ射线”，观察谱标和读数。",
+  "keep":"每次点击后先看波长和频率读数，再点下一个。",
+  "watch":"波长是否越来越短、频率是否越来越高；应用是否从杀菌荧光过渡到穿透成像、安检、治疗和探伤。"
+ }
+]
+</script>
+<div class="modebar" id="spModes"><button data-spmode="overview" class="on" data-tip="显示完整谱序和换算位置。">总览</button><button data-spmode="radio" data-tip="无线电波：通信、广播、雷达、射电天文。">无线电波</button><button data-spmode="ir" data-tip="红外线：热效应、遥感、测温。">红外线</button><button data-spmode="visible" data-tip="可见光：400～760 nm。">可见光</button><button data-spmode="uv" data-tip="紫外线：杀菌、荧光、适量与过量。">紫外线</button><button data-spmode="xray" data-tip="X射线：穿透成像、安检、工业探伤。">X射线</button><button data-spmode="gamma" data-tip="γ射线：波长最短、能量很高、强穿透。">γ射线</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电磁波谱交互实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="拖动对数滑块可同时改变波长和频率。每移动 1 大格，波长相差 10 倍。"><label><span>log₁₀(λ/m)</span><output id="spOLog">-6.22</output></label><input id="spLogLam" type="range" min="-13" max="4" step="0.01" value="-6.22"></div>
+<div class="ctl" data-tip="输入波长后，频率会按 f=c/λ 自动更新。单位先统一成米。"><label><span>波长 λ</span><output id="spOLam">600 nm</output></label><div class="sp-inputrow"><input id="spLamVal" type="number" min="0" step="any" value="600" inputmode="decimal"><select id="spLamUnit" aria-label="波长单位"><option value="1">m</option><option value="0.01">cm</option><option value="0.001">mm</option><option value="0.000001">μm</option><option value="0.000000001" selected>nm</option><option value="0.000000000001">pm</option></select></div></div>
+<div class="ctl" data-tip="输入频率后，波长会按 λ=c/f 自动更新。单位先统一成赫兹。"><label><span>频率 f</span><output id="spOFreq">500 THz</output></label><div class="sp-inputrow"><input id="spFreqVal" type="number" min="0" step="any" value="500" inputmode="decimal"><select id="spFreqUnit" aria-label="频率单位"><option value="1">Hz</option><option value="1000">kHz</option><option value="1000000">MHz</option><option value="1000000000">GHz</option><option value="1000000000000" selected>THz</option><option value="1000000000000000">PHz</option><option value="1000000000000000000">EHz</option></select></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="spPanel" aria-live="polite"></div>
+<p class="note">教学模型：谱条横轴是波长的十进制对数坐标。教材明确给出无线电波 λ&gt;1 mm（f&lt;300 GHz）、可见光 400～760 nm、紫外线 5～370 nm；红外线、X射线、γ射线在教材本节多为相对长短表述，实验台为定位另用常见教学近似边界，并在读数中注明。波段边界实际有交叠，400 nm、760 nm、370 nm 和 1 mm 等精确端点统一提示为边界附近；X射线与γ射线尤其不能只靠固定波长一刀切。</p>
+</section>

@@ -1,0 +1,54 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：回复力与能量实验台</h2>
+<p class="sub" style="margin-bottom:8px">调振幅 A、小球质量 m、弹簧劲度系数 k，观察小球位置、红色回复力箭头、绿色速度箭头和右侧动能/势能柱条。柱条使用同一能量比例尺，数值按 E=½kA²、Ek=½mv²、Ep=½kx² 实时计算。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"保持默认 A=6 cm、m=0.40 kg、k=100 N/m，连续播放至少一个完整周期。",
+  "keep":"三个滑块都不动，只观察小球、红色力箭头和右侧两根能量柱条。",
+  "watch":"回复力是否始终指向平衡位置；动能柱和势能柱是否此消彼长，橙色总能量线是否不动。"
+ },
+ {
+  "task":"先点“停在 +A”，再点“停在 O”，对比两个特殊位置。",
+  "keep":"保持默认 A、m、k 不变，只使用两个停点按钮。",
+  "watch":"+A 处是否 v=0、Ek=0、Ep=E；O 处是否 F=0、Ep=0、Ek=E。"
+ },
+ {
+  "task":"把振幅先调为 4 cm，再调为 8 cm，并分别点“停在 +A”记录总机械能。",
+  "keep":"保持 m=0.40 kg、k=100 N/m，只改变振幅 A。",
+  "watch":"振幅变为 2 倍时，总机械能读数和橙色总能量线高度是否变为约 4 倍。"
+ },
+ {
+  "task":"把振幅调回 6 cm；把劲度系数先调为 60 N/m，再调为 180 N/m。",
+  "keep":"保持 A=6 cm、m=0.40 kg，只改变 k。",
+  "watch":"同一位移处红色回复力箭头和 Ep 是否随 k 增大；总机械能 E=½kA² 是否随 k 增大。"
+ },
+ {
+  "task":"把 k 调回 100 N/m；质量先调为 0.20 kg，再调为 1.00 kg 对比播放。",
+  "keep":"保持 A=6 cm、k=100 N/m，只改变质量 m。",
+  "watch":"振动快慢和同一位置的速度读数是否改变；总机械能 E=½kA² 是否不随 m 改变。"
+ },
+ {
+  "task":"把 A、m、k 都调到滑块最大，再都调到最小，观察极端参数。",
+  "keep":"每次只读数，不再额外按停点按钮。",
+  "watch":"最大时柱条不超出 1 J 标尺；最小时读数仍是不为 0 的有效数字，力、速度和能量都不出现 NaN。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="弹簧振子回复力和动能势能实时图"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="振幅 A：小球离开平衡位置的最大距离。总机械能 E=½kA²，因此同一 k 下 E 与 A² 成正比。"><label><span>振幅 A</span><output id="seOA">6 cm</output></label><input id="seA" type="range" min="4" max="10" step="0.5" value="6"></div>
+<div class="ctl" data-tip="小球质量 m。质量不改变 E=½kA²，但会改变同样能量下的速度和振动快慢。"><label><span>质量 m</span><output id="seOM">0.40 kg</output></label><input id="seM" type="range" min="0.2" max="1" step="0.05" value="0.4"></div>
+<div class="ctl" data-tip="弹簧劲度系数 k。k 越大，同一位移处回复力和弹性势能越大，总机械能也越大。"><label><span>劲度系数 k</span><output id="seOK">100 N/m</output></label><input id="seK" type="range" min="60" max="200" step="5" value="100"></div>
+<div class="ctl" data-tip="让动画停在特殊位置，便于核对力、速度和能量。停在 +A 或 O 时会暂停，按继续可接着播放。"><label><span>特殊位置</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="seAtMax" type="button">停在 +A</button><button id="seAtEq" type="button">停在 O</button><button id="seRestart" type="button">从 +A 重新释放</button></div></div>
+<div class="ctl" data-tip="暂停或继续动画。动画统一慢放，慢放倍数对所有参数相同，因此不同参数之间的快慢比例仍按模型计算。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="sePlay" class="on">❚❚ 暂停</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">向右为位移 x 的正方向。红色箭头是回复力 F，起点在小球上，方向始终指向平衡位置 O；绿色箭头是速度 v。能量柱条使用固定的 1 J 满标尺：绿色为动能 Ek，紫色为弹性势能 Ep，橙色横线为二者之和 E。动画统一慢放以便观察，读数仍按理想弹簧振子模型在当前瞬时计算；实际振动会有能量损耗，本实验台只模拟理想模型。</p>
+</section>

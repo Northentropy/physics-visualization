@@ -1,0 +1,58 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.ed-actions{grid-column:span 2}}
+.ed-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：涡流、电磁阻尼、电磁驱动实验台</h2>
+<p class="sub" style="margin-bottom:8px">用情境按钮切换三个实验。涡流加热：调电流频率、换铁芯结构，看发热功率差别；阻尼摆：换完整/开口铝片、开关磁场，释放后看摆动衰减；电磁驱动：调磁体转速，看铝框被拖着转却总追不上。紫色是涡流，青色是磁场，读数由同一教学模型逐帧计算。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“涡流加热”情境，保持整块金属，接通电源，把频率从 20 Hz 调到 80 Hz。",
+  "keep": "结构保持整块金属不动，只改变频率。",
+  "watch": "发热功率随频率明显增大（频率 4 倍，功率约 16 倍）；升温速率显著变大——磁场变化越快涡流越强。"
+ },
+ {
+  "task": "频率保持 80 Hz，把结构从“整块金属”切成“绝缘叠片”，观察 10 秒以上。",
+  "keep": "频率、电源都保持不变，只改变铁芯结构。",
+  "watch": "涡流强度和发热功率是否骤降；温度是否几乎停止上升——这就是变压器铁芯用叠片的原因。"
+ },
+ {
+  "task": "切到“阻尼摆”情境，选完整铝片、打开磁场，点击“释放摆片”。",
+  "keep": "释放角度、磁场保持不动，让摆自由摆动到停。",
+  "watch": "摆片第一次进入磁场就被明显“拉住”，约 3 秒内就停下，“已摆动次数”只有 1 次左右；摆动中“涡流状态”在逆时针与顺时针之间随进出磁场反转。"
+ },
+ {
+  "task": "点击重置，换成开口铝片（其他都不动），再次释放，观察 10 秒以上。",
+  "keep": "释放角度、磁场开关与上一张卡完全相同，只换摆片。",
+  "watch": "摆动仍在持续，但摆速读数比无磁场时下降得快（涡流弱但不是零）；与上一张卡“3 秒停下”对比——同样的铝和磁场，只差回路通不通。"
+ },
+ {
+  "task": "点击重置，关闭磁场，再释放一次（开口铝片）；观察后可选做：切回完整铝片、保持磁场关闭，再释放一次。",
+  "keep": "先重置再释放；两次都不开磁场，只比较有无磁场、有无回路的差别。",
+  "watch": "关闭磁场后，无论完整还是开口铝片都几乎不减速地持续摆动——证明刚才的阻尼来自电磁作用，不是空气摩擦。"
+ },
+ {
+  "task": "切到“电磁驱动”情境，启动磁体旋转，等铝框转速稳定后，把磁体转速从 60 调到 120 r/min。",
+  "keep": "确认负载为“空载”（本实验台负载与摆片按钮互相独立），只改变磁体转速。",
+  "watch": "铝框转速跟着上升但始终低于磁体转速；转速差始终存在——没有转速差就没有涡流、没有驱动力。"
+ }
+]
+</script>
+<div class="modebar" id="edModes"><button data-edmode="heat" class="on" data-tip="变化的磁场在金属板中产生涡流，涡流的热效应加热金属。">涡流加热</button><button data-edmode="pendulum" data-tip="铝片摆进出磁场，涡流的安培力阻碍运动。">电磁阻尼摆</button><button data-edmode="drive" data-tip="旋转的磁体拖动铝框跟随转动。">电磁驱动</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="涡流、电磁阻尼和电磁驱动实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl ed-actions" data-tip="电源开关与重置。重置会清零温度、摆动状态和转速。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="edPower">⏻ 接通电源</button><button id="edRelease">↧ 释放摆片</button><button id="edSpin">↻ 启动磁体</button><button id="edReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="涡流加热：线圈电流频率。阻尼摆：释放角度。电磁驱动：磁体转速。不同情境下含义不同，标签会自动切换。"><label><span id="edMainLabel">电流频率</span><output id="edOMain">50 Hz</output></label><input id="edMain" type="range" min="20" max="120" step="1" value="50"></div>
+<div class="ctl" data-tip="涡流加热：铁芯结构。整块金属涡流回路畅通；绝缘叠片切断涡流回路。"><label><span>铁芯结构</span></label><div class="modebar" style="margin-top:4px" id="edStructs"><button data-edstruct="solid" class="on">整块金属</button><button data-edstruct="laminated">绝缘叠片</button></div></div>
+<div class="ctl" data-tip="阻尼摆：摆片类型。开口铝片的槽缝切断涡流回路。" id="edPlateCtl"><label><span>摆片类型</span></label><div class="modebar" style="margin-top:4px" id="edAuxs"><button data-edaux="solid" class="on">完整铝片</button><button data-edaux="slotted">开口铝片</button></div></div>
+<div class="ctl" data-tip="电磁驱动：是否加负载。有负载时转速差更大。" id="edLoadCtl"><label><span>负载</span></label><div class="modebar" style="margin-top:4px" id="edLoads"><button data-edload="off" class="on">空载</button><button data-edload="on">有负载</button></div></div>
+<div class="ctl" data-tip="磁场开关。关掉磁场就没有涡流，阻尼随之消失（只剩很小的摩擦）。"><label><span>磁场</span></label><div class="modebar" style="margin-top:4px" id="edFields"><button data-edfield="on" class="on">有磁场</button><button data-edfield="off">无磁场</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：涡流加热中涡流强度与频率成正比、发热功率与频率平方成正比，绝缘叠片把涡流压到整块金属的约 5%；温度按“发热减去散热”累积，只表示趋势。阻尼摆中摆动按单摆近似逐帧积分：磁场区域有限，摆片向磁场中心运动时磁通增大（涡流逆时针）、远离时减小（涡流顺时针），涡流的安培力始终阻碍运动；开口铝片的阻尼约为完整片的 8%，无磁场时只剩 1.5% 的摩擦；摆角读数单位为度。电磁驱动中驱动力与转速差成正比，稳定拖动时铝框转速总低于磁体；若磁体突然减速，铝框会瞬时快于磁体，转速差变负、涡流反向起制动作用；负载开启后转速差更大。所有数值用于比较趋势与比例，不对应具体设备。画面中的线圈、金属、磁体、摆片均为示意画法。</p>
+</section>

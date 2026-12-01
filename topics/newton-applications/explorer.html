@@ -1,0 +1,62 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：解题路径实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个模式：正向模式由受力和初速度推运动；逆向模式由滑雪运动反推受力。点下面的解题步骤，看每一环怎样代入公式。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在正向模式把 m=5 kg、μ=0.10、v0=2 m/s、t=4 s 固定；拉力 F 依次调为 0、30、60 N，并逐一点击四个解题步骤。",
+  "keep": "质量、摩擦因数、初速度和观察时间不变，只改变拉力。",
+  "watch": "当前摩擦力、合力、加速度和 t 秒位移怎样变化；F=0 N 时物体为什么先减速后停下。"
+ },
+ {
+  "task": "仍在正向模式，把 F=30 N、μ=0.10、v0=2 m/s、t=4 s 固定；质量依次调为 2、5、10 kg。",
+  "keep": "拉力、摩擦因数、初速度和观察时间不变，只改变质量。",
+  "watch": "摩擦力随质量怎样变；加速度读数是否符合 a=F/m−μg，而不是只由拉力大小决定。"
+ },
+ {
+  "task": "把 m=5 kg、F=30 N、v0=2 m/s、t=4 s 固定；摩擦因数 μ 依次调为 0、0.10、0.30。",
+  "keep": "质量、拉力、初速度和观察时间不变，只改变摩擦因数。",
+  "watch": "摩擦力、合力和加速度怎样变；μ=0 时摩擦力是否消失、加速度是否最大。"
+ },
+ {
+  "task": "把 v0 调为 0，m=5 kg、μ=0.20、t=4 s 保持不动；拉力 F 依次调为 0、4、10、16 N。",
+  "keep": "质量、摩擦因数、初速度和观察时间不变，只改变拉力，重点比较拉力小于、等于、超过 10 N 三种情况。",
+  "watch": "静摩擦力是否先随拉力增大并与拉力平衡；拉力超过 10 N 后，物体为何开始加速。"
+ },
+ {
+  "task": "切到逆向模式并载入滑雪例题；保持 θ=30°、v0=2 m/s、x=60 m、t=5 s，只把质量依次调为 40、75、100 kg。",
+  "keep": "倾角和全部运动数据不变，只改变质量。",
+  "watch": "加速度是否保持 4 m/s²；支持力和阻力是否随质量成比例增大，压力大小是否总等于支持力。"
+ },
+ {
+  "task": "重新载入滑雪例题；保持 m=75 kg、v0=2 m/s、x=60 m、t=5 s，只把倾角依次调为 30°、35°、40°。",
+  "keep": "质量和全部运动数据不变，只改变山坡倾角。",
+  "watch": "由运动数据反推出的加速度是否不变；支持力怎样随 cosθ 变小，阻力怎样随 sinθ 增大。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="forward" class="on" data-tip="水平面拉物体：从受力情况出发，求加速度、速度和位移。">正向：受力 → 运动</button><button data-mode="reverse" data-tip="斜面滑雪：从运动情况出发，反推支持力和阻力。">逆向：运动 → 受力</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="牛顿运动定律应用实验图"><g id="xscene"></g></svg>
+<div id="xp-forward">
+<div class="controls">
+<div class="ctl" data-tip="物体质量。正向模式中质量会影响由拉力和摩擦力共同决定的加速度。"><label><span>质量 m</span><output id="om">5 kg</output></label><input id="inM" type="range" min="1" max="10" step="0.5" value="5"></div>
+<div class="ctl" data-tip="水平向右的拉力。冰壶被投出后这个拉力为 0。"><label><span>拉力 F</span><output id="of">30 N</output></label><input id="inF" type="range" min="0" max="80" step="2" value="30"></div>
+<div class="ctl" data-tip="动摩擦因数。为便于演示，也把最大静摩擦近似为 μmg。"><label><span>摩擦因数 μ</span><output id="omu">0.10</output></label><input id="inMu" type="range" min="0" max="0.5" step="0.01" value="0.1"></div>
+<div class="ctl" data-tip="开始计时瞬间向右的速度。"><label><span>初速度 v0</span><output id="ov0">2 m/s</output></label><input id="inV0" type="range" min="0" max="10" step="0.2" value="2"></div>
+<div class="ctl" data-tip="要观察的时间。若物体中途停下，读数会按停止后的状态计算。"><label><span>时间 t</span><output id="ot">4 s</output></label><input id="inT" type="range" min="0.5" max="20" step="0.5" value="4"></div>
+</div>
+<div class="modebar" id="chainF" style="margin-top:8px"><button data-stage="0" class="on" data-tip="先看研究对象受到哪些力，并判断方向。">① 受力分析</button><button data-stage="1" data-tip="沿水平方向求合力，竖直方向平衡。">② 求合力</button><button data-stage="2" data-tip="用牛顿第二定律求加速度。">③ 求加速度</button><button data-stage="3" data-tip="用匀变速运动公式求速度和位移。">④ 求运动</button><button id="presetCurl" data-tip="设为冰壶情境：F=0，μ=0.02，v0=3.4 m/s，观察到停下；质量保持当前值，因为本情境中质量会约去。">载入冰壶情境</button></div>
+</div>
+<div id="xp-reverse" hidden>
+<div class="controls">
+<div class="ctl" data-tip="滑雪者与装备的总质量。"><label><span>质量 m</span><output id="orm">75 kg</output></label><input id="inRM" type="range" min="40" max="100" step="5" value="75"></div>
+<div class="ctl" data-tip="山坡倾角。角度越大，重力沿斜面的分力越大。"><label><span>倾角 θ</span><output id="orth">30°</output></label><input id="inRTheta" type="range" min="20" max="40" step="1" value="30"></div>
+<div class="ctl" data-tip="开始计时时沿斜面向下的速度。"><label><span>初速度 v0</span><output id="orv0">2 m/s</output></label><input id="inRV0" type="range" min="0" max="5" step="0.5" value="2"></div>
+<div class="ctl" data-tip="在选定时间内沿斜面滑下的路程。"><label><span>路程 x</span><output id="orx">60 m</output></label><input id="inRX" type="range" min="20" max="90" step="5" value="60"></div>
+<div class="ctl" data-tip="滑过这段路程所用的时间。"><label><span>时间 t</span><output id="ort">5 s</output></label><input id="inRT" type="range" min="3" max="8" step="0.5" value="5"></div>
+</div>
+<div class="modebar" id="chainR" style="margin-top:8px"><button data-stage="0" class="on" data-tip="先由运动学关系求加速度。">① 运动 → 加速度</button><button data-stage="1" data-tip="画受力图并把重力分解到斜面方向。">② 受力分析</button><button data-stage="2" data-tip="沿斜面和垂直斜面列方程。">③ 分方向列式</button><button data-stage="3" data-tip="解出支持力、阻力和压力。">④ 求力并说明</button><button id="presetSki" data-tip="设为教材滑雪例题：m=75 kg，θ=30°，v0=2 m/s，x=60 m，t=5 s。">载入滑雪例题</button></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note" id="xnote">正向模式是水平面一维模型：为便于演示，最大静摩擦近似取为 μmg；物体停下后若拉力不够大，就保持静止。画面尺寸不按真实比例。</p>
+</section>

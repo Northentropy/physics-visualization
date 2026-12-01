@@ -1,0 +1,66 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ /* 实验台 SVG 在移动端保持等比缩放，不额外放大字号，避免坐标不变导致压图。 */
+ .controls{grid-template-columns:1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#mePanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#mePanel h3{margin:0 0 6px;font-size:17px}
+#meModes{display:flex;flex-wrap:wrap;max-width:100%}
+#meModes button{flex:0 0 auto;white-space:nowrap}
+#meMoveBtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#meMoveBtns.hidden{display:none}
+#meMoveBtns button{flex:0 0 auto;white-space:nowrap}
+</style>
+<h2 style="margin-top:0">试一试：分子力做功、势能曲线与内能辨析</h2>
+<p class="sub" style="margin-bottom:8px">先拖动分子间距 r/r₀，联动看 F-r 与 Ep-r 曲线、力的方向和做功正负；再比较同温度下氢气、氧气的平均动能与平均速率；最后分别改变温度、体积和整体速度，判断哪些会影响内能。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"在“势能-力联动”中把 r/r₀ 调到 1.60，再慢慢调小到 1.00。",
+  "keep":"只动分子间距，从大于 r₀ 一侧单调靠近，不要折返。",
+  "watch":"合力是否表现为引力，做功是否为正，Ep 是否一直下降并在 r₀ 处到达负的最小值。"
+ },
+ {
+  "task":"从 r/r₀ = 1.00 继续慢慢调小到 0.80，再从 0.80 慢慢调回 1.00。",
+  "keep":"先单调靠近，再单调远离；折返后重新观察新路径。",
+  "watch":"靠近时合力表现为斥力、做负功、Ep 上升；从 0.80 向 r₀ 远离时合力表现为斥力且与位移同向、做正功、Ep 下降；最低点是否仍在 r₀ 而不是零点交叉处。"
+ },
+ {
+  "task":"把 r/r₀ 从 1.00 慢慢调大到 1.80。",
+  "keep":"从平衡位置单调远离。",
+  "watch":"合力表现为引力时是否与位移反向、做负功，Ep 是否从负的最小值向零线升高。"
+ },
+ {
+  "task":"进入“温度与分子动能”，保持同一温度，比较氢气和氧气两行。",
+  "keep":"先固定 0 ℃，再把温度调到 100 ℃重复比较。",
+  "watch":"两种气体的平均动能是否相同；氢气平均速率是否明显更大；升温后两者平均动能是否一起增大。"
+ },
+ {
+  "task":"进入“内能构成辨析”，保持体积和整体速度不变，把温度从 20 ℃调到 80 ℃。",
+  "keep":"体积滑块和整体速度滑块不动。",
+  "watch":"分子热运动平均动能和内能趋势是否增大。"
+ },
+ {
+  "task":"保持温度不变，先改变体积，再只把整体速度从 0 调到 30 m/s。",
+  "keep":"一次只改一个量。",
+  "watch":"体积改变时是否提示分子势能会改变；整体速度增大时对内能贡献是否保持为 0。"
+ }
+]
+</script>
+<div class="modebar" id="meModes"><button data-memode="potential" class="on" data-tip="拖动分子间距，联动观察分子力、做功正负和分子势能曲线。">势能-力联动</button><button data-memode="kinetic" data-tip="比较温度、分子种类、平均动能和平均速率。">温度与分子动能</button><button data-memode="internal" data-tip="分别改变温度、体积和整体速度，辨析内能与机械能。">内能构成辨析</button></div>
+<div id="meMoveBtns"><button data-memove="-1" data-tip="让分子 B 向 A 靠近一小步，相当于减小 r。">靠近一小步</button><button data-memove="1" data-tip="让分子 B 远离 A 一小步，相当于增大 r。">远离一小步</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="分子动能和分子势能实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="meRBox" data-tip="r₀ 是分子间作用力为零的平衡位置。拖动时观察力曲线和势能曲线上的橙色标记。"><label><span>分子间距 r/r₀</span><output id="meOR">1.35</output></label><input id="meR" type="range" min="0.78" max="2.2" step="0.01" value="1.35"></div>
+<div class="ctl hidden" id="meTempBox" data-tip="温度是大量分子热运动平均动能的标志。计算时使用热力学温度的相对变化，界面用摄氏温度便于操作。"><label><span>温度</span><output id="meOTemp">0 ℃</output></label><input id="meTemp" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="ctl hidden" id="meT2Box" data-tip="只改变温度，观察分子热运动平均动能趋势。"><label><span>物体温度</span><output id="meOT2">20 ℃</output></label><input id="meT2" type="range" min="0" max="100" step="1" value="20"></div>
+<div class="ctl hidden" id="meVBox" data-tip="体积变化会改变分子间距离，从而影响分子势能；势能增减方向不能脱离初态和过程单独判断。"><label><span>物体体积</span><output id="meOV">1.00×</output></label><input id="meV" type="range" min="0.8" max="1.2" step="0.01" value="1"></div>
+<div class="ctl hidden" id="meSpeedBox" data-tip="整体速度对应机械能，不对内能有贡献。"><label><span>整体速度</span><output id="meOSpeed">0 m/s</output></label><input id="meSpeed" type="range" min="0" max="30" step="1" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="mePanel" aria-live="polite"></div>
+<p class="note">教学模型：分子间距、力和势能曲线都使用无量纲简化函数，只保证关键符号和趋势正确：合力表现为斥力时记正、表现为引力时记负；r₀ 处合力为 0，势能最小；取无穷远为零点时该最小值为负。氢气、氧气的速率数值是同温度理想气体统计分布的估算量级，不是测量值；严格说平均动能直接对应均方速率，同温度理想气体的平均速率也按质量平方根反比缩放。内能实验台不给分子势能随体积变化的单调公式，因为教材只要求“体积变化会改变分子间距离，从而影响分子势能”。</p>
+</section>

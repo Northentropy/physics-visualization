@@ -1,0 +1,46 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：万有引力实验台</h2>
+<p class="sub" style="margin-bottom:8px">调两个物体的质量和球心间距，看万有引力怎样变化；再做平方反比小测。画面用公式计算并缩放显示，是理解规律的工具，不是用动画“证明”定律。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“调参观察”中，把 m₁、m₂ 都先调为 30 kg、r 调为 1.0 m；先只把 m₁ 调为 60 kg，记下 F，再把 m₁ 调回 30 kg、只把 m₂ 调为 60 kg。",
+  "keep": "球心间距 r 不变；每次只改变一个质量，另一个质量保持 30 kg。",
+  "watch": "两种情况下的 F 是否相同；质量变为 2 倍时 F 是否也变为 2 倍，两个红色箭头是否始终等大反向。"
+ },
+ {
+  "task": "把 m₁、m₂ 都固定为 60 kg，把球心间距 r 依次调为 1.0、2.0、4.0 m，记录每次的 F 和“与 r=1 m 时相比”的百分比。",
+  "keep": "两个质量不变，只改变球心间距 r。",
+  "watch": "r 变为 2 倍时比例是否约为 25%，变为 4 倍时是否约为 6.25%；它是不是“距离加倍、力减半”。"
+ },
+ {
+  "task": "保持 m₁、m₂ 为 60 kg 不变，把 r 从 0.5 m 慢慢调到 5.0 m，再看蓝色虚线和两个红色箭头的变化。",
+  "keep": "两个质量不变，只连续改变球心间距。",
+  "watch": "r 越大 F 是否持续变小；蓝色虚线变长时红色箭头怎样变短，注意蓝色虚线表示球心间距，不是两个表面之间的距离。"
+ },
+ {
+  "task": "切到“平方反比小测”，把距离倍数 q 依次设为 2、3、4；每次都先点一个预测选项，再看反馈和比例条，答错就点“重新预测”。",
+  "keep": "两个质量不变，只改变距离倍数 q；每次先预测再看结果。",
+  "watch": "力是否按 1/q² 变化；q=2、3、4 时比例条和读数分别对应 1/4、1/9、1/16。"
+ }
+]
+</script>
+<div class="modebar" id="gmodes"><button data-gmode="explore" class="on" data-tip="直接调整 m₁、m₂、r，观察 F=Gm₁m₂/r² 的变化。">调参观察</button><button data-gmode="inverse" data-tip="固定质量，只改变距离倍数，先预测再看力的比例。">平方反比小测</button></div>
+<svg id="xsvg" viewBox="0 0 680 340" role="img" aria-label="万有引力交互实验图"><g id="xscene"></g></svg>
+<div id="xp-explore">
+<div class="controls">
+<div class="ctl" data-tip="物体 1 的质量。为了能用日常直觉感受数量级，滑杆取 10～100 kg。"><label><span>质量 m₁</span><output id="om1">60 kg</output></label><input id="inM1" type="range" min="10" max="100" step="1" value="60"></div>
+<div class="ctl" data-tip="物体 2 的质量。两个质量是相乘关系，任一个加倍，引力都加倍。"><label><span>质量 m₂</span><output id="om2">60 kg</output></label><input id="inM2" type="range" min="10" max="100" step="1" value="60"></div>
+<div class="ctl" data-tip="两个均匀球体的球心间距。严格说，公式中的 r 不是表面间距。"><label><span>球心间距 r</span><output id="or">1.0 m</output></label><input id="inR" type="range" min="0.5" max="5" step="0.1" value="1"></div>
+</div>
+</div>
+<div id="xp-inverse" hidden>
+<div class="controls">
+<div class="ctl" data-tip="质量保持与左栏当前值相同，只把距离变为原来的 q 倍。"><label><span>距离倍数 q</span><output id="oq">2 倍</output></label><input id="inQ" type="range" min="1" max="4" step="1" value="2"></div>
+<div class="ctl" data-tip="先凭直觉或公式预测，再点击一个选项查看反馈。"><label><span>距离变为 q 倍后，F 变为？</span></label><div class="modebar" id="guessbar" style="margin-top:4px"><button data-guess="same">不变</button><button data-guess="q">1/q</button><button data-guess="q2">1/q²</button><button data-guess="half">1/2</button></div></div>
+<div class="ctl" data-tip="清除本次预测反馈，换一个距离倍数再试。"><label><span>重来</span></label><div class="modebar" style="margin-top:4px"><button id="resetGuess">↺ 重新预测</button></div></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">红色箭头从受力物体出发、指向另一个物体；箭头长度按对数缩放，只用于比较“变大/变小”，不按真实力的线性比例。两个物体按质量分布均匀的球体处理，r 取球心间距。平方反比小测中的“模拟测量值”仍由公式生成，用来练习读关系，不能替代真实扭秤或天文观测证据。</p>
+</section>

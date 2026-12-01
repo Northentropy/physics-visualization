@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：原子核实验台</h2>
+<p class="sub" style="margin-bottom:8px">上方切换两个探究。“核素图”里选元素、调质量数，数一数核里有多少质子和中子；“射线偏转”里看 α、β、γ 三种射线穿过磁场时轨迹有何不同。核子数量超过上限时只画部分作示意。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“核素图”中把元素选为“铀 U”，质量数 A 调到 235，再调到 238。",
+  "keep": "元素保持铀不变，只改变质量数 A。",
+  "watch": "质子数 Z 是否始终是 92 不变；中子数 N 是否分别变成 143 和 146；两种核是否互为同位素。"
+ },
+ {
+  "task": "把元素换成“氢 H”，把 A 依次调到 1、2、3。",
+  "keep": "元素保持氢不变，只改变质量数。",
+  "watch": "三种核的质子数是否都是 1；中子数是否分别是 0、1、2；核示意图里红点（质子）数量是否不变、蓝点（中子）数量是否变化。"
+ },
+ {
+  "task": "元素选“氦 He”，A 保持 4，观察核示意图并对照读数。",
+  "keep": "不改变任何设置，先读出 Z、N、A。",
+  "watch": "是否读出 Z=2、N=2、A=4；核示意图里红点 2 个、蓝点 2 个；这就是 α 粒子（氦核）。"
+ },
+ {
+  "task": "切到“射线偏转”，选择“α 射线”，看它穿过磁场的轨迹。",
+  "keep": "只看 α 射线，注意它带正电、质量大。",
+  "watch": "轨迹是否只缓慢向上弯（半径大）；与 β 射线的急弯方向相反；γ 射线是否完全不偏转。"
+ },
+ {
+  "task": "把射线换成“γ 射线”，再换成“β 射线”各看一次。",
+  "keep": "磁场方向不变，只切换射线种类。",
+  "watch": "γ 是否笔直穿过不偏转；β 是否向下急弯且半径比 α 小得多；三种射线中谁电离最强、谁穿透最强。"
+ }
+]
+</script>
+<div class="modebar" id="ncModes"><button data-ncmode="nuclide" class="on" data-tip="选择元素和质量数，观察原子核的质子数、中子数和核子构成。">核素图</button><button data-ncmode="rays" data-tip="模拟 α、β、γ 射线穿过磁场的偏转轨迹。">射线偏转</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="原子核实验台"><g id="xscene"></g></svg>
+<div class="controls" id="ncNuclideControls">
+<div class="ctl" data-tip="选择元素。元素由核内质子数 Z（原子序数）决定。"><label><span>元素</span><output id="ncOElem">氢 H</output></label><select id="ncElem" style="width:100%"><option value="1:H:氢" selected>氢 H（Z=1）</option><option value="2:He:氦">氦 He（Z=2）</option><option value="6:C:碳">碳 C（Z=6）</option><option value="7:N:氮">氮 N（Z=7）</option><option value="8:O:氧">氧 O（Z=8）</option><option value="14:Si:硅">硅 Si（Z=14）</option><option value="19:K:钾">钾 K（Z=19）</option><option value="50:Sn:锡">锡 Sn（Z=50）</option><option value="86:Rn:氡">氡 Rn（Z=86）</option><option value="92:U:铀">铀 U（Z=92）</option></select></div>
+<div class="ctl" data-tip="质量数 A 等于核内核子数（质子数+中子数）。滑块范围按所选元素给出，取值仅作示意。"><label><span>质量数 A</span><output id="ncOA">2</output></label><input id="ncA" type="range" min="1" max="31" step="1" value="2"></div>
+</div>
+<div class="controls" id="ncRayControls" hidden>
+<div class="ctl" data-tip="选择要观察的射线。三种射线在磁场中轨迹不同：带电的偏转、不带电的不偏转。"><label><span>射线</span><output id="ncORay">全部三种</output></label><select id="ncRay" style="width:100%"><option value="all" selected>全部三种</option><option value="a">α 射线</option><option value="b">β 射线</option><option value="g">γ 射线</option></select></div>
+<div class="ctl" data-tip="动画显示粒子从左向右穿过磁场区域的过程；轨迹形状是定性示意。"><label><span>演示</span><output id="ncOAnim">动画中</output></label><label style="justify-content:flex-start;gap:8px;color:var(--text)"><input id="ncAnim" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--accent)">播放粒子运动</label></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">核表示记 A/Z X：A 是质量数（核子数），Z 是电荷数（质子数=原子序数），写在元素符号左上和左下。中子数 N = A − Z。同位素：Z 相同、N 不同的核属于同一种元素。核示意图中红点是质子（p）、蓝点是中子（n），数量超过约 50 个时只画部分并标注。三种射线的偏转方向只表示“带电就偏转、正负电荷方向相反、不带电不偏转”，不做定量计算。</p>
+</section>

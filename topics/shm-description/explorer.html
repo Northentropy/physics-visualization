@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：简谐运动表达式实验台</h2>
+<p class="sub" style="margin-bottom:8px">调振幅 A、周期 T、1 号初相位 φ₁ 和相位差 Δφ=φ₁−φ₂，观察两个同频振子与两条 x-t 曲线。蓝色是 1 号，橙色是 2 号；振子高度、绿色描图点和曲线都由同一个正弦表达式计算。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"保持默认 A=6 cm、T=4.0 s、φ₁=0、Δφ=0，连续播放至少一个完整周期。",
+  "keep":"四个滑块都不动，只观察两个振子和右侧两条曲线。",
+  "watch":"蓝、橙两球是否始终同高同向；两条曲线是否重合，同相读数是否显示 Δφ=0。"
+ },
+ {
+  "task":"把振幅先调为 3 cm，再调为 9 cm；每次调整后都从新的 t=0 开始观察。",
+  "keep":"保持 T=4.0 s、φ₁=0、Δφ=0，只改变振幅 A；拖动滑块会自动重置相位计时。",
+  "watch":"振子运动范围和曲线峰值是否改变；相邻波峰间隔和周期读数是否保持不变。"
+ },
+ {
+  "task":"把振幅调回 6 cm；周期先调为 2.0 s，再调为 6.0 s 对比。",
+  "keep":"保持 A=6 cm、φ₁=0、Δφ=0，只改变周期 T。",
+  "watch":"小球往复快慢、8 s 时间窗中曲线疏密、f 与 ω 读数怎样一起变化。"
+ },
+ {
+  "task":"把 φ₁ 调为 +π/2，保持 Δφ=0，从自动重置后的 t=0 开始观察。",
+  "keep":"保持 A=6 cm、T=4.0 s、Δφ=0，只改变初相位；拖动滑块会自动重置相位计时。",
+  "watch":"t=0 时两个振子是否都在正向最大位移处；两条曲线是否都从 +A 开始。"
+ },
+ {
+  "task":"把 φ₁ 调回 0，再把 Δφ 调为 +π/2，播放并对比两个振子。",
+  "keep":"保持 A=6 cm、T=4.0 s，只改变相位差。",
+  "watch":"2 号是否比 1 号晚 T/4 到达同一状态；读数是否显示 1 号超前、2 号落后 π/2。"
+ },
+ {
+  "task":"把 Δφ 调为 +π，观察反相；再点“反相”预设复核。",
+  "keep":"保持 A、T 与 φ₁ 不变，只改变相位差。",
+  "watch":"两球是否总是反向，同时经过平衡位置；两条曲线是否关于 t 轴对称。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="两个同频简谐运动振子与位移时间图像"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="振幅 A：离开平衡位置的最大距离。两个振子使用相同振幅。"><label><span>振幅 A</span><output id="sdOA">6 cm</output></label><input id="sdA" type="range" min="2" max="10" step="0.5" value="6"></div>
+<div class="ctl" data-tip="周期 T：完成一次全振动所需时间。频率 f=1/T，圆频率 ω=2π/T 会自动显示在下方读数中。"><label><span>周期 T</span><output id="sdOT">4 s</output></label><input id="sdT" type="range" min="1" max="6" step="0.1" value="4"></div>
+<div class="ctl" data-tip="1 号振子的初相位 φ₁，也就是 t=0 时的相位。滑块按角度分度，读数同时用 π 的倍数表示。"><label><span>初相位 φ₁</span><output id="sdOPhi">0</output></label><input id="sdPhi" type="range" min="-180" max="180" step="15" value="0"></div>
+<div class="ctl" data-tip="相位差按 Δφ=φ₁−φ₂ 定义。Δφ>0 表示 1 号超前、2 号落后；Δφ=+π/2 时 2 号落后 T/4。"><label><span>相位差 Δφ</span><output id="sdODphi">0</output></label><input id="sdDphi" type="range" min="-180" max="180" step="15" value="0"></div>
+<div class="ctl" data-tip="载入典型相位关系，或让时间从 t=0 重新开始。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="sdSame" type="button">同相</button><button id="sdQuarter" type="button">落后 T/4</button><button id="sdOpposite" type="button">反相</button><button id="sdExample" type="button">教材例题</button><button id="sdReset" type="button">重置相位计时</button></div></div>
+<div class="ctl" data-tip="暂停或继续动画。暂停时读数仍随参数实时更新。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="sdPlay" class="on">❚❚ 暂停</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">蓝色为 1 号，橙色为 2 号；向上为位移正方向。右侧是刚过去 8 s 的滚动时间窗，右端竖线表示当前时刻。两个振子的 A、T 相同；x₁=A sin(ωt+φ₁)，x₂=A sin(ωt+φ₂)，其中 Δφ=φ₁−φ₂。相位有 2π 周期性，所以超前或落后的时间读数取一个周期内的代表值。重置相位计时后曲线从零开始重新描绘；弹簧、支架和小球为示意，模型时间按所设周期计算，画面帧率不影响快慢比例。</p>
+</section>

@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：电势差实验台</h2>
+<p class="sub" style="margin-bottom:8px">直接拖动绿色圆环 A、橙色圆环 B 和紫色试探电荷。青色是电场，紫色虚线固定表示从 A 到 B；读数实时核对 UAB、q、WAB 和电势能变化。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择“匀强电场”，场强调为 60 N/C，试探电荷用 +4 nC。点“复位”，再把 q 从 A 拖到 B。",
+  "keep": "电场类型、场强、试探电荷和零点偏移不变，只移动试探电荷。",
+  "watch": "UAB 是否为正；q 到达 B 时，W(A→当前) 是否接近 WAB=qUAB，ΔEp 是否符号相反。"
+ },
+ {
+  "task": "保持电荷和其他参数不变，把 A、B 两圆环的位置左右互换，或分别拖到与原来相反的一侧。",
+  "keep": "场强、试探电荷、零点偏移不变，只交换起点和终点。",
+  "watch": "UAB 的符号是否反转，UAB 与 UBA 是否互为相反数，WAB 是否也跟着反号。"
+ },
+ {
+  "task": "在匀强电场中，把 A、B 拖到同一竖直线上（x 坐标尽量相同），再把 q 从 A 拖到 B。",
+  "keep": "只改变 A、B 的竖直位置，尽量不改变水平位置。",
+  "watch": "φA 与 φB 是否接近相等，UAB 和 WAB 是否接近 0；这对应同一等势面上的移动。"
+ },
+ {
+  "task": "保持 A、B 和 q 不动，只拖动“零点偏移”滑块，从负值移到正值。",
+  "keep": "A、B 位置、电场和试探电荷不变，只改变电势零点。",
+  "watch": "φA、φB 是否一起增加或减少；UAB、WAB 和电压 |UAB| 是否保持不变。"
+ },
+ {
+  "task": "保持 A、B 不动，把试探电荷从 +4 nC 切换成 −4 nC；再把正负号切回来。",
+  "keep": "A、B 位置、电场和零点偏移不变，只改变试探电荷正负。",
+  "watch": "UAB 是否不变；WAB=qUAB 与 ΔEp 的符号是否因 q 变号而反转，橙色受力箭头方向怎样变。"
+ },
+ {
+  "task": "切换到“正点电荷电场”，场源用 +0.8 nC。把 A 放在靠近场源处、B 放在较远处，再交换 A、B 比较。",
+  "keep": "场源电荷和试探电荷不变，每次只交换 A、B。",
+  "watch": "靠近正场源时电势是否较高；交换起终点后 UAB、WAB 的符号如何一起反转。"
+ }
+]
+</script>
+<div class="modebar" id="pdFieldModes"><button data-pdfield="uniform" class="on" data-tip="平行板之间的匀强电场。左板电势较高，右板电势较低。">匀强电场</button><button data-pdfield="positive" data-tip="正点电荷周围的电场。靠近场源处电势较高。">正点电荷电场</button><button data-pdfield="negative" data-tip="负点电荷周围的电场。靠近场源处电势较低。">负点电荷电场</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电势差实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="pdCtlE" data-tip="匀强电场的场强。只在使用匀强电场时影响读数。"><label><span>匀强电场 E</span><output id="pdOE">60 N/C</output></label><input id="pdE" type="range" min="20" max="100" step="5" value="60"></div>
+<div class="ctl" id="pdCtlQ" data-tip="点电荷场源的电荷量大小。正负由上方电场类型决定。"><label><span>场源 |Q|</span><output id="pdOQ">0.8 nC</output></label><input id="pdQ" type="range" min="0.2" max="2" step="0.1" value="0.8"></div>
+<div class="ctl" data-tip="试探电荷的电荷量大小。正负用右侧按钮切换。"><label><span>试探 |q|</span><output id="pdOq">4 nC</output></label><input id="pdq" type="range" min="1" max="8" step="1" value="4"></div>
+<div class="ctl" data-tip="演示电势零点的选取。它给所有电势加上同一个常量，不改变两点的电势差。"><label><span>零点偏移</span><output id="pdOZ">0 V</output></label><input id="pdZero" type="range" min="-30" max="30" step="5" value="0"></div>
+<div class="ctl" data-tip="切换试探电荷正负。电势差由电场和 A、B 位置决定，不随试探电荷改变。"><label><span>试探电荷正负</span></label><div class="modebar" id="pdSigns" style="margin-top:4px"><button data-pdsign="1" class="on">正电荷 +q</button><button data-pdsign="-1">负电荷 −q</button></div></div>
+<div class="ctl" data-tip="把试探电荷准确放到 A 或 B，或恢复默认位置。"><label><span>测量操作</span></label><div class="modebar" style="margin-top:4px"><button id="pdToA" type="button">q到A</button><button id="pdToB" type="button">q到B</button><button id="pdReset" type="button">复位</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">绿色圆环 A 是起点，橙色圆环 B 是终点，紫色圆点是可拖动的试探电荷；若 q 与圆环重合，点圆环边缘即可拖走 A 或 B。绿色细线记录 q 实际走过的路径。匀强电场的板间距离按 0.10 m 计算，点电荷电场按 1000 px = 1 m 换算。读数中的 WAB 指电荷从 A 到 B 的完整移动；W(A→当前) 用来观察拖动过程。实验台不模拟加速度和运动时间。</p>
+</section>

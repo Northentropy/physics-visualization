@@ -1,0 +1,64 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #icBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#icPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#icPanel h3{margin:0 0 6px;font-size:17px}
+#icBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#icBtns button.on{outline:2px solid var(--accent,#2563eb);font-weight:700}
+#icTableWrap{overflow-x:auto}
+#icTable{margin-top:10px;border-collapse:collapse;font-size:13px}
+#icTable td,#icTable th{padding:4px 8px}
+#icTable td,#icTable th{border:1px solid var(--border-strong);text-align:center;white-space:nowrap}
+#icTable th{background:var(--surface1)}
+</style>
+<h2 style="margin-top:0">试一试：加热气体，看体积膨胀还是压强增大</h2>
+<p class="sub" style="margin-bottom:8px">用滑块改变气体的摄氏温度，内部会先换算成热力学温度 T = t + 273.15 K 再计算。等压模式下活塞可自由移动，加热时体积膨胀、压强始终不变；切到等容模式会锁定当前体积，加热时体积不动、压强增大。盯一盯 V-T 图和 p-T 图：正比关系里的点沿过原点的直线移动。用“记录一组数据”检验比值 V/T 或 p/T 是否不变。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"在等压模式下，把温度从 0 ℃ 缓慢调到 100 ℃，盯住压强读数和活塞位置。",
+  "keep":"保持等压模式不变，不要切换模式；只动温度滑块。",
+  "watch":"压强是否始终保持 1.00×10⁵ Pa 不变；活塞是否向上移动、体积从 273.15 mL 增大到约 373.15 mL——热力学温度变为 1.37 倍，体积也恰好变为 1.37 倍。"
+ },
+ {
+  "task":"先在 20 ℃ 记录一组数据，再把温度调到 40 ℃ 记录第二组，比较两组体积。",
+  "keep":"仍在等压模式；只看表格里的体积列和温度列。",
+  "watch":"摄氏温度从 20 ℃ 到 40 ℃“翻了一倍”，体积翻倍了吗？（没有！293 K 到 313 K 只增大到约 1.07 倍）想一想：为什么正比关系必须用热力学温度。"
+ },
+ {
+  "task":"在等压模式下，分别在 0 ℃、50 ℃、100 ℃ 各记录一组数据，看表格最后一列。",
+  "keep":"每次只改温度；记录后对比三组数据的 V/T 比值。",
+  "watch":"三组的 V/T（用热力学温度算）是否都约等于 1.00 mL/K；这个不变的比值就是盖-吕萨克定律里的 C。"
+ },
+ {
+  "task":"先把温度调回 0 ℃，确认仍在等压模式，再切到等容模式（锁定活塞在当前体积），然后把温度从 0 ℃ 调到 100 ℃，盯住压强表。",
+  "keep":"切换前必须把温度先调回 0 ℃——锁定的是切换瞬间的状态；切完后不再动模式，只看压强和体积两个读数。",
+  "watch":"体积是否被锁住不变；压强是否从 1.00×10⁵ Pa 增大到约 1.37×10⁵ Pa——热力学温度变为 1.37 倍，压强也变为 1.37 倍（查理定律）。"
+ },
+ {
+  "task":"在等容模式下拖动温度滑块从最低到最高，眼睛盯住右边 p-T 图里的红色动点。",
+  "keep":"只看 p-T 图，不看别的。",
+  "watch":"红点是否沿过原点的那条直线移动；注意灰色虚线向左下方延长会穿过原点——原点就是 0 K 绝对零度。"
+ },
+ {
+  "task":"最后切回等压模式再拖一次温度，观察筒内分子箭头和气体顶部的橙色撞壁闪点，再切等容模式对比。",
+  "keep":"只看分子箭头长短和闪点多少（闪点多少是压强强弱的示意，不是真实碰撞频率）。",
+  "watch":"温度升高箭头是否变长（平均动能增大）；等压时闪点数量是否不变（压强不变——注意这不是说撞壁没变，而是单次撞击更剧烈和碰撞变稀疏两者相抵）；等容升温时闪点是否变多（数密度不变、撞壁更剧烈、压强增大）。"
+ }
+]
+</script>
+<div id="icBtns"><button data-icmode="isobar" data-tip="活塞可自由移动：气体压强始终与外界平衡、保持不变，研究 V 与 T 的关系。">等压模式（活塞可动）</button><button data-icmode="isochor" data-tip="把活塞锁定在当前体积：体积不变，研究 p 与 T 的关系。">等容模式（锁定活塞）</button><button id="icRecord" data-tip="把当前温度、体积、压强和比值记入数据表，最多 8 组。">记录一组数据</button><button id="icClear" data-tip="清空数据表和图上的记录点。">清除记录</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="气体等压等容变化实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="气体的摄氏温度；内部一律先换算成热力学温度 T = t + 273.15 K 再代入正比关系计算。"><label><span>温度 t</span><output id="icOT">0 ℃</output></label><input id="icT" type="range" min="-30" max="130" step="1" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="icTableWrap" aria-live="polite"></div>
+<div id="icPanel" aria-live="polite"></div>
+<p class="note">教学模型：把气缸内气体视为质量不变的理想化气体。锚定状态为 0 ℃（T = 273.15 K）、压强 1.00×10⁵ Pa、体积 273.15 mL，使体积的毫升数恰好等于热力学温度的开尔文数（等压、压强 1×10⁵ Pa 时），便于直接读出比例。等压模式压强严格不变，体积按 V∝T 计算；等容模式锁定切换瞬间的体积，压强按 p∝T 计算。温度用摄氏输入，内部全部换算热力学温度后计算，绝不直接用摄氏温度列比例。分子数量、箭头长短和撞壁闪点均为示意，不按真实比例。图中虚线是向原点的延长外推，不代表接近绝对零度时定律仍成立；真实气体在压强很大或温度很低时会偏离这些规律。切换模式后气体瞬间重新达到理想平衡状态，趋近平衡的弛豫过程不模拟。无论等压还是等容，pV/T 乘积比值始终不变，这正是理想气体状态方程 pV/T=C——三条实验定律都是它按住一个参量后的特例。教材习题计算中热力学温度按 T = t + 273 K 取值，本实验台按更精确的 273.15。</p>
+</section>

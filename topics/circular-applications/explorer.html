@@ -1,0 +1,45 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：汽车过桥时，支持力怎样变化</h2>
+<p class="sub" style="margin-bottom:8px">调节速度、质量和圆弧半径，观察拱形桥最高点或凹形路面最低点的受力。把速度逐渐调大，能看到拱形桥上的支持力变小、归零，直到汽车飞离桥面。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "路面形状选“拱形桥：最高点”，质量调为 800 kg、半径调为 50 m；依次把速度调为 5 m/s、10 m/s、15 m/s、20 m/s。",
+  "keep": "质量、半径和路面形状不变，只改变速度。",
+  "watch": "速度越大，支持力和汽车对桥面的压力怎样变；“圆周所需向心力”是否与 v² 同步增大；红色合力为什么指向下方圆心。"
+ },
+ {
+  "task": "保持拱形桥，质量调为 800 kg、半径调为 40 m；把速度从 15 m/s 慢慢调大到 20 m/s，再调为 20.5 m/s。",
+  "keep": "质量、半径和路面形状不变，只改变速度。",
+  "watch": "v=20 m/s 时支持力是否接近 0、状态是否显示临界；再增大一点为什么汽车飞离桥面并沿紫色平抛轨迹运动。"
+ },
+ {
+  "task": "保持拱形桥、半径 40 m、速度 20 m/s；依次把质量调为 400 kg、800 kg、1200 kg。",
+  "keep": "速度和半径不变，只改变质量。",
+  "watch": "三种质量下临界状态是否相同；mg 和 mv²/r 都随质量变化，为什么临界速度 √(gr) 与质量无关。"
+ },
+ {
+  "task": "保持拱形桥，质量调为 800 kg、速度调为 10 m/s；依次把半径调为 20 m、50 m、100 m。",
+  "keep": "质量和速度不变，只改变圆弧半径。",
+  "watch": "半径越大，mv²/r 是否越小，支持力是否越接近 mg；同速过更“平”的桥为什么压力变化更小。"
+ },
+ {
+  "task": "把质量调为 800 kg、速度 10 m/s、半径 50 m；先在拱形桥最高点记录支持力，再切换到凹形路面最低点记录支持力。",
+  "keep": "质量、速度、半径完全相同，只改变分析的位置和圆心方向。",
+  "watch": "为什么拱形桥最高点是 mg−Fₙ=mv²/r，而凹形最低点是 Fₙ−mg=mv²/r；两处支持力与 mg 的大小关系有何不同。"
+ }
+]
+</script>
+<div id="xp-circular-applications">
+<svg id="xsvg" viewBox="0 0 680 390" role="img" aria-label="汽车过桥受力模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="汽车质量。质量会同时影响重力和所需向心力，但临界速度与质量无关。"><label><span>质量 m</span><output id="omass">800 kg</output></label><input id="inMass" type="range" min="400" max="1200" step="50" value="800"></div>
+<div class="ctl" data-tip="汽车通过最高点或最低点时的速度。拱形桥上速度越大，支持力越小。"><label><span>速度 v</span><output id="ospeed">5 m/s</output></label><input id="inSpeed" type="range" min="0" max="30" step="0.5" value="5"></div>
+<div class="ctl" data-tip="桥面圆弧半径。半径越小，同样的速度需要更大的向心加速度。"><label><span>半径 r</span><output id="orad">50 m</output></label><input id="inRad" type="range" min="20" max="100" step="5" value="50"></div>
+<div class="ctl" data-tip="切换拱形桥最高点与凹形路面最低点，比较两个位置的支持力。"><label><span>路面形状</span></label><select id="inShape" style="width:100%;margin-top:2px"><option value="arch">拱形桥：最高点</option><option value="valley">凹形路面：最低点</option></select></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note" id="caseNote"></p>
+<p class="note">受力箭头都从汽车出发：向下的是重力，蓝色是路面对汽车的支持力，红色是提供向心力的合力，绿色是速度。箭头长度采用压缩比例，只能比较变化趋势，不按真实比例；g 取 10 m/s²。接触桥面时，画面把汽车冻结在最高点或最低点瞬间来分析；飞离后按不计空气阻力的理想平抛运动示意，动画时间作了慢放。</p>
+</div>
+</section>

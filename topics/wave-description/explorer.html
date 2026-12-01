@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：波形图、振动图像与波速实验台</h2>
+<p class="sub" style="margin-bottom:8px">调介质波速和频率，波长由 λ=v/f 联动；观察波形按 v=λf 平移，切换“振动图像对比”和“微平移判方向”，核对红色质点只在固定位置上下振动。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持介质波速 1 m/s、频率 0.625 Hz、向右传播、标记位置 2.4 m，在“振动图像对比”模式连续播放至少两个周期。",
+  "keep": "三个滑块和两个模式都不动，只观察上方波形、红色质点和下方振动图像。",
+  "watch": "波形是否每过一个周期正好平移一个波长；红色竖线的水平位置是否始终不变；上下两图的红色点是否同步。"
+ },
+ {
+  "task": "把频率从 0.625 Hz 调到 1 Hz，再调到 0.5 Hz，每次都重新观察一段时间。",
+  "keep": "介质波速保持 1 m/s，仍为向右传播、标记位置 2.4 m、振动图像对比模式。",
+  "watch": "周期 T=1/f 和波长 λ=v/f 怎样联动；介质波速不变时，波形平移快慢是否不变。"
+ },
+ {
+  "task": "把频率调回 0.625 Hz，先设介质波速 0.8 m/s，再设 1.6 m/s，比较两次实验。",
+  "keep": "频率、传播方向、标记位置和图像模式不变；波速改变可理解为换了一种介质或传播条件。",
+  "watch": "相邻波峰间距怎样变；λ=v/f 的读数是否随波速增大而增大；波形平移快慢是否与波速读数一致。"
+ },
+ {
+  "task": "切换到“微平移判方向”模式，分别选择向右传播和向左传播，盯住同一个红色质点。",
+  "keep": "介质波速 1 m/s、频率 0.625 Hz、标记位置 2.4 m 不变。",
+  "watch": "绿色虚线向哪边微平移；下方放大图中红色质点下一时刻变高还是变低；读数给出的振动方向是否一致。"
+ },
+ {
+  "task": "回到“振动图像对比”模式，把标记位置从 2.4 m 改为 1.2 m，再改为 3.6 m。",
+  "keep": "介质波速、频率和传播方向不变。",
+  "watch": "不同位置质点的振动图像是否形状相同、只是相位不同；它们的周期是否相同。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 540" role="img" aria-label="波的描述实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="对比模式下方画红色质点的 y-t 振动图像；判方向模式叠加下一时刻微平移波形并局部放大。"><label><span>观察模式</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-wdmode="compare">振动图像对比</button><button data-wdmode="direction">微平移判方向</button></div></div>
+<div class="ctl" data-tip="机械波传播方向。改变后波形平移方向立即改变，质点仍不随波迁移。"><label><span>传播方向</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-wddir="right">向右</button><button data-wddir="left">向左</button></div></div>
+<div class="ctl" data-tip="机械波速度由介质决定；这里把不同 v 理解为不同介质或不同传播条件下的理想化波模型。"><label><span>介质波速 v</span><output id="owdv">1 m/s</output></label><input id="wdV" type="range" min="0.8" max="1.8" step="0.1" value="1"></div>
+<div class="ctl" data-tip="频率 f 是每秒全振动次数；周期 T=1/f 会联动变化。"><label><span>频率 f</span><output id="owdf">0.625 Hz</output></label><input id="wdF" type="range" min="0.5" max="1.25" step="0.025" value="0.625"></div>
+<div class="ctl" data-tip="选择要标记的质点平衡位置。它的 x 坐标固定，不会随波迁移。"><label><span>标记位置 x₀</span><output id="owdx">2.4 m</output></label><input id="wdX" type="range" min="0.8" max="4" step="0.4" value="2.4"></div>
+<div class="ctl" data-tip="暂停或继续动画；重置会把计时清零，不改变波速、频率和方向。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">上方蓝色实线是 y-x 波形图，x 轴用质点平衡位置标出。红色虚线是标记质点的固定平衡位置。对比模式中，下方紫色曲线是同一质点的 y-t 振动图像，横轴按 0 到 2T 循环显示。判方向模式中，绿色虚线是把当前波形沿传播方向微平移 T/16 后的样子；下方局部放大固定 x₀ 处的新旧位置。滑块控制介质波速 v 和频率 f，波长由 λ=v/f 联动，不是在同一介质中独立改变波长和频率；同一介质中 v 固定时，f 增大则 λ 变小。页面按均匀介质中的理想正弦行波计算，振幅固定为 8 cm，忽略衰减和反射。</p>
+</section>

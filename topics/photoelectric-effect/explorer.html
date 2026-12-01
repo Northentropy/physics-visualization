@@ -1,0 +1,49 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：光电效应实验台</h2>
+<p class="sub" style="margin-bottom:8px">选择金属、调节入射光的频率和强度、改变外加电压，观察光电管、I-U 特性曲线和爱因斯坦方程 Ek=hν−W0 的实时读数。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "金属选“钠”，把频率调到 5.0（低于截止频率 5.53），再把强度拉到 100%。",
+  "keep": "频率保持在截止频率以下，只改变强度。",
+  "watch": "是否完全没有光电子逸出、光电流为 0——光再强也没用，因为频率不够。"
+ },
+ {
+  "task": "频率调到 6.0，强度从 20% 慢慢加到 100%。",
+  "keep": "频率和金属都不变。",
+  "watch": "饱和电流是否随强度增大；遏止电压 Uc 的读数是否始终不变。"
+ },
+ {
+  "task": "保持强度 80%，把频率从 6.0 逐步调到 9.0。",
+  "keep": "金属和强度不变。",
+  "watch": "Ekmax=hν−W0 和 Uc 是否随频率增大；I-U 曲线的拐点是否左移。"
+ },
+ {
+  "task": "金属换成“钨”，频率调到 11.0（略高于它的截止频率 10.95）。",
+  "keep": "频率只比截止频率略高一点。",
+  "watch": "Ekmax 是否只剩约 0.01 eV、Uc 是否只有约 0.01 V——光电子刚好能逸出。"
+ },
+ {
+  "task": "用“铷”，频率 8.0，把外加电压 U 从 +0.5 V 慢慢拖到 −1.5 V。",
+  "keep": "频率、强度、金属都不变。",
+  "watch": "电流是否在 U 越过 −Uc（约 −1.18 V）时降为 0；工作点在 I-U 曲线上如何移动。"
+ }
+]
+</script>
+<div class="modebar" id="peModes"><button data-pemode="tube" class="on" data-tip="调节频率、强度、金属和电压，观察光电效应与光电流。">光电效应实验台</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="光电效应实验台"><g id="xscene"></g></svg>
+<div class="controls" id="peTubeControls">
+<div class="ctl" data-tip="选择不同金属，它们的逸出功 W0 和截止频率 νc 不同（教材第 73 页表格）。"><label><span>金属</span><output id="peOM">钠</output></label><select id="peMetal" style="width:100%"><option value="0">钨 W₀=4.54 eV</option><option value="1">钙 W₀=3.20 eV</option><option value="2" selected>钠 W₀=2.29 eV</option><option value="3">钾 W₀=2.25 eV</option><option value="4">铷 W₀=2.13 eV</option></select></div>
+<div class="ctl" data-tip="入射光频率，单位 10¹⁴ Hz。频率决定单个光子能量 hν，也决定能否超过截止频率。"><label><span>频率 ν /10¹⁴ Hz</span><output id="peOnu">6.00</output></label><input id="peNu" type="range" min="3" max="12" step="0.05" value="6"></div>
+<div class="ctl" data-tip="入射光强度（相对值，等价于光子通量）。同种频率下光强越大，单位时间光子越多、饱和电流越大；频率改变时饱和电流按光子通量理解。"><label><span>光强（相对）</span><output id="peOI">60%</output></label><input id="peInt" type="range" min="0" max="100" step="5" value="60"></div>
+<div class="ctl" data-tip="光电管两极间的外加电压。正值加速光电子，负值减速；低于 −Uc 时光电流为 0。"><label><span>外加电压 U</span><output id="peOU">0.00 V</output></label><input id="peU" type="range" min="-1.5" max="0.8" step="0.02" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">读数按爱因斯坦光电效应方程计算：h=6.62607015×10⁻³⁴ J·s=4.1357×10⁻¹⁵ eV·s，1 eV=1.602×10⁻¹⁹ J。Ekmax=hν−W0 只由频率决定；同种频率下饱和电流与光强成正比；ν≤νc 时无论光强多大都没有光电子。I-U 曲线为示意，饱和电流按强度百分比相对显示。</p>
+</section>

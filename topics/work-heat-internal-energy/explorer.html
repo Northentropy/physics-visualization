@@ -1,0 +1,40 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #whBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#whCmp,#whPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#whCmp h3,#whPanel h3{margin:0 0 6px;font-size:17px}
+#whBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#whBtns button.on{outline:2px solid var(--accent,#2563eb);font-weight:700}
+#whPiston{cursor:ns-resize;touch-action:none}
+.whRec{display:block;margin:4px 0;padding:5px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--border-strong);font-size:13px}
+</style>
+<h2 style="margin-top:0">试一试：拖活塞做功，或与热源传热，看内能怎样变</h2>
+<p class="sub" style="margin-bottom:8px">绝热做功模式：按住活塞上下拖动（或用体积滑块）压缩、膨胀气体，气体不与外界换热，温度按绝热关系变化；单纯传热模式：活塞锁定、体积不变，气体温度逐渐向热源温度靠近。内能用相对百分数显示，点“记录做功结果 / 记录传热结果”可以把两条途径走到的结果放在一起对比。</p>
+<script type="application/json" data-guided-tasks>
+[
+  {"task":"在绝热做功模式，把活塞从 V=16 mL 缓慢压到 8 mL（拖活塞或拖体积滑块均可）。","keep":"只动体积，不切换模式；压到位后停住看读数。","watch":"温度是否从约 300 K 升到约 396 K；内能是否从 100% 升到约 132%；净功 W 是否为正——外界对系统做功、内能增加。"},
+  {"task":"把活塞从 8 mL 拉到 24 mL，再拉回 16 mL，每到一个位置停一下。","keep":"仍在绝热做功模式；注意体积回到 16 mL 时的温度和内能读数。","watch":"体积回到 16 mL 时温度是否回到约 300 K、内能回到约 100%——同一状态必同一温度，与路径无关；膨胀段净功 W 是否变负（系统对外做功）。"},
+  {"task":"把活塞压回 8 mL，确认温度稳定后点“记录做功结果”。","keep":"记录前确认还在绝热做功模式；记录的是这一刻的温度和内能。","watch":"做功记录应显示 T≈396 K、U≈132%——这是“做功使内能增加”的结果。"},
+  {"task":"切到单纯传热模式，把热源温度调到 200 ℃，等温度读数连续几秒几乎不变。","keep":"传热模式下活塞已锁定、体积不变；只调热源温度。","watch":"温度是否逐渐升到约 473 K 而不是跳变；热量是否由热源传入气体（Q>0、吸热）；内能是否升到约 158%。"},
+  {"task":"把热源温度降到约 123 ℃，等温度稳定后再点“记录传热结果”，然后对比两条记录。","keep":"等温度读数基本稳定后再记录；只看对比区的两次内能百分数。","watch":"温度回落到约 396 K 附近；传热记录的 U 是否也回到约 132%——与做功记录相同：殊途同归；但做功是能量转化、传热是能量转移，本质不同。"},
+  {"task":"把热源温度调到 0 ℃ 以下（如 −20 ℃），等温度稳定，观察热流方向。","keep":"仍在传热模式；热源温度要明显低于气体温度。","watch":"热量方向是否反转——热从气体传向热源（Q<0、放热）；温度和内能是否下降：单纯传热也能让系统变冷。"}
+]
+</script>
+<div class="modebar" id="whModes"><button data-whmode="work" class="on" data-tip="绝热过程：气体不与外界交换热量，只有外界对它做功或它对外做功改变内能。拖动活塞改变体积。">绝热做功</button><button data-whmode="heat" data-tip="单纯传热：活塞锁定、体积不变，气体只与恒温源交换热量，温度逐渐向热源温度靠近。">单纯传热</button></div>
+<div id="whBtns"><button id="whRec" data-tip="把当前的温度和内能百分数存为这一条途径的结果（按钮文字随模式变化），之后可在对比区与另一条途径比较；重复点击会覆盖本模式的旧记录。">记录做功结果</button><button id="whClear" data-tip="清除已记录的做功、传热结果。">清除记录</button><button data-whpreset="half" data-tip="把体积直接设为 8 mL（初始的一半），只在绝热做功模式可用。">体积减半</button><button data-whpreset="full" data-tip="把体积设回 16 mL，只在绝热做功模式可用。">回到 16 mL</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="功热与内能改变实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="whVBox" data-tip="体积 V：绝热模式下改变体积就是外界对气体做功，温度按 T·V^0.4=C 变化。"><label><span>体积 V</span><output id="whOV">16.0 mL</output></label><input id="whV" type="range" min="8" max="24" step="0.1" value="16" aria-label="体积"></div>
+<div class="ctl hidden" id="whTsBox" data-tip="热源温度 t_s：气体温度会逐渐向它靠近，方向总是从高温处到低温处。"><label><span>热源温度 t_s</span><output id="whOTs">80 ℃</output></label><input id="whTs" type="range" min="-50" max="200" step="1" value="80" aria-label="热源温度"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="whCmp" aria-live="polite"></div>
+<div id="whPanel" aria-live="polite"></div>
+<p class="note">教学模型：气体视为一定质量的理想气体，内能与热力学温度成正比（U∝T），内能用相对初态 300 K 的百分数显示。绝热过程按 T·V^0.4=C 估算温度——这是空气（比热容比 γ≈1.4）的近似结果，用于定性比较温度和内能变化的方向与大小，不是某一真实气体的实测数据；像引火仪那样快速压缩、来不及换热的过程可以看成绝热过程。传热模式中温度向热源温度按指数规律渐近，只表示“逐渐靠近”的定性过程，不对应真实导热时间。分子数量、颜色深浅和运动箭头均为示意。热源温度用摄氏输入，内部换算成开尔文温度后计算；一切比例计算都用热力学温度。教材本节 ΔU=W 只对绝热过程成立、ΔU=Q 只对单纯传热成立；两者同时发生的情形是下一节热力学第一定律的内容。</p>
+</section>

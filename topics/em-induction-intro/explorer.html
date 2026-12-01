@@ -1,0 +1,59 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:16px}.walk svg text.tm{font-size:17px}.walk svg text.th{font-size:18px}.walk svg text.tiny{font-size:15px}
+ #xsvg text.ts{font-size:16px}#xsvg text.tm{font-size:17px}#xsvg text.th{font-size:18px}#xsvg text.tiny{font-size:15px}
+}
+</style>
+<h2 style="margin-top:0">试一试：电磁感应探究实验台</h2>
+<p class="sub" style="margin-bottom:8px">上方切换两个探究。磁铁模式中可手动拖动磁铁位置，也可按设定速度自动插入或拔出；双线圈模式重现教材中线圈A、线圈B的探究。电流计偏转方向只记录现象，本页不归纳方向规律。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“磁铁—螺线管”模式选小型 200 匝线圈，把速度调到约 35，点击“插入”。",
+  "keep": "插入过程中不再改变线圈和速度。",
+  "watch": "磁通量读数是否增大，电流计是否向一侧偏转；磁铁停下后指针是否回到零。"
+ },
+ {
+  "task": "插入完成后保持同一线圈和速度，点击“拔出”。",
+  "keep": "线圈、速度和磁铁朝向不变，只改变运动方向。",
+  "watch": "磁通量是否减小，指针是否向另一侧偏转；只记录方向现象，不总结方向规律。"
+ },
+ {
+  "task": "先把速度调到 18 做一次插入，复位后再把速度调到 70 做一次插入。",
+  "keep": "使用同一线圈，起始位置和插入行程相同。",
+  "watch": "快速插入时磁通量变化率和指针最大偏转是否更大。"
+ },
+ {
+  "task": "用相同速度分别选“小型 200 匝”“大型 200 匝”“多匝 400 匝”做插入；每次切换线圈前先复位。",
+  "keep": "每次都从同一位置开始，速度和磁铁朝向相同。",
+  "watch": "在本教学模型中，大型线圈的磁通量读数是否更大；多匝线圈的指针偏转是否更明显。"
+ },
+ {
+  "task": "手动来回拖动“磁铁位置”滑块，先慢后快。",
+  "keep": "不改变线圈类型。",
+  "watch": "滑块停下时指针是否归零；来回运动时偏转方向是否随磁通量增加或减小而切换。"
+ },
+ {
+  "task": "切到“双线圈实验”，闭合开关，等电流稳定后先不动滑片，再快速拖动变阻器滑片。",
+  "keep": "开关保持闭合，只比较滑片不动和移动两种情况。",
+  "watch": "电流稳定时线圈B磁通量变化率和指针是否为零；快速移动滑片时是否出现偏转。"
+ }
+]
+</script>
+<div class="modebar" id="eiModes"><button data-eimode="magnet" class="on" data-tip="研究磁铁插入或拔出螺线管时，磁通量变化与感应电流的关系。">磁铁—螺线管</button><button data-eimode="coils" data-tip="重现教材双线圈探究：通断开关、移动滑动变阻器滑片，观察线圈B中的感应电流。">双线圈实验</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电磁感应探究实验台"><g id="xscene"></g></svg>
+<div class="controls" id="magnetControls">
+<div class="ctl" data-tip="磁铁右端相对螺线管的位置。也可以直接拖动它做手动实验。"><label><span>磁铁位置</span><output id="eiOPos">15%</output></label><input id="eiPos" type="range" min="0" max="100" step="0.5" value="15"></div>
+<div class="ctl" data-tip="自动插入或拔出的相对速度。数值越大，同样行程所用时间越短。"><label><span>运动速度</span><output id="eiOSpeed">35</output></label><input id="eiSpeed" type="range" min="18" max="70" step="1" value="35"></div>
+<div class="ctl" data-tip="换用不同面积或匝数的螺线管。在本教学模型中，匝数会影响电流计偏转的明显程度；真实实验还会受电阻等条件影响。"><label><span>螺线管</span><output id="eiOCoil">小型 200 匝</output></label><div class="modebar" style="display:flex;margin:0"><button data-eicoil="small" class="on">小型 200 匝</button><button data-eicoil="large">大型 200 匝</button><button data-eicoil="many">多匝 400 匝</button></div></div>
+<div class="ctl" data-tip="自动插入或拔出。运动停止后，磁通量不再变化。"><label><span>自动操作</span><output id="eiOMove">停止</output></label><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="eiInsert">插入</button><button id="eiPull">拔出</button><button id="eiStop">停止</button><button id="eiReset">复位</button></div></div>
+</div>
+<div class="controls" id="coilControls" hidden>
+<div class="ctl" data-tip="控制线圈A电路。闭合或断开的瞬间，线圈A中的电流迅速变化。"><label><span>线圈A开关</span><output id="eiOSwitch">断开</output></label><div style="display:flex;gap:6px"><button id="eiCloseSwitch">闭合开关</button><button id="eiOpenSwitch">断开开关</button></div></div>
+<div class="ctl" data-tip="开关闭合后，拖动它改变线圈A中的电流。拖动越快，电流变化越快。"><label><span>滑动变阻器电阻</span><output id="eiOR">24 Ω</output></label><input id="eiR" type="range" min="8" max="60" step="0.5" value="24"></div>
+<div class="ctl" data-tip="自动让滑片在较大和较小电阻之间往返移动，便于比较慢速和快速操作；点击“停止移动”结束。"><label><span>滑片演示</span><output id="eiODemo">手动</output></label><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="eiSlowSlide">慢速移动</button><button id="eiFastSlide">快速移动</button><button id="eiStopSlide">停止移动</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">青色线或点表示穿过线圈的磁场相对多少；橙色是线圈，灰色导线把线圈两端真正接到电流计。双线圈实验画的是端视示意：沿线圈轴线看，线圈A套在线圈B里面，A的两根引线从外线圈底部缺口向下穿出，B的引线从顶部向上引出，两条回路没有连接点。磁通量读数是穿过单匝线圈的等效值。指针带少量机械惯性，所以磁通量停止变化后会逐渐归零。在同一绕线和接线不变时，磁通量增加与减少时偏转方向相反；具体偏向取决于绕向和接线，本节只记录现象，不学习判断感应电流方向的规律。</p>
+</section>

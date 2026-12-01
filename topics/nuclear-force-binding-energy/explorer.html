@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #itBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#itPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#itPanel h3{margin:0 0 6px;font-size:17px}
+#itBtns{display:grid;grid-template-columns:repeat(6,max-content);gap:8px;margin:8px 0}
+.isobtn.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+</style>
+<h2 style="margin-top:0">试一试：拆开原子核，看结合能</h2>
+<p class="sub" style="margin-bottom:8px">选一个核素，红点是质子、蓝点是中子。点“拆出一个核子”逐个把核子移出原子核——每拆一个都要输入能量，累计能量按平均比结合能估算；全部拆完时累计值恰等于该核的结合能。右下角是比结合能曲线，看看你选的核在曲线上的位置：中等核附近最高、最稳定。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"选氘核（²H），连续点 2 次“拆出一个核子”，再点“全部拆出”。",
+  "keep":"只看左侧原子核和能量累计条，不看曲线。",
+  "watch":"每拆一个核子累计能量增加多少；全部拆完后累计值是否约等于 2.2 MeV（氘核结合能）。"
+ },
+ {
+  "task":"分别选氘核和铁-56，各点一次“全部拆出”，对比两者结合能的数量级。",
+  "keep":"先全部拆完一个再换另一个；注意单位都是 MeV。",
+  "watch":"铁-56 结合能约 490 MeV，远大于氘核约 2.2 MeV；体会“结合能是总账，要乘核子数”。"
+ },
+ {
+  "task":"对比氘核、铁-56、铀-235 三个核素的比结合能读数，并在右下角曲线上找到它们的位置。",
+  "keep":"只看“比结合能 ε”一项读数和曲线上的点，不看结合能总量。",
+  "watch":"铁-56 的比结合能最高（约 8.8 MeV/核子）；铀-235 比结合能反而比氘核大，但铀核更重——稳定性看比结合能。"
+ },
+ {
+  "task":"选铀-235，先记下它的比结合能，再点“全部拆出”。",
+  "keep":"先看比结合能读数，再操作拆核。",
+  "watch":"铀-235 结合能约 1784 MeV，比氘核大近千倍，但它的比结合能约 7.6 MeV/核子，比铁核的 8.8 小——比结合能小不等于结合能小。"
+ },
+ {
+  "task":"任选一个核素，拆出一半核子后暂停，对照曲线图中“聚变”和“裂变”的方向标注。",
+  "keep":"拆到一半即可，不必拆完；观察曲线峰值位置（A≈50~60）。",
+  "watch":"比结合能峰值在中等核；轻核向右聚变、重核向左裂变，都是朝比结合能更大的方向走。"
+ }
+]
+</script>
+<div id="itBtns"><button class="isobtn on" data-itiso="0" data-tip="氘核 ²H：1 质子 1 中子，结合能约 2.2 MeV。">²H 氘</button><button class="isobtn" data-itiso="1" data-tip="氦核 ⁴He：2 质子 2 中子，结合能约 28.3 MeV。">⁴He 氦</button><button class="isobtn" data-itiso="2" data-tip="碳-12：结合能约 92.2 MeV，比结合能约 7.68。">¹²C 碳</button><button class="isobtn" data-itiso="3" data-tip="氧-16：结合能约 127.6 MeV，比结合能约 7.98。">¹⁶O 氧</button><button class="isobtn" data-itiso="4" data-tip="铁-56：比结合能最大约 8.79 MeV/核子，最稳定。">⁵⁶Fe 铁</button><button class="isobtn" data-itiso="5" data-tip="铀-235：结合能约 1784 MeV，比结合能约 7.59。">²³⁵U 铀</button><button id="itOut" data-tip="把一个核子移出原子核：累计所需能量增加一个平均份额。">拆出一个核子</button><button id="itAll" data-tip="一次性拆出全部核子，看结合能总量。">全部拆出</button><button id="itReset" data-tip="核子全部装回，重新开始。">复位</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="结合能实验台"><g id="xscene"></g></svg>
+<div class="readout" id="readout"></div>
+<div id="itPanel" aria-live="polite"></div>
+<p class="note">教学模型：红点为质子（Z 个）、蓝点为中子（N=A−Z 个），排布为示意。拆出按平均比结合能估算所需能量，拆 k 个累计约 E_b·k/A MeV，全部拆完恰等于结合能——这只是教学近似，不代表真实的逐级分离能。结合能数值取自公开原子质量数据（1 u=931.5 MeV 换算）：²H 2.22、⁴He 28.3、¹²C 92.2、¹⁶O 127.6、⁵⁶Fe 492.3、²³⁵U 约 1784 MeV；氘核与教材例题 2.19 MeV 相符（教材用约化质量数据）。比结合能曲线形状按教材图5.3-4绘制。</p>
+</section>

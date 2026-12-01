@@ -1,0 +1,53 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:16px}.walk svg text.tm{font-size:17px}.walk svg text.th{font-size:18px}.walk svg text.tiny{font-size:15px}
+ #xsvg text.ts{font-size:16px}#xsvg text.tm{font-size:17px}#xsvg text.th{font-size:18px}#xsvg text.tiny{font-size:15px}
+}
+</style>
+<h2 style="margin-top:0">试一试：反冲与火箭实验台</h2>
+<p class="sub" style="margin-bottom:8px">调喷气速度 u、一次喷出物质质量 Δm 和喷气后火箭质量 m，观察火箭速度增量、两边动量箭头和喷灌装置转动。计算采用教材一次喷气模型：mΔv+Δm u=0，所以速度增量大小 |Δv|=uΔm/m；负号只表示火箭与喷气方向相反。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点“教材式探究”，设 u=2000 m/s、Δm=1.000 kg、m=6.000 kg，再点“重放发射”。",
+  "keep": "保持三个滑块不再改变，只看当前读数和动画。",
+  "watch": "质量比是否为 0.167，|Δv| 是否约为 333 m/s；火箭与燃气两条动量箭头是否等大反向。"
+ },
+ {
+  "task": "把 Δm 调为 2.000 kg，点“重放发射”。",
+  "keep": "保持 u=2000 m/s、m=6.000 kg 不变，只改变喷出质量。",
+  "watch": "质量比是否翻倍为 0.333，|Δv| 是否也翻倍约为 667 m/s。"
+ },
+ {
+  "task": "把 Δm 调回 1.000 kg，再把 u 调为 4000 m/s，点“重放发射”。",
+  "keep": "保持 Δm=1.000 kg、m=6.000 kg 不变，只改变喷气速度。",
+  "watch": "|Δv| 是否从约 333 m/s 变为约 667 m/s；右侧喷灌装置是否转得更快。"
+ },
+ {
+  "task": "把 u 调回 2000 m/s，再把 m 调为 12.000 kg，点“重放发射”。",
+  "keep": "保持 u=2000 m/s、Δm=1.000 kg 不变，只改变喷气后火箭质量。",
+  "watch": "质量比是否减半为 0.0833，|Δv| 是否减半约为 167 m/s。"
+ },
+ {
+  "task": "点“航天员练习”预设，再点“重放发射”。",
+  "keep": "不再调滑块，直接读教材练习情境对应的参数。",
+  "watch": "喷出质量是否约为 0.150 kg，速度增量是否约为 0.075 m/s，能否对应 45 m/600 s。"
+ },
+ {
+  "task": "先设 u=500 m/s 观察右侧喷灌装置，再设 u=5000 m/s 比较。",
+  "keep": "保持 Δm 和 m 不变，只比较喷水速度对转动快慢的影响。",
+  "watch": "u 较大时喷灌装置是否转得更快；水流喷出方向与喷管转动方向是否相反。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="反冲与火箭实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="喷出燃气相对喷气前火箭的速度 u。教材说现代火箭发动机通常在 2000～5000 m/s。"><label><span>喷气速度 u</span><output id="rcOu">2000 m/s</output></label><input id="rcU" type="range" min="10" max="5000" step="0.1" value="2000"></div>
+<div class="ctl" data-tip="这一次喷出的物质质量 Δm。教材公式中的 Δm。"><label><span>喷出质量 Δm</span><output id="rcOdm">1.000 kg</output></label><input id="rcDm" type="range" min="0.05" max="10" step="0.000001" value="1"></div>
+<div class="ctl" data-tip="喷气后火箭或反冲体的质量 m。教材公式中的 m，不包括本次已喷出的 Δm。"><label><span>喷后质量 m</span><output id="rcOm">6.000 kg</output></label><input id="rcM" type="range" min="1" max="120" step="0.000001" value="6"></div>
+<div class="ctl" data-tip="载入便于观察的预设，或重放当前参数下的发射演示。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="rcPresetBasic" type="button">教材式探究</button><button id="rcPresetAstronaut" type="button">航天员练习</button><button id="rcPresetFast" type="button">高速喷气</button><button id="rcReplay" type="button">重放发射</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">火箭动画按可见范围压缩空间和时间，用于观察方向与相对快慢；精确数值以读数为准。火箭与燃气的两条绿色动量箭头按同一比例绘制，因此始终等大反向。喷灌装置是定性演示：水流方向与喷管转动方向相反，转动快慢随喷水速度单调增加，不表示真实角速度测量。教材工程中的“质量比”通常指起飞质量与除燃料外箭体质量之比；本实验台读数显示的是公式中的 Δm/m，两者含义不同。航天员预设把总质量 100 kg 分成喷出气体 x 与剩余部分 100−x，用 50x=0.075(100−x) 计算，x≈0.150 kg。</p>
+</section>

@@ -1,0 +1,59 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.lc-actions{grid-column:span 2}}
+.lc-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+.explorer>h2{line-height:1.3;margin-bottom:6px}
+.explorer>.sub{margin-top:0;line-height:1.65}
+@media(max-width:480px){.explorer>h2{font-size:20px;margin-bottom:4px}.explorer>.sub{font-size:13px;line-height:1.55}}
+</style>
+<h2 style="margin-top:0">试一试：LC 振荡同步观察实验台</h2>
+<p class="sub" style="margin-bottom:8px">电容器极板电荷、线圈电流、电场能/磁场能条和 q-t / i-t 曲线由同一个振荡状态逐帧计算，四者严格同步。调节 L、C 看周期和频率怎样变；调节能量损耗，比较无阻尼等幅振荡与阻尼振荡。图像中的 q、i 都用相对值表示，正负号表示极性和方向。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的 L=30 μH、C=120 pF、能量损耗为 0，按重置后播放，先看完整振荡。",
+  "keep": "L、C、能量损耗都保持默认，不改变初始状态。",
+  "watch": "上极板电荷最多时电流为零；电荷为零时电流最大；电场能和磁场能此消彼长且总量不变。"
+ },
+ {
+  "task": "点击“停在 T/4”，观察电路、能量条和 q-t/i-t 曲线右端标记。",
+  "keep": "保持无阻尼，L、C 不变。",
+  "watch": "q=0，|i| 最大；电场能条为空，磁场能条最满，曲线标记也落在同一时刻。"
+ },
+ {
+  "task": "点击“停在 T/2”，再观察电荷极性和电流。",
+  "keep": "保持无阻尼，L、C 不变。",
+  "watch": "两极板电荷极性与初始相反，q 达到反向最大，i=0；磁场能再次为零。"
+ },
+ {
+  "task": "把 C 从 120 pF 调到 270 pF，再调回 1.2 pF，比较动画快慢和周期、频率读数。",
+  "keep": "保持 L=30 μH、能量损耗为 0。",
+  "watch": "C 越大，振荡越慢，T 越长、f 越低；C=1.2 pF 时约 26.5 MHz，C=270 pF 时约 1.77 MHz。"
+ },
+ {
+  "task": "把 C 调回 120 pF，再把 L 从 30 μH 调到 100 μH。",
+  "keep": "保持 C=120 pF、能量损耗为 0。",
+  "watch": "L 变大后动画变慢，T 按根号 L 增大，f 降低；q 与 i 的四分之一周期错位不变。"
+ },
+ {
+  "task": "把能量损耗从 0 调到 0.12，重新播放。",
+  "keep": "保持 L、C 不变，只增加能量损耗。",
+  "watch": "q、i 的振幅逐渐减小，总能量条下降；电场能与磁场能仍相互转化，但总量不再守恒。"
+ }
+]
+</script>
+<div class="modebar" id="lcPresets"><button data-lcpreset="exmin" data-tip="教材例题高频端：L=30 μH，C=1.2 pF。">例题 C=1.2 pF</button><button data-lcpreset="exmax" data-tip="教材例题低频端：L=30 μH，C=270 pF。">例题 C=270 pF</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 560" role="img" aria-label="LC振荡实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl lc-actions" data-tip="动画控制。停在 T/4 或 T/2 会直接设置到无阻尼理想振荡的对应相位，便于核对 q 与 i。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="lcPlay">❚❚ 暂停</button><button id="lcQuarter">停在 T/4</button><button id="lcHalf">停在 T/2</button><button id="lcReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="线圈自感系数 L。教材例题使用 30 μH。"><label><span>自感系数 L</span><output id="lcOL">30 μH</output></label><input id="lcL" type="range" min="5" max="100" step="1" value="30"></div>
+<div class="ctl" data-tip="电容 C。教材例题可调范围是 1.2～270 pF。"><label><span>电容 C</span><output id="lcOC">120 pF</output></label><input id="lcC" type="range" min="1.2" max="270" step="0.1" value="120"></div>
+<div class="ctl" data-tip="能量损耗强度的教学化参数。0 表示无阻尼；越大，振幅衰减越快。它同时概括电阻发热和电磁辐射造成的损耗，不是教材要求计算的衰减公式。"><label><span>能量损耗</span><output id="lcOD">0</output></label><input id="lcD" type="range" min="0" max="0.3" step="0.01" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：q/Q0 和 i/Im 都是相对值。规定 i 正方向为使上极板正电荷增加的方向，因此理想无阻尼时 q 按余弦、i 按负正弦变化，i 是 q 的变化率；峰值错开 T/4。电场能正比于 q²，磁场能正比于 i²，能量大小不看正负号。动画按统一慢放显示，但 L、C 改变后动画周期之比严格跟随 √(LC) 的比例；读数中的真实周期和频率按 T=2π√(LC) 计算。能量损耗滑块只作弱阻尼定性演示，教材本节不要求阻尼振荡的定量公式。</p>
+</section>

@@ -1,0 +1,52 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+.explorer button:disabled{opacity:.45;cursor:not-allowed}
+.presetbar{display:flex;width:100%}.presetbar button{flex:1;min-width:0;padding:5px 6px;font-size:12.5px;white-space:nowrap}
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：单缝衍射实验台</h2>
+<p class="sub" style="margin-bottom:8px">调缝宽 a、波长 λ 和缝屏距离 L，观察单缝衍射图样。屏上条纹按理想远场模型真实计算：第一暗纹 y₁≈Lλ/a，中央亮纹宽度 2y₁；拖动观察位置还能读出该处的相对光强。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点击“教材缝宽：0.4mm”，再点击“教材缝宽：0.8mm”，只比较两次屏上中央亮纹。",
+  "keep": "λ=650 nm、L=1.00 m 不变，观察位置保持 0 mm。",
+  "watch": "0.4 mm 缝的中央亮纹宽度是否约为 0.8 mm 缝的 2 倍；读数区中央宽度是否分别约为 3.25 mm 和 1.63 mm。"
+ },
+ {
+  "task": "恢复到 0.4 mm，把缝宽 a 先调到 0.20 mm，再调到 0.80 mm。",
+  "keep": "λ=650 nm、L=1.00 m 不变，每次只改 a。",
+  "watch": "a 减半时 y₁ 和中央宽度是否约加倍；a 加倍时是否约减半；条纹宽窄变化是否与 1/a 成正比。"
+ },
+ {
+  "task": "恢复 a=0.40 mm，把波长从 650 nm 先调到 470 nm，再调到 700 nm。",
+  "keep": "a=0.40 mm、L=1.00 m 不变，只改波长。",
+  "watch": "蓝光图样是否变窄、红光图样是否变宽；中央宽度比例是否跟波长比例一致，颜色是否随之改变。"
+ },
+ {
+  "task": "恢复 λ=650 nm，把缝屏距离 L 从 1.00 m 先调到 0.50 m，再调到 2.0 m。",
+  "keep": "a=0.40 mm、λ=650 nm 不变，只改 L。",
+  "watch": "L 减半或加倍时屏上 y₁ 和中央宽度是否也减半或加倍；第一暗纹角是否保持不变。"
+ },
+ {
+  "task": "恢复教材缝宽 0.4 mm，拖动“观察位置 y”，先对准读数区给出的 +y₁，再移回中央。",
+  "keep": "a、λ、L 不变，只拖动观察位置。",
+  "watch": "在 +y₁ 处光强是否接近 0、正落在第一暗纹；移回中央时 I/I₀ 是否接近 1；中央亮纹宽度是否约为相邻侧亮纹的 2 倍且亮得多。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 620" role="img" aria-label="单缝衍射实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="单缝宽度。教材照片使用 0.4 mm 和 0.8 mm；实验台扩大到 0.10～1.00 mm，便于观察反比关系。"><label><span>缝宽 a</span><output id="odfa">0.40 mm</output></label><input id="dfA" type="range" min="0.10" max="1.00" step="0.01" value="0.40"></div>
+<div class="ctl" data-tip="单色光波长。可见光约 400～700 nm；滑块以 1 nm 为步长，小数值不会四舍五入成 0。"><label><span>波长 λ</span><output id="odflambda">650 nm</output></label><input id="dfLambda" type="range" min="400" max="700" step="1" value="650"></div>
+<div class="ctl" data-tip="狭缝到屏的距离。L 不改变第一暗纹角，只会把屏上条纹间距按比例放大。"><label><span>缝屏距离 L</span><output id="odfl">1.00 m</output></label><input id="dfL" type="range" min="0.50" max="2.00" step="0.05" value="1.00"></div>
+<div class="ctl" data-tip="屏上观察点相对中央亮纹的位置。第一暗纹约在 ±y₁，光强曲线在该处降为 0。"><label><span>观察位置 y</span><output id="odfpos">0 mm</output></label><input id="dfPos" type="range" min="-8" max="8" step="0.001" value="0"></div>
+<div class="ctl" data-tip="恢复教材照片标称的两种缝宽；λ=650 nm、L=1.00 m 是实验台假设参数，用于计算，非教材照片标称。"><label><span>教材缝宽</span></label><div class="modebar presetbar" style="margin-top:4px"><button id="dfPreset04" class="on">教材缝宽：0.4mm</button><button id="dfPreset08">教材缝宽：0.8mm</button></div></div>
+<div class="ctl" data-tip="快速把观察位置移到中央或第一暗纹；也可以手动拖动位置滑块。"><label><span>观察位置</span></label><div class="modebar" style="margin-top:4px"><button id="dfToCenter">移到中央</button><button id="dfToFirst">移到 +y₁</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">屏上条纹和光强曲线横向对齐，固定比例 28 px/mm；不同参数下的图样均按各自中央最大亮度归一化，不用于比较绝对亮度；超过窗口的宽图样会被裁切，但读数仍按公式计算。第一暗纹满足 a sinθ=λ；本实验台在教材常用的小角度条件下用 y₁≈Lλ/a，并用 y₁ 计算中央亮纹宽度 2y₁。左侧缝宽、光束张角和波面间距均为夸大示意。明暗分布采用理想远场单缝模型 I/I₀=[sin(πu)/(πu)]²，u≈y/y₁；“明显衍射”不是绝对开关，a/λ 越小角扩散越大，而米级屏距能把很小的角扩散放大成毫米级条纹。</p>
+</section>

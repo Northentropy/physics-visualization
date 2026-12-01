@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：回旋加速器同步实验台</h2>
+<p class="sub" style="margin-bottom:8px">粒子轨迹不是手画螺旋：每一帧都由洛伦兹力和缝隙交变电场的数值积分给出。默认是质子、U=20 kV、B=0.50 T、最大回旋半径 R=0.20 m、频率比 1.00；此时理论最大能量约 0.479 MeV，约需 24 次过缝。在忽略过缝时间的教材模型中，同一组参数内每个半圈的时间严格相同；本数值模型计入有限缝宽，实测相邻过缝间隔与教材值最多相差约 2%（首次过缝差别最大，之后约 0.1%）。动画放慢很多倍，但不同粒子和磁场之间的动画周期比例保持正确。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认参数（质子、20 kV、0.50 T、R=0.20 m、频率比1.00），按重置后完整观察粒子逐圈向外。",
+  "keep": "五个参数全部保持默认，不改任何一项。",
+  "watch": "半径读数是否逐次增大、速率读数是否逐次增大；相邻过缝间隔读数是否始终相同；最终是否达到约 0.479 MeV。"
+ },
+ {
+  "task": "只把加速电压从 20 kV 调到 40 kV，重新模拟并等待出射。",
+  "keep": "质子、B=0.50 T、R=0.20 m、频率比1.00 都不变。",
+  "watch": "理论最大能量是否仍约 0.479 MeV；每次过缝能量增量是否加倍；所需过缝次数和总时间是否约减半——电压不改变终点，只改变到达终点有多快。"
+ },
+ {
+  "task": "把电压调回 20 kV，再把磁感应强度从 0.50 T 调到 0.80 T，重新模拟。",
+  "keep": "质子、U=20 kV、R=0.20 m、频率比1.00 不变，只改变 B。",
+  "watch": "最大动能是否约变为原来的 2.56 倍（B²）；回旋周期是否变短、频率是否变高；验证最大能量依赖 B，不依赖 U。"
+ },
+ {
+  "task": "保持 U=20 kV、B=0.50 T、R=0.20 m，先记录质子的频率和最大能量，再切换为 α 粒子重新模拟。",
+  "keep": "电压、磁场、半径和频率比不变，只更换粒子。",
+  "watch": "α 粒子的回旋频率是否约减半；每次过缝能量增量是否因电荷量加倍而加倍；理想质量近似下最大能量是否仍与质子相同。"
+ },
+ {
+  "task": "切回质子，把最大回旋半径从 0.20 m 调到 0.25 m，重新模拟。",
+  "keep": "质子、U=20 kV、B=0.50 T、频率比1.00 不变，只改变 R。",
+  "watch": "最大动能是否变为原来的约 1.56 倍（0.25/0.20 的平方）；轨道半径上限和最大能量为什么一起增大。"
+ },
+ {
+  "task": "恢复 R=0.20 m，把频率比从 1.00 调到 1.05，观察一段时间后再调回 1.00。",
+  "keep": "质子、U=20 kV、B=0.50 T、R=0.20 m 不变，只改变电源频率比。",
+  "watch": "失同步时粒子是否在一段时间后无法继续稳定加速、状态栏是否提示未出射；把频率比调回 1.00 会自动重新模拟，观察是否恢复逐圈加速并出射。"
+ }
+]
+</script>
+<div class="modebar" id="cycParticles"><button data-cycp="proton" class="on" data-tip="质子：q=+e，m≈1mp。">质子</button><button data-cycp="deuteron" data-tip="氘核：q=+e，m≈2mp，比荷约为质子的一半。">氘核</button><button data-cycp="alpha" data-tip="α粒子：q=+2e，m≈4mp，比荷约为质子的一半。">α 粒子</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="回旋加速器同步实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="两 D 形盒间交变电压的幅值。理想同步时，每经过一次缝隙动能增加 qU。"><label><span>加速电压 U</span><output id="cycOU">20 kV</output></label><input id="cycU" type="range" min="10" max="50" step="1" value="20"></div>
+<div class="ctl" data-tip="垂直于 D 形盒盒面的匀强磁场大小；方向固定为垂直纸面向外。"><label><span>磁感应强度 B</span><output id="cycOB">0.50 T</output></label><input id="cycB" type="range" min="0.4" max="0.8" step="0.02" value="0.5"></div>
+<div class="ctl" data-tip="粒子出射前达到的最大回旋半径，即教材练习中的 R；最大动能与 R² 成正比。画面中虚线圆标出它的尺度。"><label><span>最大回旋半径 R</span><output id="cycOR">0.20 m</output></label><input id="cycR" type="range" min="0.15" max="0.25" step="0.01" value="0.2"></div>
+<div class="ctl" data-tip="电源频率除以同步频率 f0=qB/(2πm)。1.00 表示严格同步；偏离 1 用来看失同步。"><label><span>电源频率比 f/f₀</span><output id="cycORatio">1.000</output></label><input id="cycRatio" type="range" min="0.9" max="1.1" step="0.005" value="1"></div>
+<div class="ctl" data-tip="播放速度与真实时间成固定比例；改变播放速度不改变物理计算。"><label><span>播放速度</span></label><div class="modebar" style="margin-top:4px" id="cycSpeeds"><button data-cycspeed="1" class="on">1×</button><button data-cycspeed="2">2×</button><button data-cycspeed="4">4×</button></div></div>
+<div class="ctl" data-tip="开始或暂停；参数一改，粒子自动回到中心重新模拟。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="cycGo" class="on">❚❚ 暂停</button><button id="cycReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">模型约定：粒子为正离子，磁场垂直纸面向外；D 形盒内部电场忽略，只有缝隙中有水平交变电场。中心首次注入按教材估算同样计为一次完整的 qU，首次注入细节不影响后续周期和最大能量。缝隙宽度按 0.08R 取值并在画面中进一步夸大以便观察；教材模型认为缝宽远小于盒半径、通过缝隙时间可忽略，因此本模型中相邻过缝间隔与教材值会有约 2% 以内的偏差。粒子速率刚达到最大回旋半径对应的值时，人为关闭缝隙电场、再转约四分之一圈作为出射演示——这是为了演示出射时刻做的人为处理，不影响之前的加速物理。模拟用 q/m=1、B=1、R=1 的归一化方程积分，再把角度时间换算回真实周期：动画半圈时长与真实 T/2 成正比，参考值取质子在 0.50 T 中的周期。读出的是理想经典模型；25～30 MeV 以上还要考虑教材提到的相对论效应。底部虚线圆标出最大回旋半径 R 的尺度（它小于 D 形盒外轮廓，因为盒壁还要包住整个轨道），不是自动缩放轨迹。</p>
+</section>

@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.ad-actions{grid-column:span 2}}
+.ad-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：有效值的热量等效实验台</h2>
+<p class="sub" style="margin-bottom:8px">先看正弦交流的 u–t 图像和 u² 图像，再看下方“灵魂画面”：交流热量累积曲线与等效直流热量累积曲线，在一个周期末必然重合。可调峰值、频率，也可切换方波和半波脉动，检验 U=Um/√2 并不是所有波形都能用。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的正弦波、峰值 311 V、频率 50 Hz，观察上方 u–t 图像一整周。",
+  "keep": "波形、峰值和频率都先保持默认。",
+  "watch": "电压正负交替；绿色虚线是有效值约 220 V，紫色虚线是绝对值平均约 198 V，二者不是同一个数。"
+ },
+ {
+  "task": "盯住下方热量累积图，等动画走完一个周期；可按“重置”再看一遍。",
+  "keep": "仍保持默认正弦波和默认参数。",
+  "watch": "青色交流热量累积有时快有时慢，但周期末与绿色等效直流直线精确重合；右侧两根热量条也一样高。"
+ },
+ {
+  "task": "把峰值从 311 V 调到 155 V，再看有效值读数和曲线。",
+  "keep": "保持正弦波和频率 50 Hz，只改变峰值。",
+  "watch": "波形振幅约减半，有效值也约减半；比值 U有效/Um 仍是 0.707。"
+ },
+ {
+  "task": "把频率从 50 Hz 调到 100 Hz，再比较周期和角速度。",
+  "keep": "保持正弦波，峰值调回 311 V，只改变频率。",
+  "watch": "周期由 0.02 s 变为 0.01 s，ω 加倍；但 U有效/Um 仍是 0.707，频率不改变这个比值。"
+ },
+ {
+  "task": "切换到方波，保持同样的峰值和频率，比较读数。",
+  "keep": "峰值和频率不变，只改变波形。",
+  "watch": "方波 u² 一直是 Um²，所以有效值等于峰值，比值变成 1；这说明 Um/√2 只适用于正弦波。"
+ },
+ {
+  "task": "切换到半波脉动，再切回正弦波，对比三种波形的有效值比值。",
+  "keep": "峰值和频率不变，只切换波形。",
+  "watch": "半波脉动比值是 0.5，正弦是 0.707，方波是 1；有效值必须由热效应定义逐形计算，不能背一个系数到处套。"
+ }
+]
+</script>
+<div class="modebar" id="adWaves"><button data-adwave="sine" class="on" data-tip="正弦式交流：U有效=Um/√2。">正弦波</button><button data-adwave="square" data-tip="等时长正负方波：有效值等于峰值。">方波</button><button data-adwave="half" data-tip="正半周为正弦、负半周为 0 的半波脉动：有效值是 Um/2。">半波脉动</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="交变电流有效值实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl ad-actions" data-tip="播放、暂停与重置。动画把一个周期归一化显示，方便比较不同频率。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="adPlay">❚❚ 暂停</button><button id="adReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="峰值 Um。默认 311 V，对应正弦有效值约 220 V。"><label><span>峰值 Um</span><output id="adOUm">311 V</output></label><input id="adUm" type="range" min="50" max="400" step="1" value="311"></div>
+<div class="ctl" data-tip="频率 f。只改变周期和角速度，不改变正弦波的 U有效/Um。"><label><span>频率 f</span><output id="adOF">50 Hz</output></label><input id="adF" type="range" min="10" max="100" step="1" value="50"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：横轴归一化为一个周期，动画速度不按真实 0.02 s 播放；周期 T=1/f 与角速度 ω=2πf 在读数中真实计算。电阻固定为 50 Ω，忽略温度对电阻的影响。交流热量按 u²/R 对时间积分，直流电压取当前交流的有效值；两者在一个周期末热量相等。正弦波有效值为 Um/√2；正负等时长方波为 Um；图示半波脉动为 Um/2；它方向不变，严格说不是交流，这里只作为非正弦周期波形的反例。“绝对值平均”是把电压瞬时值取绝对值后对一个周期平均，正弦波为 2Um/π；它不是有效值。热量条和电阻辉光只表示相对大小，不模拟散热和热惯性。</p>
+</section>

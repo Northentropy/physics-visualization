@@ -1,0 +1,53 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：能量方向与品质实验台</h2>
+<p class="sub" style="margin-bottom:8px">先在“热平衡”中调节热物体、环境和时间，观察热量自发方向；再切到“机械能耗散”，看滑块动能怎样变成内能。底部能量条始终分成“仍便于利用”和“已耗散难利用”两部分，总量不变。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“热平衡”中，把热物体初温调为 90 ℃、环境调为 20 ℃、冷热热容比调为 1，把时间从 0 慢慢拖到最右。",
+  "keep": "只改变时间，不再改变初温、环境温度和热容比。",
+  "watch": "红色热量箭头是否始终从高温一侧指向低温一侧；两个温度是否趋近相同，热物体减少的内能与冷环境增加的内能是否相等。"
+ },
+ {
+  "task": "保持热平衡模式，把环境初温改为 5 ℃，再把时间拖回最左后重新拖到中间。",
+  "keep": "热物体初温和冷热热容比不变，只比较改变环境温度前后的过程。",
+  "watch": "温差是否更大、传热是否更快；平衡温度是否改变；能量总量条是否仍然不变。"
+ },
+ {
+  "task": "把冷热热容比分别调到 0.5 和 3，每次都把时间拖到最右。",
+  "keep": "热物体初温、环境初温和传热快慢不变，只改变热容比。",
+  "watch": "最终平衡温度靠近哪一侧；是否可以用“谁热容大，谁温度变化小”来解释。"
+ },
+ {
+  "task": "在热平衡模式中，把时间从最右拖回最左，再拖到中间，反复几次。",
+  "keep": "其他参数不变，只往返拖动时间。",
+  "watch": "这只是回放模拟过程；热量箭头方向是否由瞬时温度差决定，而不会出现低温自发向高温传热。"
+ },
+ {
+  "task": "切到“机械能耗散”，初速度 8 m/s、摩擦因数 0.30，把时间从 0 拖到滑块停止。",
+  "keep": "滑块质量、初速度和摩擦因数不变，只推进时间。",
+  "watch": "速度如何减小，动能条如何减少，内能条如何增加；两者之和是否保持等于初始机械能。"
+ },
+ {
+  "task": "保持初速度 8 m/s，把摩擦因数分别调到 0.10 和 0.60，比较滑块停下前的时间和位移。",
+  "keep": "质量和初速度不变，只改变摩擦因数。",
+  "watch": "摩擦大时是否更快停下、滑行更短；最终机械能是否都转化为内能，能量是否消失。"
+ }
+]
+</script>
+<div class="modebar" id="esModes"><button data-esmode="heat" class="on" data-tip="高温物体向低温环境传热的集中温度模型。">热平衡</button><button data-esmode="mech" data-tip="滑块克服摩擦停下，机械能转化为内能的模型。">机械能耗散</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="能量方向与品质实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl es-heat" data-tip="热物体开始时的温度。范围只是教学演示范围。"><label><span>热物体初温</span><output id="esOTh">90 ℃</output></label><input id="esTh" type="range" min="40" max="95" step="5" value="90"></div>
+<div class="ctl es-heat" data-tip="冷环境开始时的温度。必须低于热物体初温。"><label><span>环境初温</span><output id="esOTc">20 ℃</output></label><input id="esTc" type="range" min="5" max="30" step="5" value="20"></div>
+<div class="ctl es-heat" data-tip="冷环境热容与热物体热容之比。数值越大，环境升温越慢。"><label><span>冷热热容比</span><output id="esORatio">1.0</output></label><input id="esRatio" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+<div class="ctl es-heat" data-tip="传热快慢的演示参数，不对应某种具体材料。"><label><span>传热快慢</span><output id="esOK">1.0×</output></label><input id="esK" type="range" min="0.5" max="2" step="0.25" value="1"></div>
+<div class="ctl es-mech" data-tip="滑块质量。用于计算动能和摩擦力。"><label><span>滑块质量</span><output id="esOM">2.0 kg</output></label><input id="esM" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+<div class="ctl es-mech" data-tip="滑块开始时的速度。"><label><span>初速度</span><output id="esOV">8.0 m/s</output></label><input id="esV" type="range" min="2" max="12" step="0.5" value="8"></div>
+<div class="ctl es-mech" data-tip="演示用动摩擦因数。数值越大，滑块越快停下。"><label><span>摩擦因数</span><output id="esOMu">0.30</output></label><input id="esMu" type="range" min="0.10" max="0.60" step="0.05" value="0.30"></div>
+<div class="ctl" data-tip="模拟进程。拖到最右是长时间后的状态；拖回左边只是回放，不表示自然过程反向发生。"><label><span>时间进程</span><output id="esOTime">0%</output></label><input id="esTime" type="range" min="0" max="100" step="1" value="0"></div>
+<div class="ctl" data-tip="恢复默认参数和时间。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="esReset" type="button">复位</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">热平衡模型把热物体和环境各自看成温度均匀，热量 Q 只按瞬时温度差从高温传向低温；为核对守恒账，取热物体热容 Ch=1 kJ/℃，冷环境热容按所选倍数计算。“便于利用份额”用温差或机械能占比做趋势指示，不是热力学可用能的严格值。机械能耗散模型取 g=9.8 m/s²，忽略空气阻力、声音和形变。时间滑块把长时间压缩到右端，拖回左边是回放，不表示热量或内能会自动反向聚集。</p>
+</section>

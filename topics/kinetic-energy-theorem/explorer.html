@@ -1,0 +1,62 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：动能定理实验台</h2>
+<p class="sub" style="margin-bottom:8px">三种玩法：恒力直线中核对 W合 与 ΔEk；三段变力中把功逐段相加；光滑曲线中体会“只看初末状态”的便利。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“恒力直线”中把牵引力调为 90 N、阻力 20 N、质量 5 kg、初速度 2 m/s、位移 30 m，看清读数后只把质量调为 10 kg。",
+  "keep": "牵引力、阻力、初速度和位移不变，只改变质量。",
+  "watch": "W合 是否不变；ΔEk 是否仍与 W合 完全相等；末速度为什么变小。"
+ },
+ {
+  "task": "保持牵引力 90 N、质量 5 kg、初速度 2 m/s、位移 30 m，把阻力依次调为 20 N、90 N、110 N。",
+  "keep": "牵引力、质量、初速度和位移不变，只改变阻力。",
+  "watch": "W合 从正到零再到负时，末动能怎样变；阻力为 110 N 时物体是否在目标位移前停下。"
+ },
+ {
+  "task": "保持牵引力 90 N、阻力 20 N、质量 5 kg、位移 30 m，把初速度依次调为 0、2、4 m/s。",
+  "keep": "牵引力、阻力、质量和位移不变，只改变初速度。",
+  "watch": "初动能按速度平方怎样变；同样的 W合 加进去后，末速度增加量为什么不相同。"
+ },
+ {
+  "task": "切到“三段变力”，保持质量 4 kg、初速度 2 m/s，先设三段力为 80 N、10 N、-20 N，再把第二段力从 10 N 调为 -40 N。",
+  "keep": "第一段力、第三段力、质量和初速度不变，只改变第二段力。",
+  "watch": "第二段功的正负怎样翻转；总功是否是三段功的代数和；末速度和末动能怎样跟着变。"
+ },
+ {
+  "task": "切到“光滑曲线”，设高度 8 m、初速度 3 m/s，把质量从 2 kg 调为 6 kg；再把质量调回 2 kg，只把高度调为 16 m。",
+  "keep": "每次只改变一个量，其余条件不变；轨道始终光滑。",
+  "watch": "质量增大时重力做功和动能怎样变、末速度为什么不变；高度加倍时末速度怎样变。"
+ }
+]
+</script>
+<div class="modebar" id="xkeModes"><button data-xkemode="lin" class="on" data-tip="在水平直路上调节牵引力、阻力、质量、初速度和位移，核对动能定理。">恒力直线</button><button data-xkemode="multi" data-tip="三段位移各 10 m，每段合外力可以不同，观察总功的代数和。">三段变力</button><button data-xkemode="curve" data-tip="物体沿光滑曲线滑下，支持力不做功，只看重力做功。">光滑曲线</button></div>
+<svg id="xsvg" viewBox="0 0 680 390" role="img" aria-label="动能定理实验动画"><g id="xscene"></g></svg>
+<div id="xke-lin">
+<div class="controls">
+<div class="ctl" data-tip="向前的牵引力。箭头长度随力的大小变化。"><label><span>牵引力 F</span><output id="xkeOF">90 N</output></label><input id="xkeF" type="range" min="0" max="160" step="5" value="90"></div>
+<div class="ctl" data-tip="运动过程中大小不变、方向与运动相反的阻力。若物体从静止开始且牵引力不超过它，静阻力会与牵引力平衡；物体停下后不再讨论反向运动。"><label><span>阻力 f</span><output id="xkeOFr">20 N</output></label><input id="xkeFr" type="range" min="0" max="120" step="5" value="20"></div>
+<div class="ctl" data-tip="物体质量。质量不影响合外力做功本身，但影响同样的动能变化对应的速度。"><label><span>质量 m</span><output id="xkeOM">5 kg</output></label><input id="xkeM" type="range" min="1" max="12" step="0.5" value="5"></div>
+<div class="ctl" data-tip="物体在起点的速度。初动能按速度平方计算。"><label><span>初速度 v₁</span><output id="xkeOV0">2 m/s</output></label><input id="xkeV0" type="range" min="0" max="12" step="0.5" value="2"></div>
+<div class="ctl" data-tip="希望物体向右经过的目标位移。若负功太大，物体可能提前停下。"><label><span>目标位移 l</span><output id="xkeOL">30 m</output></label><input id="xkeL" type="range" min="5" max="60" step="1" value="30"></div>
+</div>
+</div>
+<div id="xke-multi" hidden>
+<div class="controls">
+<div class="ctl" data-tip="第一段的合外力，正号向右、负号向左。每段位移固定为 10 m。"><label><span>第1段合力</span><output id="xkeOA1">80 N</output></label><input id="xkeA1" type="range" min="-40" max="120" step="5" value="80"></div>
+<div class="ctl" data-tip="第二段的合外力，正号向右、负号向左。"><label><span>第2段合力</span><output id="xkeOA2">10 N</output></label><input id="xkeA2" type="range" min="-40" max="120" step="5" value="10"></div>
+<div class="ctl" data-tip="第三段的合外力，正号向右、负号向左。"><label><span>第3段合力</span><output id="xkeOA3">-20 N</output></label><input id="xkeA3" type="range" min="-40" max="120" step="5" value="-20"></div>
+<div class="ctl" data-tip="物体质量。三段力都是合外力，质量只影响速度变化。"><label><span>质量 m</span><output id="xkeOM2">4 kg</output></label><input id="xkeM2" type="range" min="1" max="10" step="0.5" value="4"></div>
+<div class="ctl" data-tip="进入第一段时的速度。"><label><span>初速度 v₀</span><output id="xkeOV02">2 m/s</output></label><input id="xkeV02" type="range" min="0" max="8" step="0.5" value="2"></div>
+</div>
+</div>
+<div id="xke-curve" hidden>
+<div class="controls">
+<div class="ctl" data-tip="起点相对终点的高度差。轨道形状不改变重力做功，重力做功只看高度差。"><label><span>高度差 h</span><output id="xkeOH">8 m</output></label><input id="xkeH" type="range" min="0" max="20" step="0.5" value="8"></div>
+<div class="ctl" data-tip="物体进入轨道时的速率。"><label><span>初速度 v₁</span><output id="xkeOV3">3 m/s</output></label><input id="xkeV3" type="range" min="0" max="15" step="0.5" value="3"></div>
+<div class="ctl" data-tip="物体质量。质量会改变重力做功和动能数值，但在这个光滑理想模型中不会影响末速度。"><label><span>质量 m</span><output id="xkeOM3">2 kg</output></label><input id="xkeM3" type="range" min="1" max="10" step="0.5" value="2"></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">红色箭头表示力，绿色箭头表示位移或速度，蓝色柱表示动能，橙色柱表示功；能量条正值向右、负值向左。恒力模式中，阻力理想化为运动期间大小不变、方向相反；若物体从静止开始且牵引力不超过设定阻力，静阻力会与牵引力平衡，物体保持静止；若物体提前停下，能量读数按起点到停止点计算。三段变力中每段力指该段合外力，每段位移固定为 10 m；若负功使物体在某段内停下，停止点标 v=0，后续段标记为未到达，不讨论反向运动。曲线模式默认光滑且不计空气阻力，g 取 10 m/s²；轨道单调下降，支持力始终垂直于速度，不做功；高度差和初速度都为 0 时物体停在起点。</p>
+</section>

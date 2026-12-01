@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+.explorer{--ok:#047857;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .explorer{--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=dark] .explorer{--ok:#4ade80;--bad:#f87171}
+</style>
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个玩法：用 m、kg、s 三块积木拼出导出单位；当量纲检验员，找出单位对不上的错误公式。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择速度 v。把 kg 指数保持 0，先调 m 指数，再调 s 指数，直到状态显示一致。",
+  "keep": "目标物理量和 kg 指数不变，只按定义公式调整 m、s 的指数。",
+  "watch": "目标单位 m/s 怎样由 Δx/Δt 得到；m 在分子、s 在分母时指数的正负。"
+ },
+ {
+  "task": "先拼出速度的 m/s，再选择加速度 a；保持 m、kg 指数不动，只调 s 指数，直到拼成 m/s²。",
+  "keep": "m、kg 指数不变，只改变 s 指数。",
+  "watch": "为什么加速度比速度多除以一次时间，s 指数也从 -1 变成 -2。"
+ },
+ {
+  "task": "先拼出加速度的 m/s²，再选择力 F；保持 m、s 指数不动，只调 kg 指数。",
+  "keep": "m、s 指数保持加速度所需数值，只改变 kg 指数。",
+  "watch": "N 与 kg·m/s² 是否一致，理解 1 N 是使 1 kg 物体产生 1 m/s² 加速度的力。"
+ },
+ {
+  "task": "选择密度 ρ。把 s 指数固定为 0，分别调整 kg 和 m 指数，直到状态显示一致。",
+  "keep": "时间不参与定义，s 指数始终不变；一次只调整一个相关指数。",
+  "watch": "质量在分子使 kg 指数为正，体积 m³ 在分母使 m 指数为 -3。"
+ },
+ {
+  "task": "切到量纲检验员，完成一轮 7 题；每题先在心里把各物理量换成单位，再判断两边是否一致。",
+  "keep": "判断标准不变：只看等号两边单位是否完全相同，不用计算数值大小。",
+  "watch": "哪些错误公式会被单位检验直接排除；纯数系数为什么不影响检验。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="build" class="on" data-tip="调节米、千克、秒的指数，拼出目标物理量的单位。">单位推导机</button><button data-mode="check" data-tip="判断公式等号两边单位是否一致，找出错误公式。">量纲检验员</button></div>
+<div id="xp-build">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="单位推导机"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="选择要拼搭的目标物理量。括号里是它的定义公式——单位就是从公式推导出来的。"><label><span>目标物理量</span></label><div class="modebar" id="qpick" style="margin-top:4px;flex-wrap:wrap"><button data-q="v" class="on">速度 v</button><button data-q="a">加速度 a</button><button data-q="F">力 F</button><button data-q="rho">密度 ρ</button><button data-q="p">压强 p</button><button data-q="W">功 W</button></div></div>
+<div class="ctl" data-tip="基本单位 m（米）的指数。长度每出现一次，指数加一；出现在分母则为负。"><label><span>m 的指数</span><output id="oem">1</output></label><input id="inEm" type="range" min="-3" max="3" step="1" value="0"></div>
+<div class="ctl" data-tip="基本单位 kg（千克）的指数。质量每出现一次，指数加一。"><label><span>kg 的指数</span><output id="oek">0</output></label><input id="inEk" type="range" min="-3" max="3" step="1" value="0"></div>
+<div class="ctl" data-tip="基本单位 s（秒）的指数。时间出现在分母一次，指数减一。"><label><span>s 的指数</span><output id="oes">0</output></label><input id="inEs" type="range" min="-3" max="3" step="1" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">提示：先看目标物理量的定义公式，把每个物理量换成它的单位，m、kg、s 各乘了几次，指数就是几。分数次幂不会出现——指数都是整数。</p>
+</div>
+<div id="xp-check" hidden>
+<div id="ckquiz"></div>
+<div class="readout" id="ckscore"></div>
+<p class="note">判断标准只有一条：把每个物理量换成单位，等号两边算出来的单位必须完全相同。⅓、½、π 这类纯数没有单位，不影响检验。</p>
+</div>
+</section>

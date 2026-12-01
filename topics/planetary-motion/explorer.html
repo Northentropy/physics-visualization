@@ -1,0 +1,38 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：椭圆轨道实验台</h2>
+<p class="sub" style="margin-bottom:8px">调偏心率和半长轴，看行星怎样沿椭圆轨道运动；两块阴影是相等时间间隔 Δt 内扫过的面积——算一算，它们是不是真的相等。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "先把半长轴 a 固定为 1.00 AU、时间间隔 Δt 固定为 0.06 T；把偏心率 e 依次调为 0.00、0.30、0.60。",
+  "keep": "半长轴 a 和时间间隔 Δt 不变，只改变偏心率 e。",
+  "watch": "轨道由圆变扁时，近日距与远日距的差距怎样变；A₁ 和 A₂ 是否仍相等，速度箭头“近快远慢”是否更明显。"
+ },
+ {
+  "task": "把偏心率 e 固定为 0.30、Δt 固定为 0.06 T；把半长轴 a 依次调为 0.70、1.00、1.60 AU，并记录每次的周期 T。",
+  "keep": "偏心率 e 和时间间隔 Δt 不变，只改变半长轴 a。",
+  "watch": "a 越大周期 T 是否越长；用 a³÷T² 粗算三次结果，看看它们是否都接近 1。"
+ },
+ {
+  "task": "把偏心率 e 固定为 0.60、半长轴 a 固定为 1.20 AU；把 Δt 依次调为 0.02、0.06、0.15 T。",
+  "keep": "偏心率 e 和半长轴 a 不变，只改变两块阴影对应的时间间隔。",
+  "watch": "A₁、A₂ 的数值怎样随 Δt 一起变大；每一次二者是否仍相等，近日侧“短而宽”和远日侧“长而窄”的形状怎样变。"
+ },
+ {
+  "task": "点击“偏扁示例”，再点重置，完整观察行星绕太阳一圈，重点比较它通过近日点和远日点时的运动。",
+  "keep": "偏扁示例的 e、a、Δt 不变，只比较同一轨道上不同位置的运动。",
+  "watch": "行星在近日点附近是否更快、蓝色速度箭头是否更长；同样 Δt 内近日侧走过的弧更长，但扫过的面积并没有更大。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="椭圆轨道模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="偏心率 e 描述椭圆的扁程度：e=0 是圆，越接近 1 越扁。真实行星很小：地球 0.017、火星 0.093；这里允许调大是为了看清效果。"><label><span>偏心率 e</span><output id="oec">0.30</output></label><input id="inEc" type="range" min="0" max="0.8" step="0.01" value="0.3"></div>
+<div class="ctl" data-tip="椭圆轨道的半长轴 a，以天文单位（AU）计。粗略地说，1 AU 约等于地球公转轨道的半径。周期由 a³=T² 自动决定。"><label><span>半长轴 a</span><output id="oax">1.00 AU</output></label><input id="inAx" type="range" min="0.7" max="1.6" step="0.02" value="1"></div>
+<div class="ctl" data-tip="两块阴影扇形对应的时间间隔，用公转周期的比例表示。两块扇形的时间间隔始终相同。"><label><span>时间间隔 Δt</span><output id="odt">0.06 T</output></label><input id="inDt" type="range" min="0.02" max="0.15" step="0.01" value="0.06"></div>
+<div class="ctl" data-tip="一键设为地球、火星的真实参数，或一个扁率很大的夸张示例。"><label><span>预设</span></label><div class="modebar" id="xpreset" style="margin-top:4px"><button data-ps="earth" data-tip="地球：a=1.00 AU，e=0.017，几乎看不出是椭圆。">地球</button><button data-ps="mars" data-tip="火星：a=1.52 AU，e=0.093。">火星</button><button data-ps="flat" data-tip="偏扁示例：a=1.20 AU，e=0.60，夸张的大椭圆，面积定律效果最明显。">偏扁示例</button></div></div>
+<div class="ctl" data-tip="暂停或继续行星的运动；重置让行星回到近日点。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">橙色扇形是行星经过太阳附近（近日点）时在 Δt 内扫过的面积，紫色扇形是远离太阳时在同样 Δt 内扫过的面积；两个扇形的面积对偏心近点角解析积分精确计算（不用多边形近似），所以读数始终相等——这正是开普勒第二定律。行星运动快慢也按面积定律真实解算：近日点快、远日点慢。太阳在左焦点。周期由 T²=a³ 给出（a 用 AU、T 用年时 k=1）。蓝色箭头是速度方向，其长度只表示相对快慢。</p>
+</section>

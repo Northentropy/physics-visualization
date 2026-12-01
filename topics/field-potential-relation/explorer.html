@@ -1,0 +1,42 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：电势差与场强关系实验台</h2>
+<p class="sub" style="margin-bottom:8px">拖动绿色圆环 A 和橙色圆环 B，紫色箭头是 A→B 位移，琥珀色箭头是它沿场强方向的投影 dAB。调节场强，观察读数和等差等势线疏密怎样一起变化。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点“水平”按钮，把场强调到 60 V/m，等势线间隔调到 0.5 V。保持 A、B 不动，读出线段 lAB、投影 dAB、UAB 和 |UAB|/|dAB|。",
+  "keep": "A、B 位置和等势线间隔不变，只读数。",
+  "watch": "水平放置时 lAB 与 dAB 是否相同；|UAB|/|dAB| 是否等于 60 V/m。"
+ },
+ {
+  "task": "点“斜向”按钮，再把 B 上下拖动，改变斜线的倾角，但尽量保持 B 的左右位置不变。",
+  "keep": "场强不变，A 不动，B 的 x 坐标尽量不变，只改变竖直位置。",
+  "watch": "lAB 是否变化而 dAB、UAB 几乎不变；斜线长度能不能直接代入 U=Ed。"
+ },
+ {
+  "task": "点“同势”按钮，再微调 B，让 A、B 的 x 坐标尽量相同。",
+  "keep": "场强不变，只移动 B 的竖直位置。",
+  "watch": "dAB 和 UAB 是否接近 0；|UAB|/|dAB| 是否显示无定义而不是错误数值。"
+ },
+ {
+  "task": "保持 A、B 不动，把场强从 20 V/m 慢慢调大到 100 V/m，再调回来。",
+  "keep": "A、B 位置和等势线间隔不变，只改变场强。",
+  "watch": "UAB 是否与 E 同步按比例变化；等差等势线是否随 E 增大而变密，间距读数怎样变。"
+ },
+ {
+  "task": "保持场强不变，把 B 从 A 的右侧拖到左侧，再拖回右侧；观察投影箭头和读数正负。",
+  "keep": "A 位置和场强不变，只改变 B 在左右方向上的相对位置。",
+  "watch": "dAB 与 UAB 是否一起变号；|UAB|=E|dAB| 是否始终成立。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电势差与电场强度关系实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="匀强电场的场强。这里使用 V/m；它与 N/C 是同一个单位的两种写法。"><label><span>场强 E</span><output id="fprOE">60 V/m</output></label><input id="fprE" type="range" min="20" max="100" step="5" value="60"></div>
+<div class="ctl" data-tip="相邻两条等势线之间的电势差。间隔固定时，场强越大，等势线间距越小。"><label><span>等势线间隔 Δφ</span><output id="fprOD">0.5 V</output></label><input id="fprDelta" type="range" min="0.5" max="2" step="0.5" value="0.5"></div>
+<div class="ctl" data-tip="快速摆出三种典型位置，也可以继续手动拖动微调。"><label><span>典型位置</span></label><div class="modebar" style="margin-top:4px"><button id="fprHorizontal" type="button">水平</button><button id="fprOblique" type="button">斜向</button><button id="fprSameEq" type="button">同势</button></div></div>
+<div class="ctl" data-tip="恢复默认位置。拖动圆环边缘更容易选中 A 或 B。"><label><span>测量操作</span></label><div class="modebar" style="margin-top:4px"><button id="fprReset" type="button">复位 A、B</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">两板间距按 0.10 m 换算。A、B 只是电场中的位置，不必真的放着电荷；dAB 是沿场强方向的有符号投影，从 A 到 B 顺场强方向为正，反之为负。|UAB|/|dAB| 只是在用这两个点反求场强；当 dAB=0 时这个比式无定义，但匀强电场本身的 E 仍然存在。等势线按所选固定电势间隔绘制，用于观察疏密。</p>
+</section>

@@ -1,0 +1,57 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:16px}.walk svg text.tm{font-size:17px}.walk svg text.th{font-size:18px}.walk svg text.tiny{font-size:15px}
+ #xsvg text.ts{font-size:16px}#xsvg text.tm{font-size:17px}#xsvg text.th{font-size:18px}#xsvg text.tiny{font-size:15px}
+}
+</style>
+<h2 style="margin-top:0">试一试：动量守恒实验台</h2>
+<p class="sub" style="margin-bottom:8px">调两球质量与一维初速度，选择弹性、粘连或一般碰撞，观察碰撞前后各自动量与总动量。打开摩擦后，比较“碰撞前后瞬间”和“碰后 1.0 s”：前者仍由碰撞模型守恒，后者会因外力冲量而改变。页面统一取向右为正。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "设 m₁=m₂=0.500 kg、v₁=+0.800 m/s、v₂=0，选择“弹性碰撞”，点“重放碰撞”。",
+  "keep": "保持摩擦减速作用为 0，恢复系数滑块不参与弹性模式。",
+  "watch": "两球是否像交换速度；碰前总动量与碰后瞬间总动量是否完全相同。"
+ },
+ {
+  "task": "切换到“粘连碰撞”，保持刚才的质量与速度不变，重放碰撞。",
+  "keep": "仍保持摩擦减速作用为 0，只改变碰撞类型。",
+  "watch": "共同速度是否为 +0.400 m/s；各自动量改变但总动量是否不变，动能是否减少。"
+ },
+ {
+  "task": "选择“一般碰撞”，把恢复系数调为 0.40，重放碰撞。",
+  "keep": "保持 m₁=m₂=0.500 kg、v₁=+0.800 m/s、v₂=0、无摩擦。",
+  "watch": "碰后两球是否分开但间距比弹性小；总动量是否仍守恒、动能损失是否介于两者之间。"
+ },
+ {
+  "task": "设 m₁=0.600 kg、m₂=0.400 kg、v₁=+0.500 m/s、v₂=−0.300 m/s，任选一种碰撞并重放。",
+  "keep": "保持取向右为正、摩擦减速作用为 0，只改变这四个滑块。",
+  "watch": "p₂ 是否为负；碰前总动量是否用带符号代数和，而不是把大小直接相加。"
+ },
+ {
+  "task": "把摩擦减速作用调为 0.40 m/s²，保持其他参数不变并重放碰撞。",
+  "keep": "不再改质量、初速度和碰撞类型，只改变摩擦减速作用。",
+  "watch": "碰后瞬间总动量是否仍等于碰前瞬间；碰后 1.0 s 总动量是否因外力冲量而改变。"
+ },
+ {
+  "task": "把 v₂ 调得比 v₁ 大，例如 v₁=0、v₂=+0.500 m/s，重放。",
+  "keep": "保持两球初始左右位置不变，只让前车更快离开。",
+  "watch": "是否提示不会碰撞；没有碰撞时碰后速度读数是否显示不适用。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="动量守恒实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="小球 1 的质量。两球画面大小相同，只作为一维运动物体的质点化代表。"><label><span>m₁ 质量</span><output id="mcOm1">0.500 kg</output></label><input id="mcM1" type="range" min="0.2" max="1" step="0.001" value="0.5"></div>
+<div class="ctl" data-tip="小球 2 的质量。两球画面大小相同，只作为一维运动物体的质点化代表。"><label><span>m₂ 质量</span><output id="mcOm2">0.500 kg</output></label><input id="mcM2" type="range" min="0.2" max="1" step="0.001" value="0.5"></div>
+<div class="ctl" data-tip="碰撞前小球 1 的有正负号速度；向右为正，向左为负。"><label><span>v₁ 初速度</span><output id="mcOv1">+0.800 m/s</output></label><input id="mcV1" type="range" min="-1" max="1" step="0.001" value="0.8"></div>
+<div class="ctl" data-tip="碰撞前小球 2 的有正负号速度；向右为正，向左为负。"><label><span>v₂ 初速度</span><output id="mcOv2">0 m/s</output></label><input id="mcV2" type="range" min="-1" max="1" step="0.001" value="0"></div>
+<div class="ctl" data-tip="选择一维碰撞模型。弹性取 e=1；粘连是完全非弹性碰撞 e=0；一般碰撞可调恢复系数。"><label><span>碰撞类型</span></label><div class="modebar" id="mcModels" style="margin-top:4px;flex-wrap:wrap"><button data-mcmodel="elastic" class="on">弹性碰撞</button><button data-mcmodel="sticky">粘连碰撞</button><button data-mcmodel="general">一般碰撞</button></div></div>
+<div class="ctl" data-tip="恢复系数 e 只用于“一般碰撞”：0<e<1，越大越接近弹性碰撞。"><label><span>恢复系数 e</span><output id="mcOe">0.40</output></label><input id="mcE" type="range" min="0.1" max="0.9" step="0.01" value="0.4"></div>
+<div class="ctl" data-tip="把水平外力简化成恒定制动加速度，数值单位是 m/s²。它不能使物体反向，只会使速率减小到 0；为突出外力冲量的累积，教学中只在碰后持续阶段启用。"><label><span>摩擦减速作用</span><output id="mcOf">0 m/s²</output></label><input id="mcF" type="range" min="0" max="0.8" step="0.01" value="0"></div>
+<div class="ctl" data-tip="重放当前碰撞，或载入一组便于观察的预设。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="mcPresetElastic" type="button">等质量弹性</button><button id="mcPresetSticky" type="button">粘连示例</button><button id="mcPresetOpposite" type="button">相向而行</button><button id="mcReplay" type="button">重放碰撞</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">碰撞动画被放慢，速度箭头长度只在同一次演示内按速度大小成比例；画面宽度有限，空间比例会随参数自动缩放。两球表面刚好接触时才会改变速度，不穿模；若 v₁≤v₂，小球 1 追不上小球 2，不会碰撞。模型把碰撞时间视为极短，因此即使有摩擦，碰撞前后瞬间仍按动量守恒计算；为突出这一过程，接近阶段按匀速绘制，摩擦制动只作用于碰后持续阶段。摩擦的外力冲量持续积累，所以“碰后 1.0 s”的总动量会改变。摩擦被简化为恒定制动加速度，不模拟滚动、空气阻力或多次再碰撞。弹性碰撞 e=1，粘连碰撞 e=0，一般碰撞使用可调恢复系数。</p>
+</section>

@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.ms-actions{grid-column:span 2}}
+.ms-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：RL 电路通电、断电实验台</h2>
+<p class="sub" style="margin-bottom:8px">先看“通电对比”：A1 与线圈串联、A2 与可调电阻串联，闭合开关后比较两灯亮起快慢和电流曲线。再切到“断电闪光”：线圈与灯泡并联，先通电到稳态，再断开开关，看灯泡会不会闪亮一下。曲线按理想 RL 电路的解析解实时计算，橙色是线圈支路，蓝色是灯泡或对比支路。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“通电对比”中保持默认参数，点击“闭合开关”，观察前 2 秒。",
+  "keep": "电感 L、线圈电阻、可调电阻都保持默认不动。",
+  "watch": "A2 几乎立刻亮，A1 逐渐变亮；橙色电流曲线从 0 连续上升，蓝色对比支路很快达到稳定值。"
+ },
+ {
+  "task": "点击重置，把电感 L 调到更大，再闭合开关。",
+  "keep": "线圈电阻和可调电阻保持不变，只改变 L。",
+  "watch": "时间常数 τ=L/R 变大，A1 亮得更慢；但线圈支路最终稳态电流不因 L 改变。"
+ },
+ {
+  "task": "保持较大的 L，把线圈电阻调大，再次重置并闭合。",
+  "keep": "L 和可调电阻保持不变，只改变线圈电阻。",
+  "watch": "τ 变小所以更快接近自己的稳态值；但这个稳态电流更小，A1 最终更暗。"
+ },
+ {
+  "task": "切到“断电闪光”，用默认较小线圈电阻，先点击“闭合到稳态”，再点击“断开开关”。",
+  "keep": "L 和线圈电阻保持默认，等到读数显示已达稳态再断开。",
+  "watch": "断开瞬间灯泡先变亮再熄灭；灯泡中的电流方向反转，峰值比约为 R灯/r线圈。"
+ },
+ {
+  "task": "把线圈电阻调到大于灯泡电阻 12 Ω，重新闭合到稳态后断开。",
+  "keep": "L、电源电压和灯泡电阻不变，只把线圈电阻调过临界值。",
+  "watch": "电流仍然指数衰减，但初始值不超过原来的灯泡电流，灯泡不会闪亮：自感还在，只是条件不满足。"
+ }
+]
+</script>
+<div class="modebar" id="msModes"><button data-msmode="on" class="on" data-tip="观察通电时线圈支路电流逐渐增大的过程。">通电对比</button><button data-msmode="off" data-tip="观察断电时线圈向灯泡释放磁场能量的过程。">断电闪光</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="互感和自感实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl ms-actions" data-tip="闭合、断开与重置。重置会清空曲线并回到开关断开状态。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="msClose">▶ 闭合开关</button><button id="msOpen">✂ 断开开关</button><button id="msReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="线圈自感系数。L 越大，电流变化越慢，时间常数越大。"><label><span>电感 L</span><output id="msOL">8 H</output></label><input id="msL" type="range" min="1" max="20" step="0.5" value="8"></div>
+<div class="ctl" data-tip="线圈的直流电阻。断电闪光是否出现，关键看它是否小于灯泡电阻 12 Ω。"><label><span>线圈电阻 r</span><output id="msORc">4 Ω</output></label><input id="msRc" type="range" min="1" max="20" step="0.5" value="4"></div>
+<div class="ctl" id="msRctl" data-tip="通电对比中，A2 串联的可调电阻。教材实验会先调它，使两灯稳态亮度相同。"><label><span>可调电阻 R</span><output id="msOR">4 Ω</output></label><input id="msR" type="range" min="1" max="20" step="0.5" value="4"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：电源电压 6 V，灯泡电阻固定为 12 Ω，电源内阻和导线电阻忽略。通电对比中，A1 支路总电阻是 r线圈+12 Ω，电流 I(t)=I稳态(1−e^(−t/τ))，τ=L/(r线圈+12 Ω)；A2 支路电阻为 R+12 Ω，近似立即达到稳态。断电闪光中，断开前线圈稳态电流为 6/r线圈，灯泡原电流为 6/12=0.5 A；“闭合到稳态”为节省等待时间直接给出稳态，通电建立过程请在“通电对比”中观察。断开后线圈与灯泡构成无源回路，电流从线圈原电流开始按 e^(−t/τ) 衰减，τ=L/(r线圈+12 Ω)。灯泡亮度用 I² 的相对大小显示，不模拟灯丝热惯性；因此画面中的“闪亮”表示电流峰值超过原来值，真实灯泡视觉还受热惯性影响。所有曲线是真实指数规律，但参数为教学化取值。</p>
+</section>

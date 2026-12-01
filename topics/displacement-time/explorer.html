@@ -1,0 +1,43 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：面积怎样变成位移</h2>
+<p class="sub" style="margin-bottom:8px">调初速度 v₀ 和加速度 a，再拖动时间 t：可切换“公式分解”和“真实正负面积”两种视图，小车位置同步变化。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把加速度调为 0、初速度调为 6 m/s，把时间依次拖到 1、3、6 s。",
+  "keep": "v₀ 不变、a 保持为 0，只改变时间 t。",
+  "watch": "是否只剩蓝色矩形、没有橙色三角形；位移 x 与 v₀t 读数是否始终相等，x 怎样随时间均匀增大。"
+ },
+ {
+  "task": "把初速度调为 0、加速度调为 2 m/s²，把时间依次拖到 1、3、6 s。",
+  "keep": "a 不变、v₀ 保持为 0，只改变时间 t。",
+  "watch": "是否只剩橙色三角形；位移 x 与 ½at² 读数是否始终相等；时间变为 2 倍时，位移是变为 2 倍还是 4 倍。"
+ },
+ {
+  "task": "恢复默认（v₀=6 m/s、a=1 m/s²），在“公式分解”视图把时间从 0 慢慢拖到 6 s。",
+  "keep": "v₀ 和 a 不变，只让时间增加。",
+  "watch": "蓝色矩形和橙色三角形各占多少、怎样随时间增长；读数“位移 x = 面积和”是否始终等于两项之和；哪一项增长得越来越快。"
+ },
+ {
+  "task": "把初速度调为 10 m/s、加速度调为 -4 m/s²，把时间从 0 慢慢拖到 6 s，中途在速度穿零处停一停。",
+  "keep": "v₀ 和 a 不变，只让时间增加；观察页面自动切换到“真实正负面积”视图。",
+  "watch": "紫色刻度出现在什么时刻；绿色正面积和红色负面积怎样先后出现；位移 x 读数先增大后减小时，小车在路上怎样前进又退回。"
+ },
+ {
+  "task": "保持上一组参数不变，把时间固定在 6 s，对比读数中的正面积、负面积和位移 x。",
+  "keep": "参数和时刻都不变，只对比读数。",
+  "watch": "位移 x 是否等于正、负面积的代数和；正面积与负面积绝对值相加比 x 大多少——想一想哪段是走过的路程、哪段相互抵消。"
+ }
+]
+</script>
+<div class="modebar" id="areamode"><button id="avdecomp" data-xview="decomp" class="on" data-tip="把位移拆成 v₀t 矩形和 ½at² 三角形。适合速度不变号、两项同号时观察公式结构。">公式分解</button><button id="avreal" data-xview="real" data-tip="直接显示 v-t 图线与时间轴围成的真实带符号面积：轴上为正，轴下为负。v₀、a 异号或速度穿零时自动使用这种视图。">真实正负面积</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="v-t 图像面积与小车位移联动实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="计时开始时的速度。正号表示沿规定正方向，负号表示反方向。"><label><span>初速度 v₀</span><output id="ov0">6 m/s</output></label><input id="inV0" type="range" min="-10" max="15" step="0.5" value="6"></div>
+<div class="ctl" data-tip="加速度。正号与规定正方向同向，负号反向；它决定 v-t 图线的斜率。"><label><span>加速度 a</span><output id="oa">1 m/s²</output></label><input id="inA" type="range" min="-6" max="6" step="0.5" value="1"></div>
+<div class="ctl" data-tip="拖动时间 t。图线下的面积、小车位置和右侧读数都会跟着变。"><label><span>时间 t</span><output id="ot">3 s</output></label><input id="inT" type="range" min="0" max="6" step="0.1" value="3"></div>
+<div class="ctl" data-tip="让时间自动增加，观察面积逐渐填满；也可以随时再拖动时间滑杆。"><label><span>演示</span></label><div class="modebar" style="margin-top:2px"><button id="xplay" data-tip="时间自动从当前值走到 6 s。">▶ 播放</button><button id="xreset" data-tip="恢复 v₀=6 m/s、a=1 m/s²、t=3 s。">重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">“公式分解”视图展示 v₀t 与 ½at² 的代数构造；当 v₀、a 异号或速度穿零时，页面自动改用“真实正负面积”，绿色为正面积、红色为负面积。道路会自动缩放，只用于比较方向和相对大小。</p>
+</section>

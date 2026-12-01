@@ -1,0 +1,44 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：闭合电路实验台</h2>
+<p class="sub" style="margin-bottom:8px">调电动势、内阻和外电阻，观察电流、路端电压、内电压和输出功率。右图可切换 U-I 图像或输出功率随 R 变化曲线。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "点“教材数值”，确认处于正常通路；再逐项核对读数。",
+  "keep": "E=4.5 V、r=0.5 Ω、R=4 Ω 不变。",
+  "watch": "电流是否为 1 A，路端电压是否为 4 V，内电压是否为 0.5 V，E 是否等于两者之和。"
+ },
+ {
+  "task": "保持 E 和 r 不变，把外电阻 R 从 4 Ω 慢慢调小到 1 Ω，再调回去。",
+  "keep": "电动势 E=4.5 V、内阻 r=0.5 Ω 不变，电路保持正常通路。",
+  "watch": "R 减小时电流和内电压怎样变，路端电压怎样变；圆点快慢是否与电流变化一致。"
+ },
+ {
+  "task": "切到 U-I 图像，先把 r 调为 2.0 Ω，再调回 0.5 Ω。",
+  "keep": "E 和 R 不变，只改变内阻 r。",
+  "watch": "纵轴截距是否仍是 E；r 变大时图线是否更陡，工作点和短路电流刻度怎样移动。"
+ },
+ {
+  "task": "切到 P-R 曲线，点“调到 R=r”，再分别把 R 稍调大和稍调小。",
+  "keep": "E 和 r 不变，电路保持正常通路。",
+  "watch": "R=r 时输出功率是否到达曲线最高点；偏离后输出功率是否都减小。"
+ },
+ {
+  "task": "依次点“断路”和“短路”，观察边界状态后回到“正常通路”。",
+  "keep": "E、r、R 的滑块值不变，只切换电路状态。",
+  "watch": "断路时是否 I=0、U=E；短路时是否 U=0、I=E/r 且为有限值，并出现安全提示。"
+ }
+]
+</script>
+<div class="modebar" id="ccoModes"><button data-ccomode="normal" class="on" data-tip="电源、内阻和外电阻组成闭合回路。">正常通路</button><button data-ccomode="open" data-tip="外电路断开，电流为 0，路端电压等于电动势。">断路</button><button data-ccomode="short" data-tip="电源两端被理想导线直接连接，外电阻为 0。现实中非常危险。">短路</button></div>
+<div class="modebar" id="ccoCharts" style="margin-left:8px"><button data-ccochart="ui" class="on" data-tip="路端电压 U 随电流 I 变化的图像。">U-I 图像</button><button data-ccochart="pr" data-tip="电源输出功率随外电阻 R 变化的曲线。">P-R 曲线</button></div>
+<svg id="xsvg" viewBox="0 0 680 330" role="img" aria-label="闭合电路实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="电动势由电源内部非静电力的特性决定。这里假设调节过程中电源本身状态稳定。"><label><span>电动势 E</span><output id="ccoOE">4.5 V</output></label><input id="ccoE" type="range" min="1.5" max="12" step="0.1" value="4.5"></div>
+<div class="ctl" data-tip="内阻是电源内部的电阻。内阻越大，同样电流下内电压越大。"><label><span>内阻 r</span><output id="ccoOr">0.5 Ω</output></label><input id="ccoRin" type="range" min="0.1" max="3" step="0.1" value="0.5"></div>
+<div class="ctl" data-tip="外电阻也叫负载电阻。正常通路时它接在电源两端。"><label><span>外电阻 R</span><output id="ccoOR">4.0 Ω</output></label><input id="ccoRout" type="range" min="0.1" max="12" step="0.1" value="4"></div>
+<div class="ctl" data-tip="快速设置：教材练习数值，或把外电阻调到等于当前内阻。"><label><span>快捷操作</span></label><div class="modebar" style="margin-top:4px"><button id="ccoTextbook" type="button" data-tip="设为 E=4.5 V、r=0.5 Ω、R=4.0 Ω 的正常通路。">教材数值</button><button id="ccoMatch" type="button" data-tip="把 R 调到与当前 r 相同，观察最大输出功率。">调到 R=r</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">紫色圆点只表示常规电流方向和相对快慢，不表示真实电子；大电流下圆点速度经过压缩映射，不按电流线性增加。虚线框是电源内部区域；真实电源等效为理想电源与内阻串联。短路模式把外电阻视为 0，电流仍按 I=E/r 计算，是有限值，但通常很大，现实中绝不允许直接短接电源。P-R 曲线和 U-I 图像坐标都随当前参数标注，跨不同参数比较时要看坐标数值。</p>
+</section>

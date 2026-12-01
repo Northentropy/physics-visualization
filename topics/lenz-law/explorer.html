@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.lz-actions{grid-column:span 2}}
+.lz-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：楞次定律实验台</h2>
+<p class="sub" style="margin-bottom:8px">切换朝向线圈的磁极，点击插入或拔出。青色是磁铁穿过线圈的原磁场，绿色虚线是感应电流的磁场，紫色箭头是感应电流方向（均按俯视标注）。画面中的磁通量与偏转由同一教学模型逐帧计算；静止时磁场可以很强，但只要磁通量不变，就没有持续感应电流。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的 N 极朝线圈，点击“插入”，等磁铁停在线圈中。",
+  "keep": "磁极选择、插入深度目标、线圈和电流计接线不变，只让磁铁插入。",
+  "watch": "磁通量是否为正且增大；感应磁场是否向上；电流是否为俯视逆时针；电流计是否向右偏转。"
+ },
+ {
+  "task": "磁铁完全插入后保持不动，观察至少 2 秒。",
+  "keep": "不要点击拔出，也不要移动插入深度滑块。",
+  "watch": "磁通量读数是否保持非零；变化率和感应电流是否回到 0；电流计是否归零——强磁场静止也没有持续电流。"
+ },
+ {
+  "task": "点击“拔出”，让 N 极远离线圈。",
+  "keep": "仍保持 N 极朝线圈，只改变运动方向为拔出。",
+  "watch": "磁通量是否仍为正但在减小；感应磁场是否变为向下；电流是否为俯视顺时针；电流计是否向左偏转。"
+ },
+ {
+  "task": "点击“换成 S 极朝线圈”，再点击“插入”。",
+  "keep": "除磁极方向外，插入速度和操作方式与第 1 张任务卡相同。",
+  "watch": "磁通量是否为负且绝对值增大；感应磁场是否向下；电流是否为俯视顺时针；电流计是否向左偏转。"
+ },
+ {
+  "task": "保持 S 极朝线圈，点击“拔出”。",
+  "keep": "磁极选择不变，只把运动改为拔出。",
+  "watch": "磁通量是否仍为负但绝对值减小；感应磁场是否变为向上；电流是否为俯视逆时针；电流计是否向右偏转。"
+ },
+ {
+  "task": "恢复 N 极朝线圈；点击重置，把速度调慢后插入一次；再次点击重置，把速度调快后再插入一次。",
+  "keep": "两次都从相近的初始位置插入到相近的终点，磁极和线圈不变。",
+  "watch": "两次方向是否相同；快速时磁通量变化率、感应电流和指针偏转幅度是否更大——方向不由快慢决定，大小才受快慢影响。"
+ }
+]
+</script>
+<div class="modebar" id="lzPoles"><button data-lzpole="N" class="on" data-tip="N 极朝向线圈。磁铁外部轴线上，N 极附近磁场背离 N 极，穿过线圈向下。">N 极朝线圈</button><button data-lzpole="S" data-tip="S 极朝向线圈。磁场指向 S 极，穿过线圈向上。">S 极朝线圈</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="楞次定律实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl lz-actions" data-tip="磁铁自动插入或拔出。运动停下后，磁通量不再变化，感应电流消失。"><label><span>磁铁操作</span></label><div class="modebar" style="margin-top:4px"><button id="lzInsert">↓ 插入</button><button id="lzPull">↑ 拔出</button><button id="lzStop">停止</button><button id="lzReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="0 表示磁铁远离线圈，100 表示完全插入。手动拖动也会造成磁通量变化。"><label><span>插入深度</span><output id="lzOPos">8%</output></label><input id="lzPos" type="range" min="4" max="96" step="1" value="8"></div>
+<div class="ctl" data-tip="只改变运动快慢，不改变方向判断；快慢影响磁通量变化率和偏转幅度。"><label><span>运动速度</span><output id="lzOSpeed">42 %/s</output></label><input id="lzSpeed" type="range" min="16" max="90" step="2" value="42"></div>
+<div class="ctl" data-tip="电流计接线在本页固定：右偏对应俯视逆时针，左偏对应俯视顺时针。真实实验要按实际绕向和接线判断。"><label><span>电流计约定</span></label><div style="font-size:13px;line-height:1.45;margin-top:6px">右偏 = 俯视逆时针<br>左偏 = 俯视顺时针</div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">符号约定：取向下为磁通量正方向。N 极朝线圈时原磁场向下，S 极朝线圈时原磁场向上。感应电流正号表示俯视顺时针（产生向下的感应磁场），负号表示俯视逆时针（产生向上的感应磁场），这与电流计“右偏=逆时针”的接线约定一致。切换 N/S 极等效于换一块磁铁重新放入，不模拟磁铁在空中翻转的瞬间过程，因此指针先归零。磁通量按单匝等效值显示；感应电流为 180 匝、24 Ω 的教学模型估算，只用于比较方向与相对大小。</p>
+</section>

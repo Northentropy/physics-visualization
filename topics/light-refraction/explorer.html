@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：光的折射与玻璃砖实验台</h2>
+<p class="sub" style="margin-bottom:8px">调入射角和介质折射率，实时核对 sin θ₁/sin θ₂；切到玻璃砖模式，看出射光为什么在两侧都是空气时平行且只发生侧移。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“界面折射”模式把介质折射率调为 1.33，把入射角依次调为 20°、45°、60°。",
+  "keep": "介质折射率保持 1.33，只改入射角。",
+  "watch": "折射角怎样跟着变；sin θ₁/sin θ₂ 读数是否始终约等于 1.33。"
+ },
+ {
+  "task": "保持入射角 45°，把折射率依次调为 1.00、1.33、1.80、2.42。",
+  "keep": "入射角保持 45°，只改介质折射率。",
+  "watch": "折射角是否随 n 增大而减小；介质中光速 v=c/n 是否同步变慢。"
+ },
+ {
+  "task": "把入射角调为 0°，再把折射率从 1.33 调到 1.80。",
+  "keep": "入射角保持 0°，只改折射率。",
+  "watch": "光线是否仍沿法线不偏折；光速读数是否仍然改变。"
+ },
+ {
+  "task": "切到“玻璃砖”模式，设定入射角 45°、折射率 1.50、厚度 60 mm，打开量角刻度核对四个角。",
+  "keep": "三个参数保持不变，只核对光路和角度。",
+  "watch": "玻璃中的折射角是否约 28.1°；出射角是否回到 45°；出射光是否与虚线原方向平行。"
+ },
+ {
+  "task": "在玻璃砖模式保持入射角 45°、折射率 1.50，把厚度依次调为 30 mm 和 100 mm。",
+  "keep": "入射角和折射率不变，只改玻璃砖厚度。",
+  "watch": "侧移 δ 读数怎样变；出射光方向是否仍与原入射方向平行。"
+ },
+ {
+  "task": "保持玻璃砖厚度 60 mm、折射率 1.50，把入射角从 20° 调到 70°。",
+  "keep": "厚度和折射率不变，只改入射角。",
+  "watch": "侧移是否随入射角增大而增大；砖内光线是否始终比入射光更靠近法线。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 540" role="img" aria-label="光的折射实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="界面折射看单次折射；玻璃砖模拟两面平行玻璃砖中的两次折射和大头针测折射率。"><label><span>实验模式</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-lrmode="interface">界面折射</button><button data-lrmode="brick">玻璃砖</button></div></div>
+<div class="ctl" data-tip="入射角从法线量起，不是从界面量起。"><label><span>入射角 θ₁</span><output id="olri">45°</output></label><input id="lrI" type="range" min="0" max="70" step="1" value="45"></div>
+<div class="ctl" data-tip="下方介质的绝对折射率。真空为 1，空气近似为 1；教材表中水为 1.33，玻璃为 1.5～1.8，金刚石为 2.42。"><label><span>介质折射率 n</span><output id="olrn">1.33</output></label><input id="lrN" type="range" min="1" max="2.42" step="0.01" value="1.33"></div>
+<div class="ctl" data-tip="玻璃砖的垂直厚度，只用于玻璃砖模式；侧移 δ 按真实几何公式计算。"><label><span>玻璃砖厚度 d</span><output id="olrd">60 mm</output></label><input id="lrD" type="range" min="30" max="100" step="5" value="60"></div>
+<div class="ctl" data-tip="常用介质快捷键，仍可用滑块细调。"><label><span>常用介质</span></label><div class="modebar" style="margin-top:4px"><button data-lrnset="1.33">水 1.33</button><button data-lrnset="1.50">玻璃 1.50</button><button data-lrnset="2.42">金刚石 2.42</button></div></div>
+<div class="ctl" data-tip="显示或隐藏量角刻度。刻度用于核对，角度仍从法线起算。"><label><span>量角刻度</span></label><div class="modebar" style="margin-top:4px"><button id="lrPro" class="on">显示量角器</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">橙色是入射光，绿色是折射光，淡蓝色细线表示同时存在的反射光，图中画暗且强弱不按真实比例；颜色只用于区分，不代表真实颜色。角度、光路和侧移都按 n₁sinθ₁=n₂sinθ₂ 计算。玻璃砖模式中，大头针用来标记入射和出射光路；页面忽略光强分配、光束宽度和材料色散。</p>
+</section>

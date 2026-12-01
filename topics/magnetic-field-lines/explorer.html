@@ -1,0 +1,43 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：磁场实验台</h2>
+<p class="sub" style="margin-bottom:8px">切换四种磁源，拖动紫色底座上的小磁针，观察红色 N 极怎样沿当地磁场方向转动。直导线、环形电流和螺线管都能改变电流方向与大小。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择“条形磁体”，把小磁针依次拖到磁体上方、右侧 N 极外、左侧 S 极外和磁体内部附近。",
+  "keep": "磁源类型不变，只改变小磁针位置。",
+  "watch": "小磁针红色 N 极是否与附近磁感线切线同向；外部是否总体由 N 指向 S，内部是否由 S 回到 N。"
+ },
+ {
+  "task": "选择“通电直导线”，把电流方向设为“流出纸面”，让小磁针绕导线一周，停在上下左右四个位置。",
+  "keep": "电流大小不变，导线位置不变。",
+  "watch": "四个位置的 N 极指向是否始终沿同心圆切线；用右手握住导线验证四指方向。"
+ },
+ {
+  "task": "保持小磁针位置不变，把直导线电流从“流出纸面”切换为“流入纸面”，再把电流大小从 2 A 调到 8 A。",
+  "keep": "小磁针位置和导线位置不变，每次只改变一个量。",
+  "watch": "电流反向时 N 极指向是否反转；电流增大时方向是否不变、相对强弱读数是否增大。"
+ },
+ {
+  "task": "选择“环形电流”，把小磁针放在环的轴线上，再移到环外上方；随后切换电流方向。",
+  "keep": "电流大小不变，只改变小磁针位置或电流方向。",
+  "watch": "轴线附近方向是否沿拇指方向；环外上方或侧方回绕部分的方向是否与内部相反，电流反向后是否整体反转。"
+ },
+ {
+  "task": "选择“通电螺线管”，把小磁针分别放在内部、右端管口外和远离螺线管的上方。",
+  "keep": "电流方向和大小不变，只改变小磁针位置。",
+  "watch": "内部是否近似同向且线较密；外部是否绕回另一端，整体是否像条形磁体的磁场。"
+ }
+]
+</script>
+<div class="modebar" id="mfModes"><button data-mfmode="bar" class="on" data-tip="观察条形磁体外部和内部的闭合磁感线。">条形磁体</button><button data-mfmode="wire" data-tip="观察通电直导线周围的同心圆磁感线。">通电直导线</button><button data-mfmode="loop" data-tip="观察环形电流轴线和外部的磁场。">环形电流</button><button data-mfmode="solenoid" data-tip="观察通电螺线管内外磁场，和条形磁体对比。">通电螺线管</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="磁场实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="mfDirCtl" data-tip="对三种电流磁源有效。直导线用⊙/⊗表示方向；环形电流和螺线管会用文字说明从右端看的环绕方向。"><label><span>电流方向</span></label><div class="modebar" style="margin-top:4px"><button data-mfdir="1" class="on">正向</button><button data-mfdir="-1">反向</button></div></div>
+<div class="ctl" id="mfAmpCtl" data-tip="电流磁场的电流大小。电流越大，同一点磁场越强；方向不随大小改变。"><label><span>电流大小</span><output id="mfOI">5.0 A</output></label><input id="mfI" type="range" min="0" max="10" step="0.5" value="5"></div>
+<div class="ctl" data-tip="小磁针横向位置。也可以直接在图中拖动小磁针。"><label><span>小磁针 x</span><output id="mfOX">+2.4</output></label><input id="mfX" type="range" min="-4" max="4" step="0.1" value="2.4"></div>
+<div class="ctl" data-tip="小磁针纵向位置。向上为正。"><label><span>小磁针 y</span><output id="mfOY">+1.4</output></label><input id="mfY" type="range" min="-3" max="3" step="0.1" value="1.4"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">青色曲线是磁感线，箭头方向就是磁场方向；红色半针是小磁针 N 极。磁感线是假想线，不是真实丝线。坐标和相对强弱读数只用于同一模型内比较，不代表实际尺寸或特斯拉数值。</p>
+</section>

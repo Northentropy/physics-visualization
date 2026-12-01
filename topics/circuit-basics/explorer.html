@@ -1,0 +1,13 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">调一个量，看其他量怎样跟着变。所有数值都按理想直流电路计算。</p>
+<div class="modebar" id="modes"><button data-mode="simple" class="on" data-tip="一个电源和一个电阻组成的闭合回路。">简单电路</button><button data-mode="series" data-tip="两个电阻排在同一条路径上。电流依次通过它们。">串联</button><button data-mode="parallel" data-tip="两个电阻分别在两条支路上。两条支路承受同一个电压。">并联</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="可调节电路图"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="电压推动电荷流动。其他条件不变时，电压越大，电流越大。"><label><span>电源电压 U</span><output id="ou">6 V</output></label><input id="inU" type="range" min="1" max="12" step="0.5" value="6"></div>
+<div class="ctl" data-tip="电阻阻碍电流。其他条件不变时，电阻越大，电流越小。"><label><span>电阻 R₁</span><output id="or1">6 Ω</output></label><input id="inR1" type="range" min="2" max="24" step="1" value="6"></div>
+<div class="ctl" id="r2ctl" data-tip="第二个电阻只在串联和并联中使用。"><label><span>电阻 R₂</span><output id="or2">12 Ω</output></label><input id="inR2" type="range" min="2" max="24" step="1" value="12"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">紫色圆点表示电荷流动的相对快慢，不表示真实电子的速度。圆点数量也不是电荷数量。</p>
+</section>

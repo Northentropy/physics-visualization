@@ -1,0 +1,44 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：抛体运动实验台</h2>
+<p class="sub" style="margin-bottom:8px">调节初速度、抛出高度和抛射角，观察轨迹、落点以及水平、竖直分速度。角度为 0° 时是平抛；大于 0° 时是斜向上抛。模拟器忽略空气阻力，按教材规律直接计算，用来应用规律、建立直觉，不是用来验证规律。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把抛射角调为 0°、高度调为 15 m；分别把初速度调为 5 m/s 和 15 m/s，重新开始并记下飞行时间与水平距离。",
+  "keep": "抛射角和高度不变，只改变水平初速度。",
+  "watch": "两次飞行时间是否相同；水平距离怎样随初速度改变；运动过程中蓝色 vx 读数是否保持不变。"
+ },
+ {
+  "task": "把抛射角调为 0°、初速度调为 10 m/s；分别把高度调为 10 m 和 20 m，重新开始并对比。",
+  "keep": "抛射角和初速度不变，只改变抛出高度。",
+  "watch": "高度增大后飞行时间和水平距离怎样变；这能不能说明平抛下落时间由竖直分运动决定。"
+ },
+ {
+  "task": "把抛射角调为 0°、初速度调为 10 m/s、高度调为 15 m；开始后多次暂停，比较刚抛出、中间、快落地时的速度箭头。",
+  "keep": "三个参数不变，只观察同一次飞行中的不同时刻。",
+  "watch": "蓝色 vx 是否不变；绿色 vy 的大小和正负怎样变；紫色合速度为什么越来越接近竖直向下。"
+ },
+ {
+  "task": "保持抛射角 0°、初速度 10 m/s、高度 15 m，完整观察灰色轨迹旁的浅色圆点。",
+  "keep": "参数不变，观察按相等时间间隔标出的位置点。",
+  "watch": "相邻圆点的水平间距是否大致相等；竖直间距是否越来越大；这和两个方向的分运动规律有什么对应关系。"
+ },
+ {
+  "task": "把初速度调为 10 m/s、高度调为 15 m；先让抛射角为 0°，再调为 30°，重新开始并对比整段飞行。",
+  "keep": "初速度大小和高度不变，只改变抛射角。",
+  "watch": "30° 时竖直初速度不再为 0，飞行时间和轨迹形状怎样变；蓝色 vx 与平抛时相比是否变小。"
+ }
+]
+</script>
+<div id="xp-race">
+<svg id="xsvg" viewBox="0 0 680 400" role="img" aria-label="抛体运动交互模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="抛出瞬间的速度大小。改变参数后小球会回到抛出点。"><label><span>初速度 v₀</span><output id="ov0">10 m/s</output></label><input id="inV0" type="range" min="2" max="20" step="0.5" value="10"></div>
+<div class="ctl" data-tip="抛出点到水平地面的高度。改变参数后小球会回到抛出点。"><label><span>高度 h</span><output id="oh">15 m</output></label><input id="inH" type="range" min="5" max="30" step="1" value="15"></div>
+<div class="ctl" data-tip="初速度与水平方向的夹角。0° 是平抛，大于 0° 是斜向上抛。"><label><span>抛射角 θ</span><output id="oa">0°</output></label><input id="inA" type="range" min="0" max="60" step="5" value="0"></div>
+<div class="ctl" data-tip="开始或暂停模拟；重置让小球回到抛出点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnGo" class="on">▶ 开始</button><button id="btnReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">g 取 10 m/s²。灰色虚线是完整理论轨迹；浅色圆点是按相等时间间隔标出的位置；蓝色箭头是水平分速度 vx，绿色箭头是竖直分速度 vy，紫色箭头是合速度 v，三者都从小球中心出发，整次飞行使用同一箭头比例。实验台的 vy 以向上为正，所以下落时 vy 为负；上面导览的平抛公式取竖直向下为正，vy=gt 写的是向下分量大小。落地后小球停在地面，速度分量显示为 0。画面为慢放，x、y 方向使用同一比例尺。</p>
+</div>
+</section>

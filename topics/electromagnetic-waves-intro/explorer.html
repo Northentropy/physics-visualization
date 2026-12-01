@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：电磁波谱与三维方向实验台</h2>
+<p class="sub" style="margin-bottom:8px">“波谱与 c=λf”中拖动波长或频率滑块，二者会按 c=λf 联动；“E、B、传播方向”中改变观察位置和相位，看红色电场、蓝色磁场与绿色传播方向怎样保持两两垂直。计算采用教材写法 c=3×10⁸ m/s。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“波谱与 c=λf”中，把 log₁₀(λ/m) 调到 0.00。",
+  "keep": "先只看波长滑块，不再改其他控件。",
+  "watch": "波长是否为 1 m，频率是否自动变为 3×10⁸ Hz，波段是否落在无线电波。"
+ },
+ {
+  "task": "把 log₁₀(λ/m) 调到 −5.00。",
+  "keep": "只改变波长滑块，观察联动结果。",
+  "watch": "波长是否为 10 μm，频率是否为 3×10¹³ Hz，波段是否为红外线。"
+ },
+ {
+  "task": "把 log₁₀(λ/m) 调到 −6.22。",
+  "keep": "不要改频率滑块，让它自动联动。",
+  "watch": "波长是否约为 603 nm，波段是否落到很窄的可见光区域。"
+ },
+ {
+  "task": "改为拖动 log₁₀(f/Hz) 到 15.00。",
+  "keep": "只拖动频率滑块，不再手动改波长。",
+  "watch": "波长是否自动变为 3×10⁻⁷ m，波段是否为紫外线；体会频率越高波长越短。"
+ },
+ {
+  "task": "切到“E、B、传播方向”，把相位调到 0.00，观察位置依次调到 0.25 和 0.75。",
+  "keep": "相位保持 0.00，只移动观察位置。",
+  "watch": "0.25 时 E、B 是否同时为正方向；0.75 时二者是否同时反向；传播方向是否始终向右。"
+ },
+ {
+  "task": "保持观察位置在 0.25，把相位从 0.00 慢慢调到 1.00。",
+  "keep": "观察位置不动，只改变相位。",
+  "watch": "E 箭头和 B 箭头是否总是一起变长、变短并同时反向；波形是否向右移动。"
+ }
+]
+</script>
+<div class="modebar" id="ewModes"><button data-ewmode="spectrum" class="on" data-tip="拖动波长或频率，按 c=λf 联动，并在对数电磁波谱上定位。">波谱与 c=λf</button><button data-ewmode="wave" data-tip="观察平面电磁波中电场、磁场和传播方向的三维垂直关系。">E、B、传播方向</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电磁波谱与传播方向实验台"><g id="xscene"></g></svg>
+<div class="controls" id="spectrumControls">
+<div class="ctl" data-tip="横轴取波长的常用对数。每增加 1，波长长 10 倍；每减少 1，波长短到原来的十分之一。"><label><span>log₁₀(λ/m)</span><output id="ewOLamE">0.00</output></label><input id="ewLamExp" type="range" min="-12" max="2" step="0.01" value="0"></div>
+<div class="ctl" data-tip="频率滑块与波长滑块按 c=λf 联动。每增加 1，频率高 10 倍。"><label><span>log₁₀(f/Hz)</span><output id="ewOFreqE">8.48</output></label><input id="ewFreqExp" type="range" min="6.48" max="20.48" step="0.01" value="8.48"></div>
+</div>
+<div class="controls" id="waveControls" hidden>
+<div class="ctl" data-tip="观察位置用波长分数表示：0.25 是四分之一波长处，0.75 是四分之三波长处。"><label><span>观察位置 x/λ</span><output id="ewOPos">0.25</output></label><input id="ewPos" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+<div class="ctl" data-tip="相位可理解为时间推进；从 0 到 1 正好经过一个周期。波形向右传播。"><label><span>相位 t/T</span><output id="ewOPhase">0.00</output></label><input id="ewPhase" type="range" min="0" max="1" step="0.01" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">波谱横轴是波长的十进制对数刻度，每个数量级间距相等；向右波长变短、频率变高。波段边界本来会交叠，图中采用教学近似分段。三维方向图中，红色为电场 E，蓝色为磁场 B，绿色为传播方向 v；蓝色斜轴表示垂直于纸面的方向，斜向只是透视画法。</p>
+</section>

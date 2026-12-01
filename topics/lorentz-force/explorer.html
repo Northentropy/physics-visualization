@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：洛伦兹力实验台</h2>
+<p class="sub" style="margin-bottom:8px">改变电荷正负、速度大小与方向、磁场方向与强弱。左图是正视图，右边两个定向投影视图把垂直纸面的分量拆开；橙色是洛伦兹力。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择正电荷，把磁场设为“垂直纸面向内”，速度方向调到 0°（向右），速度大小调到 100 m/s。",
+  "keep": "电荷正负、速度大小和磁场强弱不变，只确认方向设置。",
+  "watch": "橙色力箭头是否向上；用左手定则逐项核对“磁感线进掌心、四指指向正电荷运动方向、拇指即受力方向”。"
+ },
+ {
+  "task": "保持上一任务所有方向不变，只把电荷从正电荷切换为负电荷。",
+  "keep": "速度方向、速度大小、磁场方向和强弱都不变。",
+  "watch": "力箭头是否从向上变成向下；读数中的方向说明是否提醒负电荷要反向判断。"
+ },
+ {
+  "task": "保持负电荷不变，把磁场从“垂直纸面向内”切换为“垂直纸面向外”。",
+  "keep": "电荷正负和速度设置不变，只反转磁场。",
+  "watch": "力方向是否再次反转；两个定向投影视图中的分量符号是否同步改变。"
+ },
+ {
+  "task": "把磁场设为“水平向右”，速度方向分别调到 0°、90°、180°、270°。",
+  "keep": "磁场强弱、速度大小和电荷种类不变，只改变速度方向。",
+  "watch": "0° 和 180° 时是否不受力；90° 与 270° 时力是否分别达到最大并垂直纸面反向。"
+ },
+ {
+  "task": "把速度方向固定在 90°，保持 B 水平向右，先后只增大速度大小、只增大磁感应强度。",
+  "keep": "每次只改变一个量，另一个量保持不变。",
+  "watch": "F 读数是否分别随 v、B 成正比增大；方向是否不因大小改变而改变。"
+ },
+ {
+  "task": "保持 B 水平向右，把速度方向调到 30°、60°、90°，记录三次 F 读数。",
+  "keep": "电荷、速度大小和磁场强弱不变，只改变夹角。",
+  "watch": "F 是否按 sinθ 增大；角度读数与力读数是否互相对应，而不是凭感觉判断。"
+ }
+]
+</script>
+<div class="modebar" id="lfSigns"><button data-lfqsign="1" class="on" data-tip="正电荷：四指直接指向运动方向，拇指即洛伦兹力方向。">正电荷</button><button data-lfqsign="-1" data-tip="负电荷：先按正电荷判断再反向；也可让四指指向运动反方向。">负电荷</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="洛伦兹力实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="电荷量大小。方向正负由上方按钮切换；计算力的大小时取绝对值。"><label><span>电荷量 |q|</span><output id="lfOQ">2.0 μC</output></label><input id="lfQ" type="range" min="0.5" max="5" step="0.1" value="2"></div>
+<div class="ctl" data-tip="速度大小。公式中用的是速率 v，不取正负。"><label><span>速度大小 v</span><output id="lfOV">100 m/s</output></label><input id="lfV" type="range" min="0" max="200" step="5" value="100"></div>
+<div class="ctl" data-tip="速度在正视图纸面内的方向角。0° 向右，90° 向上，180° 向左，270° 向下。"><label><span>速度方向角</span><output id="lfOA">0°</output></label><input id="lfA" type="range" min="0" max="360" step="5" value="0"></div>
+<div class="ctl" data-tip="磁感应强度大小。方向由下方按钮选择。"><label><span>磁感应强度 B</span><output id="lfOB">0.50 T</output></label><input id="lfB" type="range" min="0.1" max="1" step="0.05" value="0.5"></div>
+<div class="ctl" style="grid-column:1/-1" data-tip="选择磁场方向。垂直纸面时用⊙/⊗表示；水平时在纸面内直接画箭头。"><label><span>磁场方向</span></label><div class="modebar" id="lfBDirs" style="margin-top:4px"><button data-lfbdir="out">垂直纸面向外 ⊙</button><button data-lfbdir="in" class="on">垂直纸面向内 ⊗</button><button data-lfbdir="right">水平向右</button><button data-lfbdir="left">水平向左</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">正视图中 ⊙ 表示矢量垂直纸面向外，⊗ 表示垂直纸面向内；青色是磁场 B，紫色是速度 v，橙色是洛伦兹力 F。右侧两个定向投影视图把 x、y、z 分量拆开：z 正方向定义为正视图的垂直纸面向外。公式 F=|q|vBsinθ 只给大小；方向必须先按正电荷用左手定则判断，负电荷再反向。</p>
+</section>

@@ -1,0 +1,45 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：平行板电容器实验台</h2>
+<p class="sub" style="margin-bottom:8px">先在“充放电演示”中看 Q、U、E 和电流怎样随时间变化；再到“决定因素探究”中改变正对面积、板间距离和电介质。最关键：分清保持接电源（U 不变）与断开电源（Q 不变）。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选“充放电演示”，保持面积 80 cm²、距离 2.0 mm、εr=1、电源 8 V。先点“接1充电”，等电流接近 0，再点“接2放电”。",
+  "keep": "S、d、εr 和电源电压不变，只切换充电、放电。",
+  "watch": "充电时 Q、U、E 是否一起增大而电流逐渐减小；放电时电流方向是否反过来，Q、U、E 是否逐渐减到 0。"
+ },
+ {
+  "task": "选“决定因素探究”，确认处于“接电源”。把正对面积从 40 cm² 调到 120 cm²，再调回来。",
+  "keep": "保持接电源，d=2.0 mm、εr=1、电源电压不变，只改变 S。",
+  "watch": "U 是否保持不变；S 增大时 C 和 Q 是否一起增大，S 减小时是否一起减小。"
+ },
+ {
+  "task": "在“决定因素探究”中先接电源，点“断开电源并锁定 Q”，再把板间距离从 2.0 mm 慢慢调到 6.0 mm。",
+  "keep": "断开电源后不再接回，S、εr 不变，只改变 d。",
+  "watch": "Q 是否保持不变；d 增大时 C 是否减小、U 是否增大；若 S 和 εr 不变，E 是否几乎不变。"
+ },
+ {
+  "task": "保持同一组 S、d，先断开电源并锁定 Q，把 εr 从 1 调到 6；再把 εr 调回 1，点“接回电源”，重新把 εr 从 1 调到 6。",
+  "keep": "每次只改变 εr；前一种状态 Q 不变，后一种状态 U 不变。",
+  "watch": "两种情形下 C 都如何变化；断开时 U 如何变，接电源时 Q 如何变。"
+ },
+ {
+  "task": "在“决定因素探究”中点“放掉电荷”，再点“断开电源并锁定 Q”，然后改变 S、d 或 εr。",
+  "keep": "始终不接回电源，每次只改变一个因素。",
+  "watch": "是否出现“Q=0，无法判断”的提醒；理解为什么必须先把电容器充电，静电计实验才能显示电势差变化。"
+ }
+]
+</script>
+<div class="modebar" id="capModes"><button data-capmode="demo" class="on" data-tip="观察电容器充电、放电过程中电荷量、电压、电场和电流的变化。">充放电演示</button><button data-capmode="geometry" data-tip="用控制变量法探究正对面积、板间距离和电介质对电容的影响。">决定因素探究</button></div>
+<svg id="xsvg" viewBox="0 0 680 520" role="img" aria-label="平行板电容器实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="两极板的正对面积。实验台按平行板理想模型计算，画面用极板长度变化示意面积变化。"><label><span>正对面积 S</span><output id="capOS">80 cm²</output></label><input id="capS" type="range" min="20" max="120" step="5" value="80"></div>
+<div class="ctl" data-tip="两极板间的距离。画面横向间距按同一比例随 d 改变。"><label><span>板间距离 d</span><output id="capOd">2.0 mm</output></label><input id="capD" type="range" min="0.8" max="8" step="0.2" value="2"></div>
+<div class="ctl" data-tip="极板间充满同一种电介质时的相对介电常数。1 近似表示空气或真空。"><label><span>相对介电常数 εr</span><output id="capOe">1.0</output></label><input id="capEps" type="range" min="1" max="8" step="0.5" value="1"></div>
+<div class="ctl" data-tip="理想直流电源电压。保持接电源并达到稳定后，电容器两极板间电压等于这个值。"><label><span>电源电压</span><output id="capOU">8 V</output></label><input id="capUs" type="range" min="3" max="12" step="1" value="8"></div>
+<div class="ctl" id="capCtlDemo" data-tip="充放电演示操作。动画按指数规律慢放，便于观察趋势。"><label><span>充放电操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="capCharge" type="button" style="white-space:nowrap">接1充电</button><button id="capDischarge" type="button" style="white-space:nowrap">接2放电</button><button id="capHold" type="button" style="white-space:nowrap">断开保持</button><button id="capEmpty" type="button" style="white-space:nowrap">放掉电荷</button></div></div>
+<div class="ctl" id="capCtlGeo" data-tip="决定因素探究操作。接电源表示每次改变后已经达到稳定；断开后锁定当前电荷量。"><label><span>探究状态</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="capConnect" type="button" style="white-space:nowrap">接回电源</button><button id="capIsolate" type="button" style="white-space:nowrap">断开电源并锁定Q</button><button id="capZero" type="button" style="white-space:nowrap">放掉电荷</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">红色极板带正电、蓝色极板带负电；正负符号成对显示，深浅表示净电荷多少。青色箭头是板间电场方向。实验台按 C=εrS/(4πkd)、Q=CU、E=U/d 计算；充放电时间曲线为便于观察而慢放，电流条表示相对大小。决定因素探究中的“接电源”和“断开电源”都显示稳定状态，不模拟开关瞬间的暂态电流。</p>
+</section>

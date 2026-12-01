@@ -1,0 +1,59 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：重力势能实验台</h2>
+<p class="sub" style="margin-bottom:8px">三个玩法：调质量、高度和参考平面看 Ep=mgh；沿不同路径走一遍，看重力做功为什么相同；再定性探索弹性势能。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“势能与参考平面”中，把质量调为 1.0 kg、参考平面调为 0 m；物体高度先从 3.0 m 调到 5.0 m，再调回 3.0 m。",
+  "keep": "质量和参考平面不变，只改变物体高度。",
+  "watch": "重力势能读数怎样随高度增加而增加；绿色高度箭头和右侧势能柱怎样同步变化。"
+ },
+ {
+  "task": "保持质量 1.0 kg、物体高度 3.0 m 不变，把参考平面从 0 m 依次调到 2.0 m、4.0 m。",
+  "keep": "物体真实位置不变，只改变零势能参考平面。",
+  "watch": "Ep 读数如何先变小再变成负值；画面底部说明怎样解释“比参考平面处势能小”。"
+ },
+ {
+  "task": "切到“路径与重力做功”，设质量 1.0 kg、初高度 4.0 m、末高度 1.0 m；依次选择“竖折”“斜直”“弯曲”三条路径。",
+  "keep": "质量、初高度和末高度不变，只改变路径形状。",
+  "watch": "右侧面板列出的三条路径全程重力功是否都等于 30 J；路径长短是否改变这个结果。"
+ },
+ {
+  "task": "选择“竖折”路径，把“运动进度”从 0% 慢慢拖到 100%；重点留意当前高度刚降到 1.0 m 后，继续水平移动的一段。",
+  "keep": "质量 1.0 kg、初高度 4.0 m、末高度 1.0 m 不变，只改变运动进度。",
+  "watch": "水平段移动时当前高度和已做功是否都保持不变；到达终点时已做功是否等于全程 30 J。"
+ },
+ {
+  "task": "切到“弹性势能”，劲度系数保持 200 N/m，把压缩量依次调为 0、2、6 cm；再把压缩量固定为 6 cm，调大劲度系数。",
+  "keep": "每次只改变一个量：先只改压缩量，再只改劲度系数。",
+  "watch": "弹簧形变和定性储能等级怎样变化；同样压缩量下，更硬的弹簧为什么储能更多。"
+ }
+]
+</script>
+<div class="modebar" id="xgpeModes"><button data-xgpemode="energy" class="on" data-tip="探索 Ep=mgh，以及参考平面和正负号。">势能与参考平面</button><button data-xgpemode="path" data-tip="比较不同路径上的重力做功。">路径与重力做功</button><button data-xgpemode="elastic" data-tip="定性探索弹性形变与弹性势能。">弹性势能</button></div>
+<svg id="xsvg" viewBox="0 0 680 410" role="img" aria-label="重力势能实验动画"><g id="xscene"></g></svg>
+<div id="xgpe-energy">
+<div class="controls">
+<div class="ctl" data-tip="物体质量。质量越大，同样高度下重力势能越大。"><label><span>质量 m</span><output id="xgpeOM">1.0 kg</output></label><input id="xgpeM" type="range" min="0.5" max="5" step="0.1" value="1"></div>
+<div class="ctl" data-tip="物体相对地面的高度。这里只是位置坐标，还必须再选参考平面才能算势能。"><label><span>物体高度 h</span><output id="xgpeOH">3.0 m</output></label><input id="xgpeH" type="range" min="0" max="5" step="0.1" value="3"></div>
+<div class="ctl" data-tip="零势能参考平面相对地面的高度。可以高于物体，让重力势能变成负值。"><label><span>参考平面 h₀</span><output id="xgpeOR">0 m</output></label><input id="xgpeR" type="range" min="0" max="5" step="0.1" value="0"></div>
+</div>
+</div>
+<div id="xgpe-path" hidden>
+<div class="controls">
+<div class="ctl" data-tip="物体质量。路径不同时，质量保持相同才能公平比较。"><label><span>质量 m</span><output id="xgpeOPM">1.0 kg</output></label><input id="xgpePM" type="range" min="0.5" max="5" step="0.1" value="1"></div>
+<div class="ctl" data-tip="起点相对地面的高度。"><label><span>初高度 h₁</span><output id="xgpeOH1">4.0 m</output></label><input id="xgpeH1" type="range" min="1" max="5" step="0.1" value="4"></div>
+<div class="ctl" data-tip="终点相对地面的高度。可以低于、等于或高于初高度。"><label><span>末高度 h₂</span><output id="xgpeOH2">1.0 m</output></label><input id="xgpeH2" type="range" min="0" max="3" step="0.1" value="1"></div>
+<div class="ctl" data-tip="选择运动路径。三条路径的起点高度和终点高度相同。"><label><span>路径</span></label><div class="modebar" id="xgpePathPick" style="margin-top:4px"><button data-path="vertical" class="on">竖折</button><button data-path="straight">斜直</button><button data-path="curve">弯曲</button></div></div>
+<div class="ctl" data-tip="拖动它让物体沿所选路径移动。读数中的“已做功”只随高度下降量增加，不随水平移动增加。"><label><span>运动进度</span><output id="xgpeOP">0%</output></label><input id="xgpeProg" type="range" min="0" max="100" step="1" value="0"></div>
+</div>
+</div>
+<div id="xgpe-elastic" hidden>
+<div class="controls">
+<div class="ctl" data-tip="弹簧被压缩的长度。这里只做定性比较，不使用弹性势能公式。"><label><span>压缩量 x</span><output id="xgpeOX">2.0 cm</output></label><input id="xgpeX" type="range" min="0" max="8" step="0.1" value="2"></div>
+<div class="ctl" data-tip="劲度系数表示弹簧的软硬。数值越大，弹簧越硬。"><label><span>劲度系数 k</span><output id="xgpeOK">200 N/m</output></label><input id="xgpeK" type="range" min="50" max="400" step="10" value="200"></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">计算默认取 g=10 N/kg。红色箭头表示重力，绿色箭头表示高度差或位移；路径实验只计算重力本身所做的功，不包含摩擦力、支持力等其他力的功。弹性势能部分按教材只作定性比较，不引入公式。</p>
+</section>

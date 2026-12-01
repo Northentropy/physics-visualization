@@ -1,0 +1,59 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：电场实验台</h2>
+<p class="sub" style="margin-bottom:8px">三个玩法：移动试探电荷看各点场强；叠加两个点电荷的场；观察电场线分布，并比较电场线与带电粒子的真实轨迹。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“单电荷探测”中，把场源电荷调为 +4.0 μC、试探电荷调为 +5 nC。用滑杆或直接在图中移动试探点，让距离 r 从约 3 m 变为约 1.5 m。",
+  "keep": "场源电荷和试探电荷的正负、大小不变，只改变位置。",
+  "watch": "距离减半时 E 的读数是否约变为原来的 4 倍；青色场强箭头和橙色受力箭头是否始终同向。"
+ },
+ {
+  "task": "保持试探电荷位置不变，把场源电荷从 +4.0 μC 改为 -4.0 μC；再把试探电荷从 +5 nC 改为 -5 nC。",
+  "keep": "位置和电荷量大小不变，每次只改变一个正负号。",
+  "watch": "场源变负时 E 的方向怎样翻转；E 不变时，负试探电荷的 F 为什么与 E 反向。"
+ },
+ {
+  "task": "切到“双电荷叠加”，设 Q1 为 +4.0 μC、Q2 为 +4.0 μC，把试探点移到两电荷正中间；再把 Q2 改为 -4.0 μC。",
+  "keep": "两个电荷位置和试探点位置不变，只改变 Q2 的正负。",
+  "watch": "同号时中间合场强是否接近 0；异号时两个分场强为何不再抵消，绿色合场强箭头怎样变化。"
+ },
+ {
+  "task": "切到“电场线与轨迹”，依次选择“异种电荷”“同种正电荷”“匀强电场”三种分布。",
+  "keep": "只切换场源分布，不拖动释放进度。",
+  "watch": "电场线从哪里出发、到哪里终止；哪里线密、哪里线疏；匀强电场的线是否平行且等间隔。"
+ },
+ {
+  "task": "选择“异种电荷”，把释放进度从 0 慢慢拖到 100%，比较青色电场线和橙色运动轨迹。",
+  "keep": "场源分布和释放起点不变，只改变释放进度。",
+  "watch": "粒子速度箭头是否逐渐偏离电场线切线；加速度箭头是否仍沿当地场强方向。"
+ }
+]
+</script>
+<div class="modebar" id="efModes"><button data-efmode="probe" class="on" data-tip="一个点电荷激发电场，移动试探电荷看 E 和 F。">单电荷探测</button><button data-efmode="superpose" data-tip="两个点电荷同时存在，观察分场强与合场强。">双电荷叠加</button><button data-efmode="lines" data-tip="观察不同电荷分布的电场线，并比较轨迹。">电场线与轨迹</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电场实验台"><g id="xscene"></g></svg>
+<div id="ef-probe">
+<div class="controls">
+<div class="ctl" data-tip="场源电荷 Q。正电荷的场强沿半径向外，负电荷沿半径向内。"><label><span>场源电荷 Q</span><output id="efOQ">+4.0 μC</output></label><input id="efQ" type="range" min="-8" max="8" step="0.5" value="4"></div>
+<div class="ctl" data-tip="试探电荷 q。它只用于探测，理想情况下不改变原电场。"><label><span>试探电荷 q</span><output id="efOq">+5 nC</output></label><input id="efq" type="range" min="-10" max="10" step="1" value="5"></div>
+<div class="ctl" data-tip="试探点横向位置。也可以直接在图中拖动紫色试探电荷。"><label><span>试探点 x</span><output id="efOX">+1.5 m</output></label><input id="efX" type="range" min="-4" max="4" step="0.1" value="1.5"></div>
+<div class="ctl" data-tip="试探点纵向位置。向上为正。"><label><span>试探点 y</span><output id="efOY">+1.0 m</output></label><input id="efY" type="range" min="-3" max="3" step="0.1" value="1"></div>
+</div>
+</div>
+<div id="ef-superpose" hidden>
+<div class="controls">
+<div class="ctl" data-tip="左侧点电荷 Q1，固定在 x=-1.7 m。"><label><span>Q1（左）</span><output id="efOQ1">+4.0 μC</output></label><input id="efQ1" type="range" min="-6" max="6" step="0.5" value="4"></div>
+<div class="ctl" data-tip="右侧点电荷 Q2，固定在 x=+1.7 m。"><label><span>Q2（右）</span><output id="efOQ2">-4.0 μC</output></label><input id="efQ2" type="range" min="-6" max="6" step="0.5" value="-4"></div>
+<div class="ctl" data-tip="叠加实验的试探点横向位置。也可以直接在图中拖动紫色点。"><label><span>试探点 x</span><output id="efOSX">0 m</output></label><input id="efSX" type="range" min="-4" max="4" step="0.1" value="0"></div>
+<div class="ctl" data-tip="叠加实验的试探点纵向位置。向上为正。"><label><span>试探点 y</span><output id="efOSY">+1.2 m</output></label><input id="efSY" type="range" min="-3" max="3" step="0.1" value="1.2"></div>
+</div>
+</div>
+<div id="ef-lines" hidden>
+<div class="controls">
+<div class="ctl" style="grid-column:1/-1" data-tip="选择要观察的电荷分布。"><label><span>电荷分布</span></label><div class="modebar" id="efLinePick" style="margin-top:4px"><button data-linecfg="dipole" class="on">异种电荷</button><button data-linecfg="same">同种正电荷</button><button data-linecfg="negative">负点电荷</button><button data-linecfg="uniform">匀强电场</button></div></div>
+<div class="ctl" data-tip="只在异种电荷分布中演示。拖动它，观察正试探粒子从静止释放后的理想化轨迹。"><label><span>释放进度</span><output id="efORelease">0%</output></label><input id="efRelease" type="range" min="0" max="100" step="1" value="0"></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">青色箭头表示电场强度 E，橙色箭头表示试探电荷受力 F；单电荷探测中，同向的 E、F 箭头为便于辨认而平行错开，错开不表示方向不同。叠加实验中红色、蓝色分别表示两个场源单独产生的分场强，绿色表示合场强。坐标单位是米。电场线是假想线；轨迹演示中粒子只受静电力，忽略重力、阻力和相对论效应。</p>
+</section>

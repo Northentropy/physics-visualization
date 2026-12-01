@@ -1,0 +1,60 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：动量实验台</h2>
+<p class="sub" style="margin-bottom:8px">先选“两球碰撞”或“钢球撞墙”。碰撞模式中可调两球质量与一维速度，观察碰撞前后各自动量、总动量和动能；撞墙模式复现教材例题并计算 Δp。页面统一取向右为正。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“两球碰撞”中点“教材第1次”，再点“重放碰撞”。",
+  "keep": "保持“碰后粘在一起”模型不变，不改任何滑块。",
+  "watch": "碰前总 mv 与碰后总 mv 是否接近；动能总和是否明显变小。"
+ },
+ {
+  "task": "分别点“教材第2次”和“教材第3次”，每次都重放碰撞。",
+  "keep": "仍然使用“碰后粘在一起”，只改变质量与速度的教材预设。",
+  "watch": "两组中碰后总 mv 是否都在碰前值的 96% 以上；速度之和是否仍看起来稳定。"
+ },
+ {
+  "task": "把 m₁调为0.600 kg、m₂调为0.400 kg、v₁调为+0.600 m/s、v₂调为−0.300 m/s，重放碰撞。",
+  "keep": "保持“碰后粘在一起”，只改变这四个滑块。",
+  "watch": "p₂ 是否为负；总动量是否用带正负号的代数和，而不是把两个大小直接相加。"
+ },
+ {
+  "task": "切换到“碰后分开（弹性模型）”，设 m₁=m₂=0.500 kg、v₁=+0.800 m/s、v₂=0，重放碰撞。",
+  "keep": "只使用这个等质量、一个静止的设置。",
+  "watch": "两球速度是否像交换了一样；比较碰撞前后两球各自的 mv 和总 mv。"
+ },
+ {
+  "task": "切换到“钢球撞墙”，质量设0.100 kg，撞墙前速率6.0 m/s，弹回速率6.0 m/s，方向选向右撞墙。",
+  "keep": "保持取向右为正，只使用教材例题这组数值。",
+  "watch": "p 是否为+0.600 kg·m/s、p′是否为−0.600 kg·m/s、Δp是否为−1.20 kg·m/s。"
+ },
+ {
+  "task": "保持钢球质量和撞墙前速率不变，把弹回速率调为3.0 m/s。",
+  "keep": "仍向右撞墙、取向右为正，只改变弹回速率。",
+  "watch": "Δp 是否变成−0.900 kg·m/s；负号表示的方向是否仍是水平向左。"
+ }
+]
+</script>
+<div class="modebar" id="moModes"><button data-momode="collision" class="on" data-tip="调两个小球的质量和速度，比较碰撞前后的动量。">两球碰撞</button><button data-momode="wall" data-tip="复现教材钢球撞墙例题，计算单个物体的动量变化量。">钢球撞墙</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="动量实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl mo-collision" data-tip="小球 1 的质量。精确到 0.001 kg，可输入教材数据。"><label><span>m₁ 质量</span><output id="moOm1">0.519 kg</output></label><input id="moM1" type="range" min="0.2" max="1" step="0.001" value="0.519"></div>
+<div class="ctl mo-collision" data-tip="小球 2 的质量。精确到 0.001 kg，可输入教材数据。"><label><span>m₂ 质量</span><output id="moOm2">0.519 kg</output></label><input id="moM2" type="range" min="0.2" max="1" step="0.001" value="0.519"></div>
+<div class="ctl mo-collision" data-tip="碰撞前小球 1 的有正负号速度；向右为正，向左为负。"><label><span>v₁ 初速度</span><output id="moOv1">+0.628 m/s</output></label><input id="moV1" type="range" min="-1" max="1" step="0.001" value="0.628"></div>
+<div class="ctl mo-collision" data-tip="碰撞前小球 2 的有正负号速度；向右为正，向左为负。"><label><span>v₂ 初速度</span><output id="moOv2">0 m/s</output></label><input id="moV2" type="range" min="-1" max="1" step="0.001" value="0"></div>
+<div class="ctl mo-collision" data-tip="选择碰撞后的简化模型。粘在一起对应教材滑轨实验；分开使用一维完全弹性碰撞公式。"><label><span>碰撞模型</span></label><div class="modebar" id="moModels" style="margin-top:4px;flex-wrap:wrap"><button data-momodel="sticky" class="on">碰后粘在一起</button><button data-momodel="elastic">碰后分开（弹性模型）</button></div></div>
+<div class="ctl mo-collision" data-tip="载入教材三次滑轨实验的数据，或重放当前碰撞。"><label><span>实验操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="moPreset1" type="button">教材第1次</button><button id="moPreset2" type="button">教材第2次</button><button id="moPreset3" type="button">教材第3次</button><button id="moReplay" type="button">重放碰撞</button></div></div>
+<div class="ctl mo-wall hidden" data-tip="钢球质量。教材例题使用 0.1 kg。"><label><span>钢球质量</span><output id="moOwm">0.100 kg</output></label><input id="moWM" type="range" min="0.1" max="1" step="0.001" value="0.1"></div>
+<div class="ctl mo-wall hidden" data-tip="撞墙前速率，只填大小；正负号由运动方向决定。调低它时，弹回速率会一起受到限制。"><label><span>撞墙前速率</span><output id="moOwin">6.0 m/s</output></label><input id="moWin" type="range" min="0" max="8" step="0.1" value="6"></div>
+<div class="ctl mo-wall hidden" data-tip="弹回速率，只填大小；方向与撞墙前相反。被动墙壁不能让球无端获得能量，因此本实验台把它限制为不超过撞墙前速率。"><label><span>弹回速率</span><output id="moOwout">6.0 m/s</output></label><input id="moWout" type="range" min="0" max="8" step="0.1" value="6"></div>
+<div class="ctl mo-wall hidden" data-tip="选择钢球撞向右侧墙还是左侧墙。正方向始终取向右。"><label><span>撞墙方向</span></label><div class="modebar" id="moWDirs" style="margin-top:4px"><button data-mowdir="1" class="on">向右撞墙</button><button data-mowdir="-1">向左撞墙</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">碰撞动画被放慢，速度箭头长度只在同一次演示内按速度大小成比例；画面宽度有限，空间比例会随参数微调；每轮末位会短暂停留，便于看清碰后状态。两个小球画成同样大小，只作为一维运动物体的质点化代表；教材预设借用滑轨小车实验的质量与速度数据。小球表面刚好接触时才会改变速度，不穿模；若两个初速度相同，两球不会相撞。实验读数是模型计算值，用来练习比较碰撞前后的动量，不是在宣称已经完成真实实验验证。“碰后分开”采用一维完全弹性碰撞公式；“碰后粘在一起”按教材实验的共同速度情境演示。钢球撞墙不模拟形变和受力细节；被动墙壁不能给球额外能量，所以弹回速率被限制为不超过撞墙前速率。若撞墙前速率为 0，就不会发生碰撞，碰后速度、碰后动量和 Δp 也不适用。</p>
+</section>

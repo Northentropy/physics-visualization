@@ -1,0 +1,60 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：能量量子化实验台</h2>
+<p class="sub" style="margin-bottom:8px">上方切换三个探究。黑体辐射图的纵轴是对数刻度，并把经典曲线与实验曲线按长波极限对齐，只比较形状；光子与能级部分用准确公式计算数值。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“黑体辐射曲线”中，把温度从 3000 K 慢慢调到 8000 K。",
+  "keep": "保持“显示经典理论曲线”开启，只改变温度。",
+  "watch": "绿色峰值线是否向较短波长（图的左侧）移动；峰值波长读数是否约从 0.966 μm 变到 0.362 μm。"
+ },
+ {
+  "task": "把温度固定在 5000 K，开关一次“显示经典理论曲线”。",
+  "keep": "温度保持不变，只切换经典曲线显示。",
+  "watch": "紫色经典虚线在短波端是否不断上冲出图，而橙色实验曲线是否先出现峰值再下降。"
+ },
+ {
+  "task": "切到“光子能量 hν”，把频率指数从 13.50 调到 15.50。",
+  "keep": "光子个数保持 1 个，只改变频率。",
+  "watch": "一个光子的能量是否从约 2.10×10⁻²⁰ J 增大到约 2.10×10⁻¹⁸ J，波形是否变密。"
+ },
+ {
+  "task": "把频率指数调回 14.70，再把光子个数从 1 调到 10。",
+  "keep": "频率保持不变，只改变光子个数。",
+  "watch": "单个光子能量是否不变，而总能量是否变成单个光子能量的整数倍。"
+ },
+ {
+  "task": "切到“原子能级跃迁”，依次选择 2↔1、3↔2、4↔3，方向都选“放出光子”。",
+  "keep": "每次只改变跃迁能级，方向保持不变。",
+  "watch": "放出光子的能量是否分别约为 10.2 eV、1.89 eV、0.661 eV；跃迁箭头是否都向下。"
+ },
+ {
+  "task": "保持 3↔2 不变，把方向从“放出光子”改成“吸收光子”。",
+  "keep": "跃迁能级不变，只改变方向。",
+  "watch": "所需光子能量是否仍是 1.89 eV，但跃迁箭头改为向上。"
+ }
+]
+</script>
+<div class="modebar" id="qzModes"><button data-qzmode="blackbody" class="on" data-tip="改变黑体温度，观察辐射曲线、峰值波长和经典理论曲线。">黑体辐射曲线</button><button data-qzmode="photon" data-tip="改变频率和光子个数，计算单个光子能量 hν 与总能量。">光子能量 hν</button><button data-qzmode="levels" data-tip="选择氢原子能级跃迁，观察吸收或放出光子的能量。">原子能级跃迁</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="能量量子化实验台"><g id="xscene"></g></svg>
+<div class="controls" id="qzBlackControls">
+<div class="ctl" data-tip="黑体温度。温度升高时，峰值波长向短波方向移动。"><label><span>黑体温度 T</span><output id="qzOT">5000 K</output></label><input id="qzT" type="range" min="3000" max="8000" step="100" value="5000"></div>
+<div class="ctl" data-tip="紫色虚线为经典电磁理论结果。它在足够长波极限趋近实验，在短波紫外端发散；本图只比较形状。"><label><span>经典理论曲线</span><output id="qzOC">显示</output></label><label style="justify-content:flex-start;gap:8px;color:var(--text)"><input id="qzClassical" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--accent)">显示经典理论曲线</label></div>
+</div>
+<div class="controls" id="qzPhotonControls" hidden>
+<div class="ctl" data-tip="滑块显示的是频率 ν 的以 10 为底指数。例如 14.70 表示 ν=10^14.70 Hz。用指数滑块才能覆盖红外到紫外的很大频率范围。"><label><span>频率指数 log₁₀(ν/Hz)</span><output id="qzOLog">14.70</output></label><input id="qzLogNu" type="range" min="13" max="15.5" step="0.01" value="14.7"></div>
+<div class="ctl" data-tip="光子个数只能取整数。总能量等于单个光子能量乘光子个数。"><label><span>光子个数 n</span><output id="qzON">1 个</output></label><input id="qzN" type="range" min="1" max="10" step="1" value="1"></div>
+</div>
+<div class="controls" id="qzLevelControls" hidden>
+<div class="ctl" data-tip="选择氢原子的两个能级。氢原子能级按 En=-13.6/n² eV 计算，是教材之外的定量例子。"><label><span>跃迁能级</span><output id="qzOPair">3↔2</output></label><select id="qzPair" style="width:100%"><option value="2-1">2↔1</option><option value="3-1">3↔1</option><option value="3-2" selected>3↔2</option><option value="4-1">4↔1</option><option value="4-2">4↔2</option><option value="4-3">4↔3</option></select></div>
+<div class="ctl" data-tip="高能级向低能级跃迁放出光子；低能级向高能级跃迁需要吸收同样能量的光子。"><label><span>跃迁方向</span><output id="qzODir">放出光子</output></label><select id="qzDirection" style="width:100%"><option value="emission" selected>放出光子</option><option value="absorption">吸收光子</option></select></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">黑体辐射图横轴是波长，向右为长波；纵轴为对数刻度。温度升高时峰值一定向左（短波方向）移动。光子部分区分“单个光子能量 hν”和“n 个光子的总能量”。氢原子能级仅作为定量探究例子：En=-13.6/n² eV，跃迁光子能量等于两个能级之差。</p>
+</section>

@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">先看两个滑冰者互推，再挑战“作用力与反作用力”和“平衡力”的辨析。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把推力调为 120 N，左、右质量都调为 60 kg，点“推一下”。",
+  "keep": "两人质量相同，只观察一次互推过程。",
+  "watch": "互推中两个力箭头是否一样长、受力读数是否大小相等正负相反；两人速度大小是否相同，质心虚线是否不动。"
+ },
+ {
+  "task": "保持推力 120 N、左者质量 60 kg 不变；先后把右者质量调为 40 kg 和 90 kg，各点一次“推一下”。",
+  "keep": "推力和左者质量不变，只改变右者质量。",
+  "watch": "两次互推中双方受力大小是否仍相等；右者质量变大后，右者末速度怎样变，左者速度是否受右者质量影响。"
+ },
+ {
+  "task": "保持两人质量为 60 kg 和 50 kg 不变；先后把推力调为 80 N 和 200 N，各点一次“推一下”。",
+  "keep": "两人质量不变，只改变推力大小。",
+  "watch": "推力变大时，左右受力读数是否仍只差正负号；双方速度是否都变大，总动量读数是否仍为零。"
+ },
+ {
+  "task": "任选一组参数点“推一下”，等两人分开后继续观察滑行阶段。",
+  "keep": "互推结束后不再改变任何滑杆。",
+  "watch": "分开后受力读数是否变为 0；两人是否继续滑行而不是立即停下，总动量是否保持为零。"
+ },
+ {
+  "task": "切到“辨析挑战”，完成 4 个情景；每次先点选两个力，再判断关系，答错后重读反馈中的受力物体。",
+  "keep": "判断标准不变：作用力与反作用力看是否作用在两个不同物体上，平衡力看是否作用在同一物体上。",
+  "watch": "哪些大小相等、方向相反的力其实并不是作用力与反作用力；成绩卡能否达到 4/4。"
+ }
+]
+</script>
+
+<div class="modebar" id="modes"><button data-mode="push" class="on" data-tip="观察互推时两个力始终等大反向，而双方运动效果可以不同。">滑冰者互推</button><button data-mode="quiz" data-tip="点选两个力，再判断它们的关系。">辨析挑战</button></div>
+<div id="xp-push">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="两个滑冰者互推动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="互推过程中每个人受到的水平力大小。为了便于观察，假设 0.8 秒内推力恒定。"><label><span>推力大小 F</span><output id="oforce">120 N</output></label><input id="inForce" type="range" min="40" max="220" step="10" value="120"></div>
+<div class="ctl" data-tip="左边滑冰者的质量。质量越大，同样的力产生的加速度越小。"><label><span>左者质量 m₁</span><output id="om1">60 kg</output></label><input id="inM1" type="range" min="40" max="90" step="5" value="60"></div>
+<div class="ctl" data-tip="右边滑冰者的质量。两人受力一样大，但质量不同时速度不同。"><label><span>右者质量 m₂</span><output id="om2">50 kg</output></label><input id="inM2" type="range" min="40" max="90" step="5" value="50"></div>
+<div class="ctl" data-tip="开始后先在 0.8 秒内互推，随后不再接触，在光滑冰面上滑行。"><label><span>演示</span></label><div class="modebar" style="margin-top:4px"><button id="btnPush" data-tip="从静止开始互推一次。">推一下</button><button id="btnReset" data-tip="回到初始位置。">重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">简化：冰面光滑，忽略空气阻力；竖直方向的支持力和重力不画出。推力只在 0.8 秒内恒定，箭头长度表示力的大小比例。滑到画面边缘时只是暂停演示，不表示受力停下。</p>
+</div>
+<div id="xp-quiz" hidden>
+<div id="pairquiz"></div>
+<div class="readout" id="quizscore"></div>
+<p class="note">判断方法：先找每个力的受力物体。作用力与反作用力一定作用在两个不同物体上；平衡力作用在同一物体上。</p>
+</div>
+</section>

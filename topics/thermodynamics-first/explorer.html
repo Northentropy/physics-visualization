@@ -1,0 +1,39 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #tfBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#tfCmp,#tfPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#tfCmp h3,#tfPanel h3{margin:0 0 6px;font-size:17px}
+#tfBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#tfBtns button.on{outline:2px solid var(--accent,#2563eb);font-weight:700}
+#tfPiston{cursor:ns-resize;touch-action:none}
+.tfRec{display:block;margin:4px 0;padding:5px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--border-strong);font-size:13px}
+</style>
+<h2 style="margin-top:0">试一试：加热、压缩、放热，凑出 ΔU＝Q＋W</h2>
+<p class="sub" style="margin-bottom:8px">汽缸里封着一定质量的理想气体。绝热模式下拖动活塞（或用体积滑块）只改变体积、Q 恒为 0；换热模式下气体与恒温热源交换热量，温度逐渐向热源温度靠近。三个读数 Q（橙）、W（蓝）、ΔU（红）实时累加，底部验证行始终满足 ΔU＝Q＋W。点“记录一组”可以把不同路径走到的结果放在一起对比。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {"task":"保持绝热模式，把活塞从 V=200 mL 压到 100 mL（拖活塞或拖体积滑块），压到位后停住看读数。","keep":"只动体积，不切换模式；观察过程中 Q 应始终是 0。","watch":"净功 W 是否为正（外界对系统做功）、内能 ΔU 是否为正、温度是否升高；验证行里 Q+W 与 ΔU 是否相等。"},
+ {"task":"先点“重置”，再切换到“与热源换热”，把热源温度调到 200 ℃，等温度读数连续几秒几乎不变。","keep":"重置后体积保持 200 mL 不动，只调热源温度；重置会把 Q、W、ΔU 清零。","watch":"Q 是否变为正（系统吸热）、W 是否仍是 0；ΔU 是否约等于 Q——这就是单纯传热 ΔU=Q。"},
+ {"task":"体积仍保持 200 mL，把热源温度降到 -20 ℃，等温度稳定。","keep":"不动体积，只看热流方向和三个读数。","watch":"Q 是否变为负（系统放热）、温度和 ΔU 是否下降；体会“放热也能让内能减少”。"},
+ {"task":"点“压缩但放热”预设（热源 -30 ℃、体积 140 mL），等温度读数稳定后仔细看三个读数。","keep":"预设会同时改模式、热源和体积；等几秒让温度趋于稳定再下结论。","watch":"W 应为正（压缩对系统做功）、Q 应为负（向冷热源放热）；ΔU 是两者的代数和，可能为正也可能为负——看 Q+W 的结果，而不是只看某一项。"},
+ {"task":"先点“重置”，走纯加热路径到 T≈400 K 左右时点“记录一组”；再点“重置”，走绝热压缩路径到相近温度再记录一次，对比区看两条记录。","keep":"两次记录要分别对应两条不同路径；记录的是这一刻的 Q、W、ΔU、T、V。","watch":"两次到达的温度相近时，ΔU 是否几乎相同（殊途同归）；但 Q、W 的分配完全不同——状态量只看结果，过程量看路径。"}
+]
+</script>
+<div class="modebar" id="tfModes"><button data-tfmode="adiabatic" class="on" data-tip="绝热过程：气体与外界不交换热量，Q 恒为 0，内能变化全部来自做功。">绝热（不换热）</button><button data-tfmode="heat" data-tip="气体与恒温热源交换热量：热源比气体热时吸热（Q>0），比气体冷时放热（Q<0）。">与热源换热</button></div>
+<div id="tfBtns"><button id="tfRecord" data-tip="把当前的温度、体积、Q、W、ΔU 存为一条记录（最多 6 条），之后可在对比区比较不同路径的结果。">记录一组</button><button id="tfClear" data-tip="只清除记录，不改实验台状态。">清除记录</button><button id="tfReset" data-tip="把实验台恢复到初态：T=300 K、V=200 mL、Q=W=ΔU=0，切回绝热模式。">重置</button><button data-tfpreset="heatup" data-tip="预设：换热模式、体积 200 mL、热源 200 ℃——纯加热升温。">纯加热升温</button><button data-tfpreset="compress-cool" data-tip="预设：换热模式、热源 -30 ℃、体积 140 mL——压缩的同时放热，看 ΔU 由谁决定。">压缩但放热</button><button data-tfpreset="expand-heat" data-tip="预设：换热模式、热源 220 ℃、体积 280 mL——膨胀的同时吸热。">膨胀吸热</button><button data-tfpreset="adiabatic-half" data-tip="预设：绝热模式、体积 140 mL——只压缩不换热，Q=0。">绝热压缩</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="热力学第一定律实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="tfVBox" data-tip="体积 V：改变体积就是外界对气体做功（压缩 W>0、膨胀 W<0）。"><label><span>体积 V</span><output id="tfOV">200 mL</output></label><input id="tfV" type="range" min="100" max="300" step="1" value="200" aria-label="体积"></div>
+<div class="ctl hidden" id="tfTsBox" data-tip="热源温度 t_s：气体温度会逐渐向它靠近，热量总是从高温处传向低温处。"><label><span>热源温度 t_s</span><output id="tfOTs">20 ℃</output></label><input id="tfTs" type="range" min="-50" max="250" step="1" value="20" aria-label="热源温度"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="tfCmp" aria-live="polite"></div>
+<div id="tfPanel" aria-live="polite"></div>
+<p class="note">教学模型：气体视为一定质量的理想气体，内能与热力学温度成正比（U∝T），初态 T₀＝300 K、V₀＝200 mL、p₀＝1×10⁵ Pa。压强按 pV/T＝常量计算，做功按 W＝−∫p dV 的离散近似累加，传热时温度按指数规律向热源温度靠近（约 3 秒时间常数，只表示“逐渐靠近”的定性过程）。Q、W、ΔU 严格满足 ΔU＝Q＋W，单位为焦耳（J），是该教学模型的数值，不是真实气缸的实测数据。符号约定：Q 以系统吸热为正、W 以外界对系统做功为正、ΔU 以内能增加为正——和导览一致。热源温度用摄氏输入，内部换算开尔文温度；一切比例计算都用热力学温度。分子数量、颜色和运动箭头均为示意。</p>
+</section>

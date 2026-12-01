@@ -1,0 +1,45 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：合力方向怎样改变轨迹</h2>
+<p class="sub" style="margin-bottom:8px">这是一台按匀加速运动直接计算的模拟器：物体在光滑水平面上以初速度 v₀ 向右出发，重力与支持力抵消，你调节的恒定外力就是合力。重点观察：合力与速度在同一直线上时轨迹是直线；不在同一直线上时轨迹弯曲，并弯向受力一侧。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把初速度调为 4 m/s、质量调为 1 kg、初始夹角调为 0°；先在合力为 0 N 时开始一次，重置后只把合力调为 4 N 再开始一次。",
+  "keep": "初速度、质量、初始夹角不变，只改变合力大小。",
+  "watch": "两次的运动形状读数是否都是直线运动；合力从 0 变为 4 N 后，加速度、当前速度大小怎样变化。"
+ },
+ {
+  "task": "把初速度调为 4 m/s、合力调为 4 N、质量调为 1 kg；分别把初始夹角调为 0°、65°、180°，每换一次都重新开始。",
+  "keep": "初速度、合力大小、质量不变，只改变合力相对初速度的方向。",
+  "watch": "什么时候是直线运动，什么时候变成曲线运动；曲线轨迹向下还是向上弯，是否弯向红色合力箭头所指的一侧。"
+ },
+ {
+  "task": "把合力调为 4 N、初始夹角调为 65°、质量调为 1 kg；分别把初速度调为 2 m/s 和 8 m/s，重新开始，并都在时间读数接近 2 s 时暂停对比。",
+  "keep": "合力、初始夹角、质量不变，只改变初速度大小。",
+  "watch": "两次轨迹是否都弯曲；初速度更大时，物体前进距离、当前速度大小和速度方向角有什么不同。"
+ },
+ {
+  "task": "把初速度调为 4 m/s、合力调为 4 N、初始夹角调为 65°；分别把质量调为 0.5 kg 和 3 kg，重新开始并对比。",
+  "keep": "初速度、合力、初始夹角不变，只改变质量。",
+  "watch": "加速度 a=F/m 的读数怎样变；质量越大，轨迹弯曲和速度方向改变的快慢怎样变。"
+ },
+ {
+  "task": "把初速度调为 4 m/s、合力调为 4 N、质量调为 1 kg、初始夹角调为 90°，开始后暂停在中间位置。",
+  "keep": "四个参数不变，只观察同一运动过程中的不同位置。",
+  "watch": "绿色速度箭头是否始终沿轨迹切线；红色合力箭头是否固定向下；当前速度方向角是否随时间不断改变。"
+ }
+]
+</script>
+<div id="xp-curve">
+<svg id="xsvg" viewBox="0 0 680 360" role="img" aria-label="曲线运动条件模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="初速度沿水平向右。改变参数后会重新回到出发点。"><label><span>初速度 v₀</span><output id="ov0">4 m/s</output></label><input id="inV0" type="range" min="2" max="8" step="0.5" value="4"></div>
+<div class="ctl" data-tip="外加恒力的大小。水平面光滑，重力与支持力抵消，因此它就是合力。改变参数后会重新回到出发点。"><label><span>合力 F</span><output id="oF">3 N</output></label><input id="inF" type="range" min="0" max="8" step="0.5" value="3"></div>
+<div class="ctl" data-tip="初始夹角 θ₀ 是恒定的合力方向相对“初速度 v₀ 方向”的夹角；它不是合力与当前速度之间始终保持不变的夹角。0° 表示同向，180° 或 −180° 表示反向；正角向画面下方偏，负角向上方偏。"><label><span>初始夹角 θ₀</span><output id="oA">65°</output></label><input id="inA" type="range" min="-180" max="180" step="5" value="65"></div>
+<div class="ctl" data-tip="物体质量。质量影响加速度 a=F/m，从而影响弯曲的快慢。改变参数后会重新回到出发点。"><label><span>质量 m</span><output id="oM">1 kg</output></label><input id="inM" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+<div class="ctl" data-tip="开始让物体运动；重置让它回到出发点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnGo" class="on">▶ 开始</button><button id="btnReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">简化：物体看成质点，水平面光滑，合力大小和方向保持不变；画面为慢放，轨迹只表示方向关系。初始夹角 θ₀ 只在出发时相对 v₀ 计量，之后当前速度的方向会随运动改变。绿色箭头是速度，始终沿轨迹切线；红色箭头是合力，从物体出发；紫色虚线箭头是加速度，与合力同向，为便于分辨在物体内部稍微平行错开。速度、力和加速度箭头的长度分别在各自量内部按同一比例绘制，不同物理量之间的箭头长度不作比较；接近画布边缘时会缩短以避免出界。灰色虚线是“若不受侧向作用将沿走的直线”。</p>
+</div>
+</section>

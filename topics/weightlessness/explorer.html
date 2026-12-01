@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="电梯超重失重交互实验台">
+<h2 style="margin-top:0">试一试：电梯模拟器</h2>
+<p class="sub" style="margin-bottom:8px">选择电梯这一阶段的速度方向和加速度方向，观察支持力、体重计示数和超失重结论。先猜，再验算。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把质量调为 60 kg、加速度大小调为 2.0 m/s²，加速度方向选向上；只把速度方向依次切为向上、向下、瞬时静止。",
+  "keep": "质量、加速度大小和加速度方向不变，只改变速度方向。",
+  "watch": "支持力、验算式和“超重”结论是否完全不变；运动阶段描述怎样随速度方向改变。"
+ },
+ {
+  "task": "保持 m=60 kg、速度方向向上；非零加速度大小都设为 2.0 m/s²，只把加速度方向依次切为向上、为零、向下。",
+  "keep": "质量和速度方向不变；非零加速度的大小不变，只改变加速度方向（含为零）。",
+  "watch": "支持力怎样从大于 mg 变为等于 mg、再小于 mg；结论怎样从超重变为不超重也不失重、再变为失重。"
+ },
+ {
+  "task": "不改变质量和加速度大小，分别点“上升减速”和“下降加速”两个预设。",
+  "keep": "质量、加速度大小不变；两种预设的加速度方向都向下，只让速度方向相反。",
+  "watch": "两者是否都失重；为什么一个向上运动、一个向下运动，却不能按运动方向判断超失重。"
+ },
+ {
+  "task": "固定加速度向上、大小 2.0 m/s²，速度方向任选后保持不变；把质量依次调为 40、60、90 kg。",
+  "keep": "加速度大小、方向和速度方向不变，只改变质量。",
+  "watch": "重力 mg 和支持力 F_N 是否都随质量成比例变化；超失重结论是否不受质量影响。"
+ },
+ {
+  "task": "加速度方向选“自由落体”；先让速度向下，再改为向上或瞬时静止，并换几个质量值。",
+  "keep": "始终保持自由落体状态不变，只改变速度方向和质量。",
+  "watch": "支持力和体重计示数是否始终为 0；完全失重是否由 a=g 向下决定，而不是由速度方向或质量决定。"
+ },
+ {
+  "task": "选加速度向上、速度向上，质量固定为 60 kg；把加速度大小依次调为 1.0、2.0、3.0 m/s²。",
+  "keep": "质量、速度方向和加速度方向不变，只改变加速度大小。",
+  "watch": "验算式 m(g+a) 中的代入值怎样变；支持力超出 mg 的部分是否随 a 增大而增大。"
+ }
+]
+</script>
+<div class="modebar" id="presets" style="flex-wrap:wrap">
+<button data-preset="upacc" class="on" data-tip="速度向上，加速度也向上：上升启动阶段。">上升加速</button>
+<button data-preset="updec" data-tip="速度向上，加速度向下：上升快到站时的减速阶段。">上升减速</button>
+<button data-preset="downacc" data-tip="速度向下，加速度也向下：下降启动阶段。">下降加速</button>
+<button data-preset="downdec" data-tip="速度向下，加速度向上：下降快到站时的减速阶段。">下降减速</button>
+<button data-preset="uniform" data-tip="速度不为零但加速度为零，也包括静止状态。">匀速</button>
+<button data-preset="free" data-tip="理想自由落体：人和电梯都以 g 向下加速。">自由落体</button>
+</div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="电梯中超重和失重模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="人的质量。改变质量会同时改变重力和支持力，但不改变超重、失重的判断。"><label><span>质量 m</span><output id="om">60 kg</output></label><input id="inM" type="range" min="40" max="90" step="1" value="60"></div>
+<div class="ctl" data-tip="加速度大小。正负方向由右边的加速度方向按钮决定；自由落体时固定为 g。"><label><span>加速度大小 |a|</span><output id="oa">2.0 m/s²</output></label><input id="inA" type="range" min="0.5" max="3" step="0.1" value="2"></div>
+<div class="ctl" style="grid-column:1/-1" data-tip="选择这一阶段电梯的加速度方向。超重和失重只看这一项。"><label><span>加速度方向</span></label><div class="modebar" id="apick" style="margin-top:4px;flex-wrap:wrap"><button data-a="up" class="on">向上</button><button data-a="zero">为零</button><button data-a="down">向下</button><button data-a="free">自由落体</button></div></div>
+<div class="ctl" style="grid-column:1/-1" data-tip="选择这一阶段电梯正在向哪运动。它只决定是加速还是减速，不直接决定超失重。"><label><span>速度方向</span></label><div class="modebar" id="vpick" style="margin-top:4px;flex-wrap:wrap"><button data-v="up" class="on">向上</button><button data-v="down">向下</button><button data-v="zero">瞬时静止</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">竖直向上取正，统一用 F_N−mg=ma 验算；红色箭头是重力，蓝色箭头是支持力，橙色箭头是加速度，绿色箭头是速度。电梯画面只表示所选阶段，不模拟完整运行。</p>
+</section>

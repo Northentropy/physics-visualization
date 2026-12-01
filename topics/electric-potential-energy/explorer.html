@@ -1,0 +1,49 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：电势能和电势实验台</h2>
+<p class="sub" style="margin-bottom:8px">直接拖动紫色试探电荷。青色是电场，橙色是静电力；绿色圆环 A 是测量起点，实时读出电势、电势能、静电力做功和电势能变化。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "选择“匀强电场”，场强调为 60 N/C，试探电荷用 +4 nC。点“重置到中心起点”，然后按住紫色电荷向右拖动。",
+  "keep": "电场类型、场强和试探电荷不变，只改变位置。",
+  "watch": "沿电场方向移动时，W 是否为正、ΔEp 是否为负；电势读数是否逐渐降低。"
+ },
+ {
+  "task": "保持匀强电场和 +4 nC 不变。先点“以当前位置为起点 A”，再只把电荷竖直向上或向下拖动一段。",
+  "keep": "水平位置尽量不变，只改变竖直位置。",
+  "watch": "路径长度在增加，但 W 和 ΔEp 是否几乎保持为 0；这说明垂直于静电力方向的移动不做功。"
+ },
+ {
+  "task": "从中心起点出发，故意沿弯弯曲曲的小路把电荷拖到某一点停下，记下此时“当前位置”的 x、y 读数和 W；再把电荷拖回绿色圆环起点，沿尽量直的路拖到刚才记下的 x、y 位置。",
+  "keep": "起点、终点坐标、场强和试探电荷不变，只改变中间路径。",
+  "watch": "两次到达同一 x、y 位置时，W 和 ΔEp 是否相同，尽管路径长度明显不同。"
+ },
+ {
+  "task": "保持位置不变，把试探电荷从 +4 nC 切换成 −4 nC；再把正负号切回来。",
+  "keep": "电荷位置、电场类型和场源参数不变，只改变试探电荷正负。",
+  "watch": "电势 φ 是否不变；Ep、W、ΔEp 的符号是否跟着反转；橙色受力箭头方向怎样变化。"
+ },
+ {
+  "task": "切换到“正点电荷电场”，场源电荷调为 +0.8 nC，试探电荷用 +4 nC。重置后把试探电荷沿电场线向外拖，再向内拖。",
+  "keep": "场源电荷和试探电荷不变，只改变到场源的距离。",
+  "watch": "向外时电势是否降低、正电荷电势能是否减少；向内时读数符号和变化方向是否相反。"
+ },
+ {
+  "task": "切换到“负点电荷电场”，仍用 +4 nC 重复向外、向内拖动；最后把试探电荷改成 −4 nC 再比较。",
+  "keep": "每次只改变一个条件：先只换电场，再只换试探电荷正负。",
+  "watch": "负点电荷周围的电势正负；同一位置上正、负试探电荷的电势能为何符号相反。"
+ }
+]
+</script>
+<div class="modebar" id="epeFieldModes"><button data-epefield="uniform" class="on" data-tip="平行板之间的匀强电场。左板高电势，右板取为零电势。">匀强电场</button><button data-epefield="positive" data-tip="正点电荷周围的电场，取无限远处电势为 0。">正点电荷电场</button><button data-epefield="negative" data-tip="负点电荷周围的电场，取无限远处电势为 0。">负点电荷电场</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电势能和电势实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="epeCtlE" data-tip="匀强电场的场强。只在使用匀强电场时影响读数。"><label><span>匀强电场 E</span><output id="epeOE">60 N/C</output></label><input id="epeE" type="range" min="20" max="100" step="5" value="60"></div>
+<div class="ctl" id="epeCtlQ" data-tip="点电荷场源的电荷量大小。正负由上方电场类型决定。"><label><span>场源 |Q|</span><output id="epeOQ">0.8 nC</output></label><input id="epeQ" type="range" min="0.2" max="2" step="0.1" value="0.8"></div>
+<div class="ctl" data-tip="试探电荷的电荷量大小。正负用右侧按钮切换。"><label><span>试探 |q|</span><output id="epeOq">4 nC</output></label><input id="epeq" type="range" min="1" max="8" step="1" value="4"></div>
+<div class="ctl" data-tip="切换试探电荷正负。电势 φ 不因试探电荷改变，电势能 Ep=qφ 会变。"><label><span>试探电荷正负</span></label><div class="modebar" id="epeSigns" style="margin-top:4px"><button data-epesign="1" class="on">正电荷 +q</button><button data-epesign="-1">负电荷 −q</button></div></div>
+<div class="ctl" data-tip="测量从起点 A 到当前位置的功。拖动轨迹不清空时，可以继续分段移动。"><label><span>测量操作</span></label><div class="modebar" style="margin-top:4px"><button id="epeMarkA" type="button">以当前位置为起点 A</button><button id="epeReset" type="button">重置到中心起点</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">紫色圆点是可拖动的试探电荷；圆环 A 是测量起点，绿色细线是实际走过的路径，紫色虚线是 A 到当前位置的位移。“当前位置”的 x、y 从可拖动区域的左上角量起，用来准确回到同一个点。匀强电场取右极板电势为 0，板间距离按 0.10 m 计算；点电荷电场取无限远电势为 0，画面按 1000 px = 1 m 换算。实验台不模拟加速度和运动时间，只计算静电学量。</p>
+</section>

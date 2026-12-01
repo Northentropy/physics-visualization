@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.ac-actions{grid-column:span 2}}
+.ac-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：转动线圈发电实验台</h2>
+<p class="sub" style="margin-bottom:8px">左侧是沿转轴看到的线圈横截面，右侧是同一转角 θ 下的 Φ-t 与 e-t 曲线。线圈位置、曲线上的点、零中心电表和读数都由同一个 θ 逐帧计算。可调转速、匝数、磁场；也可以直接拖动角度，锁住中性面或垂直中性面来比较。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认参数，确认动画正在播放；若已暂停就点击“▶ 继续”，让线圈转过一整圈。",
+  "keep": "转速 50 r/s、1 匝、0.010 T 不动。",
+  "watch": "每次线圈扫过竖直中性面，紫色 e 点都穿过 0；转一圈穿过两次。"
+ },
+ {
+  "task": "点击“停在：中性面”，观察左侧线圈和右侧两条曲线。",
+  "keep": "不要改转速、匝数和磁场，只改变角度。",
+  "watch": "绿色 Φ/Φm 到 +1，紫色 e/Em 为 0；电表指针回到中央。"
+ },
+ {
+  "task": "点击“停在：垂直中性面”，再观察同一组读数。",
+  "keep": "其他参数仍不动。",
+  "watch": "绿色 Φ/Φm 为 0，紫色 e/Em 到 +1；电表向正向偏转最大。"
+ },
+ {
+  "task": "拖动“转角 θ”从 0° 慢慢到 360°，重点看 180° 前后。",
+  "keep": "转速、匝数、磁场不变；手动拖动时动画会暂停。",
+  "watch": "180° 也是中性面：e 过零，AB/CD 边的圆点和叉号互换，电流方向反转。"
+ },
+ {
+  "task": "点击“▶ 继续”后，把转速从 50 r/s 调到 100 r/s，比较峰值和转动快慢。",
+  "keep": "匝数和磁场保持默认，只改转速。",
+  "watch": "Em 约加倍，动画也按比例变快；但中性面和峰值出现的位置不变。"
+ },
+ {
+  "task": "先把转速调回 50 r/s，再把匝数从 1 调到 100，最后调大磁场。",
+  "keep": "每次只改变一个量，面积固定不变。",
+  "watch": "Em 与匝数 N、磁感应强度 B 都成正比；波形形状和过零位置不因此改变。"
+ }
+]
+</script>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 450" role="img" aria-label="交变电流实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl ac-actions" data-tip="播放、暂停，或直接把线圈停到两个特殊位置。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="acPlay">❚❚ 暂停</button><button id="acNeutral">停在：中性面</button><button id="acPerp">停在：垂直中性面</button><button id="acReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="线圈转速。视觉角速度按同样比例缩放， 转速加倍时，动画快慢和 Em 也加倍。"><label><span>转速 n</span><output id="acOn">50 r/s</output></label><input id="acN" type="range" min="5" max="100" step="1" value="50"></div>
+<div class="ctl" data-tip="线圈匝数。峰值 Em=NωBS，与 N 成正比。"><label><span>匝数 N</span><output id="acON">1 匝</output></label><input id="acNT" type="range" min="1" max="200" step="1" value="1"></div>
+<div class="ctl" data-tip="磁极间匀强磁场的磁感应强度。峰值与 B 成正比。"><label><span>磁场 B</span><output id="acOB">0.010 T</output></label><input id="acB" type="range" min="0.005" max="0.05" step="0.001" value="0.01"></div>
+<div class="ctl" data-tip="直接选择线圈转角。拖动时会暂停自动转动。"><label><span>转角 θ</span><output id="acOA">0°</output></label><input id="acA" type="range" min="0" max="360" step="1" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：单匝等效面积固定为 S=0.020 m²（对应教材练习题 20 cm×10 cm），磁通量 Φ 指一匝线圈的磁通量，Φ=BS cosθ，e=NBSω sinθ，θ 从中性面量起。转速滑块给出的是物理转速 n；为了能用眼睛跟随，画面角速度按同一比例缩小，物理量数值仍按真实 n 计算。电表是理想零中心瞬时值表；按教材约定“电流从 E 经过负载流向 F”为正，指针右偏和曲线正半周都对应这个方向，左偏对应反方向，不模拟真实电表惯性。默认参数下 Em≈0.0628 V，正是教材练习第2题的数值。</p>
+</section>

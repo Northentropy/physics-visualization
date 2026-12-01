@@ -1,0 +1,62 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：机械能转化实验台</h2>
+<p class="sub" style="margin-bottom:8px">先看单摆中动能与势能来回转化，再用斜面滑块专门观察摩擦怎样让机械能减少。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在单摆模式中，把摆长调为 1.2 m、初始偏角调为 45°、阻力调为 0，点“重新释放”。",
+  "keep": "质量保持 1.0 kg，整个过程中不再改变摆长和偏角。",
+  "watch": "小球来回摆动时，橙色势能条和蓝色动能条怎样此消彼长；绿色机械能总量是否一直不变，耗散是否为 0。"
+ },
+ {
+  "task": "保持阻力为 0、摆长和偏角不变，把质量先后调为 0.5 kg 和 2.0 kg，每次都重新释放。",
+  "keep": "摆长、初始偏角和阻力不变，只改变质量。",
+  "watch": "摆动快慢和最低点理想速度是否几乎不变；势能和动能的焦耳数值怎样随质量成比例变化，机械能是否仍守恒。"
+ },
+ {
+  "task": "把质量调回 1.0 kg、阻力保持 0，摆长先后调为 0.6 m 和 1.8 m，每次都重新释放。",
+  "keep": "质量、初始偏角和阻力不变，只改变摆长。",
+  "watch": "摆长变长后摆动快慢和最低点理想速度怎样变化；两种情况下机械能总量是否仍保持不变。"
+ },
+ {
+  "task": "保持单摆参数不变，把阻力从 0 逐渐调大，最后停在 0.60，重新释放。",
+  "keep": "质量、摆长和初始偏角不变，只改变阻力。",
+  "watch": "摆幅是否越来越小；绿色机械能总量和机械能百分比怎样下降，红色耗散怎样增加。"
+ },
+ {
+  "task": "切到斜面模式，把倾角调为 25°、摩擦系数调为 0，点“重新释放”。",
+  "keep": "质量保持 1.0 kg，滑行过程中不改变倾角和摩擦系数。",
+  "watch": "滑块下降时势能怎样转为动能；底部实际速度与理想速度是否相等，机械能读数是否守恒。"
+ },
+ {
+  "task": "斜面倾角保持 25°，先把摩擦系数调为 0.20 并重新释放，滑到底记录读数；再把摩擦系数调为 0.60 做一次对照。",
+  "keep": "质量和倾角不变，只改变摩擦系数。",
+  "watch": "0.20 时滑块会滑动：耗散是否增加、底部实际速度是否低于理想速度，这才说明机械能守恒被破坏；0.60 时滑块不动，静摩擦不做功，机械能不变只是因为没有发生滑行，不能当作守恒被破坏的证据。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="pend" class="on" data-tip="观察动能和重力势能周期性相互转化。">单摆摆动</button><button data-mode="incline" data-tip="观察斜面下滑中重力势能向动能转化，以及摩擦耗能。">斜面下滑</button></div>
+<div id="xp-pend">
+<svg id="xscene" viewBox="0 0 680 330" role="img" aria-label="单摆机械能动画"><g id="xpend"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="小球质量。质量不改变摆动快慢，但会按比例改变能量数值。"><label><span>质量 m</span><output id="opm">1.0 kg</output></label><input id="pMass" type="range" min="0.2" max="2" step="0.1" value="1"></div>
+<div class="ctl" data-tip="摆长。摆长越长，同样偏角下最低点理想速度越大，摆动也越慢。"><label><span>摆长 l</span><output id="opl">1.2 m</output></label><input id="pLen" type="range" min="0.5" max="2" step="0.1" value="1.2"></div>
+<div class="ctl" data-tip="从竖直方向拉开的初始角度。改变后会重新释放。"><label><span>初始偏角 θ</span><output id="opa">45°</output></label><input id="pAng" type="range" min="5" max="70" step="1" value="45"></div>
+<div class="ctl" data-tip="用与角速度成正比的阻尼简化表示空气阻力等耗散因素。0 表示忽略阻力。"><label><span>阻力强度</span><output id="opd">0</output></label><input id="pDrag" type="range" min="0" max="1" step="0.05" value="0"></div>
+</div>
+<div class="modebar"><button id="pReset" data-tip="按当前参数把小球重新拉到初始偏角释放。">↺ 重新释放</button><button id="pPause" data-tip="暂停或继续动画。">❚❚ 暂停</button></div>
+<div class="readout" id="readout"></div>
+<p class="note">虚线是相对最低点的高度参考。阻力为 0 时，机械能总量保持不变；阻力增大时，总量减少的部分记为“耗散”。</p>
+</div>
+<div id="xp-inc" hidden>
+<svg id="xscene2" viewBox="0 0 680 330" role="img" aria-label="斜面滑块机械能动画"><g id="xinc"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="滑块质量。质量不改变无摩擦时的末速度，但会按比例改变能量数值。"><label><span>质量 m</span><output id="oim">1.0 kg</output></label><input id="iMass" type="range" min="0.2" max="2" step="0.1" value="1"></div>
+<div class="ctl" data-tip="斜面倾角。斜面长度固定为 2 m，角度越大，高度差越大。"><label><span>倾角 θ</span><output id="oia">25°</output></label><input id="iAng" type="range" min="10" max="40" step="1" value="25"></div>
+<div class="ctl" data-tip="摩擦系数 μ。模型用 μ≥tanθ 近似判断滑块能否自行下滑；滑动后按恒定摩擦系数计算。"><label><span>摩擦系数 μ</span><output id="oimu">0</output></label><input id="iMu" type="range" min="0" max="0.6" step="0.02" value="0"></div>
+</div>
+<div class="modebar"><button id="iReset" data-tip="按当前参数把滑块重新放回斜面顶端释放。">↺ 重新释放</button><button id="iPause" data-tip="暂停或继续动画。">❚❚ 暂停</button></div>
+<div class="readout" id="readout2"></div>
+<p class="note">斜面长度固定为 2 m；滑块到达底端时把该处当作测速点并自动暂停，便于比较实际速度与理想速度。实际速度和能量用恒定摩擦系数模型计算；它适合定性看“摩擦做负功使机械能减少”，不用于精确判断静摩擦临界。</p>
+</div>
+</section>

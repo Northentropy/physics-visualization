@@ -1,0 +1,61 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+@media(max-width:480px){.explorer>h2{font-size:20px;margin-bottom:4px}.explorer>.sub{font-size:13px;line-height:1.55}}
+</style>
+<h2 style="margin-top:0">试一试：互激发链条与 E/B/v 空间分布</h2>
+<p class="sub" style="margin-bottom:8px">“互激发链条”中切换恒定、均匀变化、周期性变化的磁场，看第一层电场是否产生、它能否继续激发磁场、链条能否传向远处；“E/B/v 空间分布”中改变观察位置和相位，复核电场 E、磁场 B、传播方向 v 三者两两垂直的右手关系。链条图只表示因果与传播次序，不是真实场线分布，也不表示同一地点的时间相位。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“互激发链条”中点击“恒定磁场”，观察源场曲线和右侧链条。",
+  "keep": "相位和变化快慢保持默认，播放状态不限。",
+  "watch": "磁场本身存在，但没有产生新的电场；右侧链条不亮，读数说明不能形成电磁波。"
+  },
+ {
+  "task": "点击“均匀变化”，观察第一层和更远的链条。",
+  "keep": "不要切到周期性变化，其他设置不变。",
+  "watch": "变化的磁场产生电场；但第一层电场是恒定的，不能继续激发变化的磁场，链条在第一层后停下。"
+ },
+ {
+  "task": "点击“周期性变化”，确认正在播放；若已暂停再按播放，看完整传播过程。",
+  "keep": "变化快慢先保持 1.00×。",
+  "watch": "E、B 交替出现，亮点由近及远移动；读数显示可以持续交替激发并形成电磁波。"
+ },
+ {
+  "task": "把变化快慢调到 0.50×，再调到 2.00×。",
+  "keep": "保持“周期性变化”，只改变快慢。",
+  "watch": "源场变化越快，动画中交替节奏越快；这只是定性演示，不能用本模型计算波速。"
+ },
+ {
+  "task": "切到“E/B/v 空间分布”，先点击暂停再点击重置；相位保持 0.00，把观察位置依次调到 0.25 和 0.75。",
+  "keep": "相位保持 0.00，只移动观察位置。",
+  "watch": "0.25 时 E 向上、B 为正方向；0.75 时二者同时反向；传播方向始终向右，三者两两垂直。"
+ },
+ {
+  "task": "保持暂停，点击重置，确认观察位置回到 0.25，再把相位从 0.00 慢慢调到 1.00。",
+  "keep": "观察位置不动，只改变相位。",
+  "watch": "E 和 B 同时变长、变短、过零并反向；二者同相，波形整体向右传播。"
+ }
+]
+</script>
+<div class="modebar" id="mfModes"><button data-mfmode="chain" class="on" data-tip="比较恒定、均匀变化、周期性变化的磁场会产生什么后果。">互激发链条</button><button data-mfmode="wave" data-tip="观察平面电磁波中 E、B、v 的三维垂直关系。">E/B/v 空间分布</button></div>
+<div class="modebar" id="mfSources" style="margin-top:8px"><button data-mfsource="steady" data-tip="磁场存在但不随时间变化。">恒定磁场</button><button data-mfsource="linear" data-tip="磁场随时间均匀变化，即变化率恒定。">均匀变化</button><button data-mfsource="periodic" class="on" data-tip="磁场随时间周期性变化，是形成电磁波的重要情形。">周期性变化</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="电磁场与电磁波实验台"><g id="xscene"></g></svg>
+<div class="controls" id="chainControls">
+<div class="ctl" data-tip="播放或暂停相位动画；重置回到周期性变化、相位 0、快慢 1.00×。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="mfPlay">❚❚ 暂停</button><button id="mfReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="相位可理解为时间推进；0 到 1 是一个完整周期。"><label><span>相位 t/T</span><output id="mfOTime">0.00</output></label><input id="mfTime" type="range" min="0" max="1" step="0.01" value="0"></div>
+<div class="ctl" data-tip="只控制教学动画中源场变化的节奏，不用于计算真实频率或波速。"><label><span>变化快慢</span><output id="mfORate">1.00×</output></label><input id="mfRate" type="range" min="0.5" max="2" step="0.01" value="1"></div>
+</div>
+<div class="controls" id="waveControls" hidden>
+<div class="ctl" data-tip="播放或暂停相位动画；重置观察位置和相位。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="mfWavePlay">❚❚ 暂停</button><button id="mfWaveReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="观察位置用波长分数表示：0.25 是四分之一波长处，0.75 是四分之三波长处。"><label><span>观察位置 x/λ</span><output id="mfOPos">0.25</output></label><input id="mfPos" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+<div class="ctl" data-tip="相位可理解为时间推进；从 0 到 1 经过一个周期，波形向右传播。"><label><span>相位 t/T</span><output id="mfOPhase">0.00</output></label><input id="mfPhase" type="range" min="0" max="1" step="0.01" value="0"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：互激发链条只表达“变化的磁场产生电场、变化的电场产生磁场”的因果次序；左右排列表示由近及远，不是真实空间中只有一条链。均匀变化层次是变化率含义的教学化展开。空间分布图中，红色为电场 E，蓝色为磁场 B，绿色为传播方向 v；蓝色斜轴表示垂直于纸面的方向，斜向只是透视画法。平面电磁波中 E、B 同相变化，箭头长度只作相对强弱示意。</p>
+</section>

@@ -1,0 +1,57 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：α 粒子散射模拟器</h2>
+<p class="sub" style="margin-bottom:8px">在“单个粒子”模式拖动瞄准距离，看一条 α 粒子轨迹怎样被原子里的正电荷拽弯；在“统计一束”模式发射约 600 个 α 粒子，对比核式模型与枣糕模型的散射角分布。模拟用相对单位，形状是定性的。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持核式模型，把瞄准距离从最大值慢慢调小到接近 0。",
+  "keep": "模型保持“核式结构”，只改变瞄准距离。",
+  "watch": "轨迹偏转角是否随瞄准距离减小而迅速增大；瞄准距离接近 0 时粒子是否几乎被弹回。"
+ },
+ {
+  "task": "切换到“枣糕模型”，再把瞄准距离从大到小扫一遍。",
+  "keep": "仍然只改变瞄准距离，对比同一粒子在两种模型中的轨迹。",
+  "watch": "枣糕模型里粒子偏转是否始终很小、且正对中心穿过时反而几乎不偏转。"
+ },
+ {
+  "task": "切到“统计一束”，用核式模型发射 600 个 α 粒子。",
+  "keep": "保持核式模型不变，只发射一束粒子。",
+  "watch": "直方图中是否绝大多数落在 0°～6°，20° 以上的只有少数，90° 以上几乎没有。"
+ },
+ {
+  "task": "保持“统计一束”，把模型切换为“枣糕模型”再发射一次。",
+  "keep": "粒子数和随机抽样范围不变，只换模型。",
+  "watch": "枣糕模型的直方图是否几乎全部集中在小角度，完全没有大角度偏转和反弹。"
+ },
+ {
+  "task": "把“α 粒子能量”调到最低值，用核式模型再发射一束。",
+  "keep": "模型和粒子数不变，只降低能量。",
+  "watch": "能量越低，同样瞄准距离下偏转是否越大——因为粒子更容易被斥力拽弯。"
+ },
+ {
+  "task": "对比两种模型下“单个粒子”的轨迹形状：核式模型里轨迹是不是一条绕开中心的弯曲路径？",
+  "keep": "取同一个中等瞄准距离值。",
+  "watch": "核式模型中轨迹在靠近核时明显弯折；枣糕模型中轨迹更平缓、偏转角小得多。"
+ }
+]
+</script>
+<div class="modebar" id="nmModes"><button data-nmmode="single" class="on" data-tip="拖动瞄准距离，看单个 α 粒子被原子里的正电荷怎样偏转。">单个粒子</button><button data-nmmode="batch" data-tip="发射约 600 个 α 粒子，统计散射角分布，直接对比两种原子模型。">统计一束</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="α 粒子散射模拟器"><g id="xscene"></g></svg>
+<div class="controls" id="nmSingleControls">
+<div class="ctl" data-tip="α 粒子瞄准原子中心的距离（相对单位）。越小表示轨迹越靠近原子核。"><label><span>瞄准距离 b</span><output id="nmOb">12.0</output></label><input id="nmB" type="range" min="0.2" max="24" step="0.2" value="12"></div>
+<div class="ctl" data-tip="原子模型的选择。核式模型：很小很重的原子核；枣糕模型：正电荷均匀弥漫在整个原子球体内。"><label><span>原子模型</span><output id="nmOM">核式结构</output></label><select id="nmModel" style="width:100%"><option value="nuclear" selected>核式结构（小而重的原子核）</option><option value="plum">枣糕模型（正电荷均匀弥漫）</option></select></div>
+</div>
+<div class="controls" id="nmBatchControls" hidden>
+<div class="ctl" data-tip="发射粒子数固定约 600 个，用于统计散射角分布。"><button id="nmFire" type="button" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--accent);color:#fff;font-weight:700;cursor:pointer">发射约 600 个 α 粒子</button></div>
+<div class="ctl" data-tip="同样的抽样范围和粒子数，只换原子模型。"><label><span>原子模型</span><output id="nmOM2">核式结构</output></label><select id="nmModel2" style="width:100%"><option value="nuclear" selected>核式结构（小而重的原子核）</option><option value="plum">枣糕模型（正电荷均匀弥漫）</option></select></div>
+<div class="ctl" data-tip="α 粒子能量越低，越容易被偏转。"><label><span>α 粒子能量</span><output id="nmOE2">5.0 MeV</output></label><input id="nmEnergy2" type="range" min="1" max="9" step="0.5" value="5"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">模拟说明：长度以库仐散射特征长度 D 为相对单位（不等于真实米数），α 粒子视为带 +2e 电荷、质量远大于电子；核式模型把原子核当作点电荷，枣糕模型把正电荷看成均匀带电球。真实实验中金箔含成千上万层原子，约 1/8000 的 α 粒子大角度偏转；本模拟只统计单个原子附近的抽样，分布形状是定性的。</p>
+</section>

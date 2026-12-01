@@ -1,0 +1,38 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>#btnAdd:disabled{opacity:.42;cursor:not-allowed}</style>
+<h2 style="margin-top:0">试一试：弹簧实验台</h2>
+<p class="sub" style="margin-bottom:8px">挂上不同质量的钩码，观察理想弹簧的正比关系；这是模型演示，不能替代真实实验验证。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "先把劲度系数调为 50 N/m 并清空数据点；保持 k 不变，把钩码质量依次调为 100、200、300、400 g，每调一次点“记录此点”。",
+  "keep": "劲度系数 k 不变，只改变钩码质量；每次都保持钩码静止平衡后再记录。",
+  "watch": "右侧蓝色点是否大致落在过原点的直线上；质量加倍时，重力、弹力和伸长量读数是否也加倍。"
+ },
+ {
+  "task": "清空数据点，把钩码质量固定为 200 g；依次把劲度系数调为 20、50、100 N/m，观察左侧弹簧和读数。",
+  "keep": "钩码质量不变，只改变弹簧的劲度系数。",
+  "watch": "同样重力下，k 越大伸长量是否越小；F-x 实线的陡缓怎样随 k 改变。"
+ },
+ {
+  "task": "保持 k 为 50 N/m，把质量调回 0 g，再增加到 100 g；比较这两个状态。",
+  "keep": "劲度系数 k 不变，只改变是否挂钩码。",
+  "watch": "没有钩码时 x、G、F 是否为 0；挂上钩码后伸长量从哪里开始量，绿色弹力箭头与红色重力箭头大小有什么关系。"
+ },
+ {
+  "task": "把 k 调为 20 N/m、质量调为 400 g，尝试点“记录此点”；再把质量降回 200 g 后记录。",
+  "keep": "只改变钩码质量，k 不变；比较超限与限度内两种状态。",
+  "watch": "超限时弹簧颜色、状态卡和“记录此点”按钮怎样变化；为什么不能把超限状态当作验证 F=kx 的有效点。"
+ }
+]
+</script>
+
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="理想弹簧伸长与正比关系演示"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="钩码质量。静止平衡时，钩码重力 G=mg，弹簧弹力大小等于 G。"><label><span>钩码质量 m</span><output id="omass">100 g</output></label><input id="inMass" type="range" min="0" max="400" step="20" value="100"></div>
+<div class="ctl" data-tip="劲度系数 k。k 越大，同样弹力下伸长量越小，也就是弹簧越硬。改变 k 会清空已描点。"><label><span>劲度系数 k</span><output id="ok">50 N/m</output></label><input id="inK" type="range" min="20" max="100" step="10" value="50"></div>
+<div class="ctl" data-tip="记录当前这组理想模型数据，或清空图上的数据点。超过弹性限度时不能记录。"><label><span>数据描点</span><output id="opoints">已记 0 点</output></label><div class="modebar" id="xp-actions" style="margin-top:2px"><button id="btnAdd" data-tip="把当前这组理想模型的弹力 F 和伸长量 x 描到右侧图像上。">记录此点</button><button id="btnClear" data-tip="清空右侧图像中所有已经记录的数据点。">清空</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">g 取 9.8 N/kg。读数默认钩码静止平衡；本实验台把弹性限度简化为伸长量不超过 0.10 m。超过后本模拟不能给出真实伸长量，当前状态不能描点；图中的数据点是理想模型点，不构成真实实验验证。</p>
+</section>

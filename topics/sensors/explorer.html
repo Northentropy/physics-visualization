@@ -1,0 +1,55 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#snPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#snPanel h3{margin:0 0 6px;font-size:17px}
+#snModes{display:flex;flex-wrap:wrap;max-width:100%}
+#snModes button{flex:0 0 auto;white-space:nowrap}
+</style>
+<h2 style="margin-top:0">试一试：传感器特性曲线与光控灯</h2>
+<p class="sub" style="margin-bottom:8px">先看光敏电阻和热敏元件的特性曲线，再进入光控灯：照度改变光敏电阻 RG，RG 与可调电阻 R1 分压，控制端电压达到 2 V 时灯亮。光敏电阻照度—阻值数据取自教材复习题；控制电路采用该题的 3 V、2 V 理想控制模型。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"进入“光敏电阻特性”，把照度从 0.20 lx 慢慢调到 1.20 lx。",
+  "keep":"只动照度，不切换其他模式。",
+  "watch":"电阻是否从约 75 kΩ 降到约 18 kΩ；曲线是否一直向右下方走。"
+ },
+ {
+  "task":"进入“温度特性对比”，把温度从 0 ℃ 调到 100 ℃。",
+  "keep":"只看同一张图中的两条曲线。",
+  "watch":"金属热电阻是否随升温增大，负温度系数热敏电阻是否随升温减小；两条曲线方向是否相反。"
+ },
+ {
+  "task":"进入“光控灯”，把 R1 调到 10 kΩ，照度调到 1.00 lx。",
+  "keep":"电源 3 V、启动电压 2 V 不变。",
+  "watch":"RG 是否为 20.0 kΩ，控制电压是否约为 2.00 V，灯是否刚好处于启动边界。"
+ },
+ {
+  "task":"保持光控灯模式，把 R1 调到 20 kΩ，再把照度调到 0.40 lx。",
+  "keep":"不要在找到边界前继续乱动照度。",
+  "watch":"RG 是否约为 40.0 kΩ，控制电压是否再次达到 2.00 V；这是否验证 RG 需要等于 2R1。"
+ },
+ {
+  "task":"把 R1 调到 40 kΩ，在整个 0.20～1.20 lx 范围内拖动照度。",
+  "keep":"不要超出教材数据范围自行外推。",
+  "watch":"灯是否始终不亮；要达到 80 kΩ 必须依赖表外更暗条件，本实验台不外推具体照度。"
+ }
+]
+</script>
+<div class="modebar" id="snModes"><button data-snmode="photo" class="on" data-tip="拖动照度，看光敏电阻阻值如何变化。">光敏电阻特性</button><button data-snmode="temp" data-tip="比较金属热电阻和热敏电阻的温度特性。">温度特性对比</button><button data-snmode="light" data-tip="用分压和控制开关搭建光控灯。">光控灯</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="传感器实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="snLightBox" data-tip="照度越大，光越强。本实验台只使用教材表格给出的 0.20～1.20 lx 范围，不向表外外推。"><label><span>照度</span><output id="snOLight">1.00 lx</output></label><input id="snLight" type="range" min="0.2" max="1.2" step="0.01" value="1"></div>
+<div class="ctl hidden" id="snTempBox" data-tip="温度特性曲线为定性教学模型，重点看变化方向和线型差异。"><label><span>温度</span><output id="snOTemp">25 ℃</output></label><input id="snTemp" type="range" min="0" max="100" step="1" value="25"></div>
+<div class="ctl hidden" id="snR1Box" data-tip="R1 与 RG 串联分压。R1 越大，同样照度下控制电压越低，需要更暗才能启动。"><label><span>可调电阻 R1</span><output id="snOR1">10 kΩ</output></label><input id="snR1" type="range" min="5" max="51" step="1" value="10"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="snPanel" aria-live="polite"></div>
+<p class="note">教学模型：光敏电阻数据点严格取自教材复习题（0.2 lx/75 kΩ，0.4 lx/40 kΩ，0.6 lx/28 kΩ，0.8 lx/23 kΩ，1.0 lx/20 kΩ，1.2 lx/18 kΩ），相邻点之间用直线插值。温度曲线只作定性比较：金属热电阻近似线性上升，负温度系数热敏电阻明显非线性下降，不用于精确测温。光控灯使用教材习题的 3 V、2 V 控制模型；真实三极管导通不是理想阶跃，还受基极电流、元件参数和负载影响。</p>
+</section>

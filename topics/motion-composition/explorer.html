@@ -1,0 +1,43 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：红蜡块运动合成实验台</h2>
+<p class="sub" style="margin-bottom:8px">调节玻璃管水平移动速度 vx 和蜡块沿管上升速度 vy，观察同一时刻的两个分位移怎样合成实际轨迹。左边是运动过程，右边是速度矢量图；所有箭头都从对应物体或同一起点出发。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把水平分速度调为 0 cm/s、竖直分速度调为 4 cm/s，开始观察完整 4 s。",
+  "keep": "竖直分速度不变，水平分速度保持为 0。",
+  "watch": "轨迹是否竖直；水平位移 x 是否一直为 0；方向角 θ 是否显示 90°。"
+ },
+ {
+  "task": "把竖直分速度固定为 4 cm/s；分别把水平分速度调为 3 cm/s 和 6 cm/s，重新开始并对比 4 s 末。",
+  "keep": "竖直分速度不变，只改变水平分速度。",
+  "watch": "同一时刻竖直位移 y 是否相同；水平位移 x 怎样变；轨迹斜率和方向角 θ 怎样变。"
+ },
+ {
+  "task": "把水平分速度固定为 3 cm/s；分别把竖直分速度调为 2 cm/s 和 8 cm/s，重新开始并对比 4 s 末。",
+  "keep": "水平分速度不变，只改变竖直分速度。",
+  "watch": "同一时刻水平位移 x 是否相同；竖直位移 y 怎样变；合速度大小和方向角 θ 怎样变。"
+ },
+ {
+  "task": "先按 vx=3 cm/s、vy=4 cm/s 跑一次；再按 vx=6 cm/s、vy=8 cm/s 跑一次。",
+  "keep": "两次的速度比 vy/vx 相同，只把两个分速度同时加倍。",
+  "watch": "两次轨迹方向和方向角 θ 是否相同；合速度大小、4 s 末的 x 和 y 是否加倍。"
+ },
+ {
+  "task": "分别尝试 vx=2 cm/s、vy=6 cm/s 和 vx=6 cm/s、vy=2 cm/s，观察右侧速度矢量图。",
+  "keep": "两次都仍观察 4 s，只交换水平、竖直分速度的数值，不引入其他变化。",
+  "watch": "哪种情况轨迹更陡；合速度 v 是否相同；θ 和轨迹斜率为什么不同。"
+ }
+]
+</script>
+<div id="xp-motion">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="红蜡块运动合成模拟"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="玻璃管相对黑板水平向右的速度。改变参数后计时会重新开始。"><label><span>水平分速度 vx</span><output id="ovx">3 cm/s</output></label><input id="inVx" type="range" min="0" max="8" step="0.5" value="3"></div>
+<div class="ctl" data-tip="红蜡块沿玻璃管向上运动的速度。改变参数后计时会重新开始。"><label><span>竖直分速度 vy</span><output id="ovy">4 cm/s</output></label><input id="inVy" type="range" min="1" max="8" step="0.5" value="4"></div>
+<div class="ctl" data-tip="开始或暂停 4 s 的模拟；重置让蜡块回到起点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnGo" class="on">▶ 开始</button><button id="btnReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">简化：两个分运动都按匀速处理，固定观察 4 s；玻璃管、蜡块和轨迹尺寸按比例缩小。绿箭头表示竖直分速度或分位移，蓝箭头表示水平分速度或分位移，橙箭头表示合速度或实际轨迹。矢量图按同一比例绘制，所以能直接比较方向与大小。</p>
+</div>
+</section>

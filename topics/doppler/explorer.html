@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：运动波源与接收频率实验台</h2>
+<p class="sub" style="margin-bottom:8px">调波源速度、运动方向和观察者状态。上方观察波前压缩或拉伸，下方比较发射节奏与接收节奏；读数给出一维理想声波模型中的发射频率和接收频率。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把波源速度调为 0 m/s，观察者状态选“静止”，发射频率保持 440 Hz，连续观察几秒。",
+  "keep": "不要改变波源方向、观察者速度和发射频率。",
+  "watch": "波前是否同心；前方和后方间距是否相同；接收频率是否等于 440 Hz。"
+ },
+ {
+  "task": "保持观察者静止，把波源速度调到 120 m/s，方向选“靠近”。",
+  "keep": "观察者状态仍为静止，发射频率仍为 440 Hz。",
+  "watch": "波源前方波前是否变密、后方是否变疏；接收频率是否高于 440 Hz。"
+ },
+ {
+  "task": "只把波源方向改成“远离”，其他设置保持上一步不变。",
+  "keep": "波源速度仍为 120 m/s，观察者静止，发射频率不变。",
+  "watch": "压缩的一侧是否换到波源运动方向前方；面向观察者的间距是否变大；接收频率是否低于 440 Hz。"
+ },
+ {
+  "task": "把波源速度调回 0 m/s，观察者状态选“靠近”，观察者速度调为 30 m/s。",
+  "keep": "发射频率仍为 440 Hz，波源方向任意但不影响结果。",
+  "watch": "波前是否仍保持同心；尽管波前没变，接收频率是否仍高于发射频率。"
+ },
+ {
+  "task": "只把观察者状态改成“远离”，观察者速度仍为 30 m/s。",
+  "keep": "波源速度保持 0 m/s，发射频率保持 440 Hz。",
+  "watch": "波前分布是否仍不变；接收频率是否变为低于 440 Hz。"
+ },
+ {
+  "task": "选择自由组合：波源 120 m/s 靠近观察者，同时观察者 30 m/s 靠近波源。",
+  "keep": "发射频率仍为 440 Hz，观察几秒后只改其中一个速度进行对比。",
+  "watch": "两者相互接近时接收频率是否比单独波源靠近时更高；相对运动状态读数是否与画面箭头一致。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 540" role="img" aria-label="多普勒效应实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="快速设置典型情景；选自由组合后不再自动改动速度。"><label><span>典型情景</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-dpmode="source" style="padding-left:8px;padding-right:8px">波源</button><button data-dpmode="observer" style="padding-left:8px;padding-right:8px">观察者</button><button data-dpmode="free" style="padding-left:8px;padding-right:8px">自由</button></div></div>
+<div class="ctl" data-tip="正前方指波源运动方向的一侧。速度上限 300 m/s，小于本模型声速 340 m/s；不讨论马赫锥。"><label><span>波源速度</span><output id="odpsv">120 m/s</output></label><input id="dpSv" type="range" min="0" max="300" step="10" value="120"></div>
+<div class="ctl" data-tip="观察者在波源右侧。靠近观察者即波源向右运动；远离观察者即波源向左运动。"><label><span>波源方向</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-dpsdir="toward">靠近</button><button data-dpsdir="away">远离</button></div></div>
+<div class="ctl" data-tip="观察者静止、靠近波源或远离波源。靠近和远离指沿二者连线运动。"><label><span>观察者状态</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-dpostate="rest">静止</button><button data-dpostate="toward">靠近</button><button data-dpostate="away">远离</button></div></div>
+<div class="ctl" data-tip="观察者相对地面的速率。选静止时该速度不参与计算。"><label><span>观察者速度</span><output id="odpov">30 m/s</output></label><input id="dpOv" type="range" min="0" max="80" step="5" value="30"></div>
+<div class="ctl" data-tip="波源自身的发射频率。可听声音常见范围为几百赫兹，这里默认 440 Hz。"><label><span>发射频率 f₀</span><output id="odpf">440 Hz</output></label><input id="dpF" type="range" min="220" max="880" step="20" value="440"></div>
+<div class="ctl" data-tip="暂停或继续动画；重置只把动画计时清零，不改变滑块和方向设置。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">上方蓝圈是同相波面；对声波可理解为密部，对水波可理解为波峰。每个波前的圆心都是它发出时刻的波源位置，半径等于波速乘已传播时间。上图只保留波前间距的几何关系，人形图标位置不表示同一坐标系中的真实运动，也不能用圆环碰到人形图标的次数直接数频率。下方节奏条把几百赫兹的声音按相同比例放慢，只用于比较疏密。读数采用静止均匀介质中的一维理想声波模型：声速 c=340 m/s，观察者在波源右侧，f′=f₀(c−v观察)/(c−v源)；其中 v源 以朝向观察者为正，v观察 以远离波源为正。波源速度上限 300 m/s，小于声速，因此本实验台不出现马赫锥。教材本节只要求定性判断，不要求掌握该公式。</p>
+</section>

@@ -1,0 +1,36 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：三力平衡实验台</h2>
+<p class="sub" style="margin-bottom:8px">调节悬绳角度和重物重力，观察两段绳的拉力怎样变化；右侧把三个力首尾相接，验证合力为零。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把重力 G 固定为 60 N，把角度 θ 依次调为 10°、30°、45°、60°，每次都记录 F1 和 F2 的读数。",
+  "keep": "重力 G 不变，只改变悬绳 AO 与竖直方向的夹角。",
+  "watch": "θ 越大时 F1、F2 怎样变化；四个读数中水平合力 ΣFx 和竖直合力 ΣFy 是否始终为 0。"
+ },
+ {
+  "task": "把角度 θ 固定为 45°，把重力 G 依次调为 30 N、60 N、90 N，对比每次的 F1 和 F2。",
+  "keep": "角度 θ 不变，只改变重物重力。",
+  "watch": "G 加倍时 F1、F2 是否也按同样倍数变化；三力三角形形状是否不变、大小是否整体放大。"
+ },
+ {
+  "task": "任选一个角度和重力，先停留在“矢量三角形”模式，再切到“正交分解”模式，比较两种表示。",
+  "keep": "θ 和 G 都不变，只改变右侧的分析方式。",
+  "watch": "两种模式下 F1、F2 的读数是否相同；闭合三角形和 x、y 两个方向的方程是否都表示合力为 0。"
+ },
+ {
+  "task": "把 θ 调为 60°、G 调为 60 N，读出 F1 和 F2；再把 θ 调为 10°，比较哪一段绳的拉力变化更大。",
+  "keep": "重力 G 不变，研究对象仍是 O 点，只改变 θ。",
+  "watch": "大角度时为什么绳 AO 的拉力明显大于 G；即使各拉力变化，ΣFx 和 ΣFy 是否仍然都是 0。"
+ }
+]
+</script>
+<div class="modebar" id="modes"><button data-mode="triangle" class="on" data-tip="把 F₁、F₂、F₃ 首尾相接，看它们怎样闭合成三角形。">矢量三角形</button><button data-mode="decomp" data-tip="把 F₁ 分解成水平和竖直两个方向，分别检查合力为零。">正交分解</button></div>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="三力平衡交互实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="悬绳 AO 与竖直方向的夹角。角度越大，两段绳的拉力通常越大。"><label><span>角度 θ</span><output id="oth">45°</output></label><input id="inTheta" type="range" min="10" max="60" step="1" value="45"></div>
+<div class="ctl" data-tip="重物所受重力。下方悬绳对 O 点的拉力 F₃ 大小等于 G。"><label><span>重力 G</span><output id="og">60 N</output></label><input id="inG" type="range" min="30" max="100" step="5" value="60"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">绳子轻质且不可伸长，O 点视为质点；改变角度相当于重新布置 A 点位置和绳长。每个分图内部的力矢量按统一比例绘制。</p>
+</section>

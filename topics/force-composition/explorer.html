@@ -1,0 +1,37 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：两个力的平行四边形实验室</h2>
+<p class="sub" style="margin-bottom:8px">拖动两个力的大小和夹角，实时观察平行四边形、对角线合力，以及 0°、90°、180° 的特殊情况。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "先把 F1 调为 60 N、F2 调为 40 N；保持两个力大小不变，把夹角依次调为 0°、60°、90°、180°，每一步都记下合力大小。",
+  "keep": "F1 和 F2 的大小不变，只改变夹角。",
+  "watch": "合力是否始终等于 100 N；夹角越小时合力是否越大；合力大小是否始终在下方“理论范围”内。"
+ },
+ {
+  "task": "把 F1 固定为 60 N、夹角固定为 90°，把 F2 依次调为 20 N、40 N、80 N，每次观察绿色合力箭头和读数。",
+  "keep": "F1 大小和夹角不变，只改变 F2 的大小。",
+  "watch": "合力大小怎样随 F2 改变；合力方向角怎样改变；垂直情形下能否用勾股关系核对读数。"
+ },
+ {
+  "task": "把 F1 和 F2 都调为 50 N，再用按钮或滑杆分别查看夹角 0°、90°、180° 的情形。",
+  "keep": "两个分力的大小都保持 50 N，只改变夹角。",
+  "watch": "三种情况下合力分别是多少；180° 时为什么出现绿色圆圈；用这组数据说明合力不一定比分力大。"
+ },
+ {
+  "task": "把 F1 调为 30 N、F2 调为 70 N，先让夹角为 30°，再改为 150°，对比两次合力大小和方向。",
+  "keep": "F1 和 F2 的大小不变，只改变夹角。",
+  "watch": "150° 时合力是否仍比 70 N 大；绿色对角线偏向哪个分力；方向读数与图中箭头是否一致。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="平行四边形定则交互图"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="第一个力 F1 的大小。蓝色箭头长度按同一比例对应它的大小。"><label><span>F1 大小</span><output id="of1">60 N</output></label><input id="inF1" type="range" min="10" max="100" step="1" value="60" data-tip="拖动改变 F1 的大小。"></div>
+<div class="ctl" data-tip="第二个力 F2 的大小。橙色箭头长度按同一比例对应它的大小。"><label><span>F2 大小</span><output id="of2">40 N</output></label><input id="inF2" type="range" min="10" max="100" step="1" value="40" data-tip="拖动改变 F2 的大小。"></div>
+<div class="ctl" data-tip="F1 与 F2 的夹角。两个力的箭头始终从同一点出发。"><label><span>夹角 θ</span><output id="oth">60°</output></label><input id="inTheta" type="range" min="0" max="180" step="1" value="60" data-tip="拖动改变两个力的夹角。"></div>
+<div class="ctl" data-tip="一键查看三种特殊夹角：同向、垂直、反向。"><label><span>特殊夹角</span></label><div class="modebar" id="angles" style="margin-top:4px"><button data-ang="0" data-tip="两力同向，合力大小等于两力大小之和。">0° 同向</button><button data-ang="90" data-tip="两力垂直，合力可用勾股关系计算。">90° 垂直</button><button data-ang="180" data-tip="两力反向，合力大小等于两力大小之差。">180° 反向</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">物理上所有力都从同一点出发，长度按同一比例绘制；非共线时绿色对角线是合力。0° 或 180° 共线时，箭线为看清而上下错开，物理上仍共线并从同一点出发；绿色标记始终单独表示合力，合力为 0 时用绿色圆圈。屏幕图是矢量关系示意，不是弹簧测力计实物比例。</p>
+</section>

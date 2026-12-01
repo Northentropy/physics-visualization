@@ -1,0 +1,32 @@
+{
+ "id":"potential-difference",
+ "title":"电势差：真正决定静电力做功的差值",
+ "subtitle":"先看 12 步分步导览，再到实验台拖动 A、B 两点和试探电荷，亲手核对 U、q、W 的关系。",
+ "viewBox":"0 0 680 540",
+ "hintX":340,"hintY":270,
+ "startHint":"按播放，看看为什么“差值”比单个电势更重要",
+ "packs":["electric"],
+ "simplifications":"导览和实验台中的电场线、等势线、电荷、路径和数值条都是示意画法；箭头长度只表示同一画面内的相对大小，跨画面不可直接比较。楼高类比只用于理解“零点改变而差值不变”，不表示重力场和静电场是同一种场。实验台把画面按比例映射为米制距离：匀强电场取两板间距 0.10 m，点电荷电场按 1000 px = 1 m 换算；“零点偏移”是演示电势零点可任意选取的附加常量，会同时改变各点电势而不改变电势差。点电荷模型在 r=0 处无定义，拖动点被限制在画面内，过近时提示无定义。实验台只计算静电学量，不模拟真实加速运动，也不考虑重力、空气阻力、辐射和相对论效应。教材例题数值按教材核对：UAB=80 V，UBC=−200 V，UAC=−120 V，q′=−1.5×10⁻⁹ C 时 WAC=1.8×10⁻⁷ J。",
+ "teachingDesign":{
+  "hook":[
+   "从 6 楼走到 8 楼，做功看楼层数还是楼层差？",
+   "先让学生回答教材页边的问题：如果把地面、楼外路面或地下一层叫作“0 层”，6 楼和 8 楼的“高度数值”都会变，但两层之间的高度差不变。把这个冲突迁移到电势：静电力做功究竟看 A、B 两点各自的电势，还是看它们的差值？",
+   "先选不同零点报高度 → 比较高度差 → 把“高度差”换成“电势差”"
+  ],
+  "ladder":[
+   "先定义差值，再连接功，最后用正负号判断方向",
+   "分五步建立概念：先写出 UAB=φA−φB 和 UBA=φB−φA；再用移动零点的例子说明电势差不变；接着由 WAB=EpA−EpB 和 Ep=qφ 推出 WAB=qUAB；然后用 q 与 U 的正负判断静电力做功正负；最后把电势差的大小叫作电压，并用等势面解释“同一等势面上移动不做功”。",
+   "写定义 → 换零点 → 推 W=qU → 看 q、U 正负 → 用电压大小和等势面收束"
+  ],
+  "pit":[
+   "电势差为正，静电力做功就一定为正吗？",
+   "最常见错误是只看 UAB 的正负，忘记 WAB=qUAB 中 q 也有正负；也常把 UAB 与 UBA 当成同一个数，或以为换了零电势点电势差也会变。纠正时固定顺序：先写明起点和终点，算出 UAB；再代入带符号的 q；需要“电压”时再取电势差的绝对值。",
+   "先定 A→B 方向 → 算 UAB → 代入 q 的正负 → 说电压时再取 |UAB|"
+  ]
+ },
+ "sources":[
+  {"url":"https://kinnerfisch.cn/files/ChinaTextbook/%E9%AB%98%E4%B8%AD/%E7%89%A9%E7%90%86/%E4%BA%BA%E6%95%99%E7%89%88-%E4%BA%BA%E6%B0%91%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E7%89%A9%E7%90%86%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%89%E5%86%8C.pdf","label":"人民教育出版社 普通高中教科书·物理必修第三册 第十章第2节《电势差》（教材第31～34页，PDF镜像）","note":"电势差定义 UAB=φA−φB、UBA=−UAB；电势差与零电势点选取无关；WAB=qUAB 的推导；例题数值；等势面与电场线垂直且由电势高处指向电势低处；练习中电子伏等内容。事实核对使用本地教材原件 E:\\物理教科书\\人教版\\必修第三册。"},
+  {"url":"https://openstax.org/books/university-physics-volume-2/pages/6-2-electric-potential","label":"OpenStax University Physics Volume 2 · 6.2 Electric Potential","note":"电势差、电压、伏特单位以及 W=qΔV 的符号约定，用于交叉核对概念表述。"},
+  {"url":"https://openstax.org/books/university-physics-volume-2/pages/6-3-equipotential-lines-and-conductors","label":"OpenStax University Physics Volume 2 · 6.3 Equipotential Lines and Conductors","note":"等势面与电场线垂直、沿等势面移动不做功，用于交叉核对图示表述。"}
+ ]
+}

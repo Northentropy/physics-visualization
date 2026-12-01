@@ -1,0 +1,302 @@
+/* 重力与弹力 · 分步导览。每步开头统一清除上一步残留，再按进度重建当前画面。 */
+registerType('solid',(it,T,o,tp)=>`<g${o}${tp}><circle cx="${it.x}" cy="${it.y}" r="${it.r}" fill="${it.fill}"/>${it.inlabel?T(it.x,it.y,it.inlabel,'tm'):''}${it.label?T(it.x,it.y+(it.labeldy??(it.r+16)),it.label,'ts'):''}</g>`,{centered:true});
+registerType('ring',(it,T,o,tp)=>`<g${o}${tp}><circle cx="${it.x}" cy="${it.y}" r="${it.r}" fill="none" stroke="${it.color}" stroke-width="${it.thickness||18}"/></g>`,{centered:true});
+registerType('hollow',(it,T,o,tp)=>`<g${o}${tp}><circle cx="${it.x}" cy="${it.y}" r="${it.r}" fill="none" stroke="${it.color}" stroke-width="${it.width||3}"/></g>`,{centered:true});
+registerType('lines',(it,T,o,tp)=>`<g${o}${tp}>${it.lines.map(p=>`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${it.color}" stroke-width="${it.width||2.5}" stroke-linecap="round" stroke-linejoin="round"${it.dash?' stroke-dasharray="7 6"':''}/>`).join('')}</g>`);
+registerType('poly',(it,T,o,tp)=>`<g${o}${tp}><polygon points="${it.points.map(p=>p.join(',')).join(' ')}" fill="${it.fill||'none'}" stroke="${it.color||'var(--border-emph)'}" stroke-width="${it.width||2}" stroke-linejoin="round"${it.dash?' stroke-dasharray="6 5"':''}/>${it.label?T(it.lx||it.points[0][0],it.ly||it.points[0][1],it.label,'ts'):''}</g>`);
+registerType('vec',(it,T,o,tp)=>{
+ const dx=it.x2-it.x1,dy=it.y2-it.y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,ah=it.head||12,aw=it.aw||6;
+ const bx=it.x2-ux*ah,by=it.y2-uy*ah,px=-uy,py=ux;
+ const pts=`${it.x2},${it.y2} ${bx+px*aw},${by+py*aw} ${bx-px*aw},${by-py*aw}`;
+ const lx=(it.x1+it.x2)/2+(it.lx||0),ly=(it.y1+it.y2)/2+(it.ly||0);
+ return `<g${o}${tp}><line x1="${it.x1}" y1="${it.y1}" x2="${bx}" y2="${by}" stroke="${it.color}" stroke-width="${it.width||4}" stroke-linecap="round"${it.dash?' stroke-dasharray="7 6"':''}/><polygon points="${pts}" fill="${it.color}"/>${it.label?T(lx,ly,it.label,it.lc||'tm'):''}</g>`;
+});
+registerType('spring',(it,T,o,tp)=>{
+ const lead=9,n=(it.coils||7)*2,inner=Math.max(8,it.len-lead*2);
+ let pts=[];
+ if(it.orient==='h'){
+  pts=[[it.x,it.y],[it.x+lead,it.y]];
+  for(let i=1;i<n;i++){const f=i/n,off=(i%2?it.amp:-it.amp);pts.push([it.x+lead+inner*f,it.y+off])}
+  pts.push([it.x+lead+inner,it.y],[it.x+it.len,it.y]);
+ }else{
+  pts=[[it.x,it.y],[it.x,it.y+lead]];
+  for(let i=1;i<n;i++){const f=i/n,off=(i%2?it.amp:-it.amp);pts.push([it.x+off,it.y+lead+inner*f])}
+  pts.push([it.x,it.y+lead+inner],[it.x,it.y+it.len]);
+ }
+ return `<g${o}${tp}><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${it.color}" stroke-width="${it.width||3.5}" stroke-linecap="round" stroke-linejoin="round"/>${it.label?T(it.x+(it.lx||0),it.y+(it.ly||0),it.label,'ts'):''}</g>`;
+});
+const GE_AMBER='#d97706',GE_BLUE='#0284c7',GE_GREEN='#059669',GE_RED='#dc2626',GE_PURPLE='#7c3aed',GE_GRAY='#64748b',GE_PINK='#db2777';
+const wipe=(S,u)=>delList(S,u,Object.keys(S),0,.2);
+const crossLines=(x,y,r=11)=>[[[x-r,y],[x+r,y]],[[x,y-r],[x,y+r]]];
+const GE_SHAPE=[[-42,-48],[0,-66],[38,-45],[56,-8],[28,12],[44,56],[4,64],[-30,48],[-56,12]];
+const centroidOf=pts=>{let a=0,cx=0,cy=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],cr=p[0]*q[1]-q[0]*p[1];a+=cr;cx+=(p[0]+q[0])*cr;cy+=(p[1]+q[1])*cr}a/=2;return [cx/(6*a),cy/(6*a)]};
+const rotPt=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
+const roundPts=pts=>pts.map(p=>[Math.round(p[0]),Math.round(p[1])]);
+function scaleMovePts(base,scale,tx,ty){return roundPts(base.map(p=>[p[0]*scale+tx,p[1]*scale+ty]))}
+function hangingPts(base,holeI,scale,ax,ay){
+ const pts=base.map(p=>[p[0]*scale,p[1]*scale]),c=centroidOf(pts),h=pts[holeI];
+ const ang=Math.PI/2-Math.atan2(c[1]-h[1],c[0]-h[0]);
+ const rp=pts.map(p=>rotPt(p,ang)),rh=rotPt(h,ang);
+ return roundPts(rp.map(p=>[p[0]+ax-rh[0],p[1]+ay-rh[1]]));
+}
+function rayThrough(a,c,forward){
+ const dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy)||1;
+ return [[Math.round(a[0]),Math.round(a[1])],[Math.round(c[0]+dx/l*forward),Math.round(c[1]+dy/l*forward)]];
+}
+
+chapter('1 · 力与重力');
+step(11,'蓝色箭头表示力。力是一个物体对另一个物体的作用：踢球让球由静到动，说明力能改变运动状态；压海绵使形状改变，说明力能使物体发生形变。',(S,u)=>{
+ add(S,seg(u,0,.2),'s1title',text(340,66,'力的两种作用效果','th','力能改变物体的运动状态，也能使物体发生形变。'));
+ add(S,seg(u,.08,.3),'s1split',{type:'lines',lines:[[[340,105],[340,438]]],color:'var(--border-emph)',width:1.5,dash:true,x:340,y:105,w:1,h:333,tip:'左边看运动状态改变，右边看形状改变。'});
+ const bx=125+105*seg(u,.18,.78),by=292;
+ add(S,seg(u,.12,.35),'s1ghost',{type:'solid',x:125,y:by,r:29,fill:'rgba(100,116,139,.18)',tip:'灰色虚影表示足球原来的位置。'});
+ add(S,seg(u,.12,.4),'s1ball',{type:'solid',x:bx,y:by,r:29,fill:GE_BLUE,inlabel:'球',tip:'足球受力后由静止开始运动。'});
+ add(S,seg(u,.22,.55),'s1force',{type:'vec',x1:bx,y1:292,x2:bx+70,y2:292,color:GE_BLUE,width:5,label:'力',ly:-24,tip:'蓝色箭头从球心画出，表示足球受到的力；把力画在物体中心是为了清楚表示受力物体。'});
+ add(S,seg(u,.48,.82),'s1speed',{type:'vec',x1:bx+8,y1:330,x2:bx+78,y2:330,color:GE_RED,width:4,label:'运动起来',ly:26,tip:'速度从无到有，运动状态改变。'});
+ add(S,seg(u,.6,.9),'s1left',text(180,428,'改变运动状态','th','速度大小或方向发生改变，都叫运动状态改变。'));
+ const squish=seg(u,.28,.68),sph=92-30*squish;
+ add(S,seg(u,.25,.5),'s1sponge0',box(430,215,140,92,'frame','','线框表示海绵未被压时的原来形状。'));
+ add(S,seg(u,.25,.5),'s1orig',text(500,330,'线框：原来的形状','ts','海绵未被压时的高度。'));
+ const sy1=215+(92-sph);
+ add(S,seg(u,.25,.55),'s1sponge',{type:'poly',points:[[445,sy1],[555,sy1],[555,sy1+sph],[445,sy1+sph]],fill:'rgba(217,119,6,.35)',color:GE_AMBER,width:2,tip:'橙色海绵被压后高度变小，形状发生改变。'});
+ add(S,seg(u,.34,.62),'s1spongel',text(500,sy1+sph/2,'海绵','tm','被压缩后的海绵。'));
+ add(S,seg(u,.28,.62),'s1press',{type:'vec',x1:500,y1:sy1-75,x2:500,y2:sy1,color:GE_BLUE,width:5,label:'力',lx:34,ly:0,tip:'蓝色箭头从海绵上表面的接触位置画出，表示手对海绵施加的压力。'});
+ add(S,seg(u,.62,.9),'s1right',text(500,428,'使物体发生形变','th','形状或体积的改变叫作形变，下一步还会详细学习。'));
+});
+step(12,'红色有向线段表示力：长短表示大小，箭头指向表示方向，箭尾或箭头处表示作用点。左图按标度准确画出是力的图示；右图只画作用点和方向，是力的示意图。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s2title',text(340,64,'用有向线段表示力','th','力有大小、方向和作用点三个要素。'));
+ add(S,seg(u,.08,.32),'s2scalebox',box(62,135,112,178,'frame','','力的图示必须先选定标度。'));
+ add(S,seg(u,.14,.4),'s2scale',{type:'vec',x1:118,y1:180,x2:118,y2:230,color:GE_GRAY,width:4,tip:'这一段长度表示 2 N。'}); 
+ add(S,seg(u,.2,.45),'s2scalet',text(118,260,'标度：2 N','tm','按同一标度，6 N 应画成这段的 3 倍长。'));
+ add(S,seg(u,.2,.45),'s2scaleh',text(118,150,'标度','th','先规定多长表示多少牛。'));
+ add(S,seg(u,.2,.45),'s2ball',{type:'solid',x:330,y:225,r:37,fill:GE_AMBER,label:'球',labeldy:-50,tip:'球所受重力大小为 6 N。'});
+ add(S,seg(u,.3,.68),'s2gvec',{type:'vec',x1:330,y1:225,x2:330,y2:375,color:GE_RED,width:6,label:'G = 6 N',lx:58,ly:0,tip:'红色有向线段按标度画出：150 个单位长度对应 6 N。'});
+ add(S,seg(u,.46,.75),'s2point',{type:'solid',x:330,y:225,r:5,fill:'#111827',tip:'箭尾所在处表示力的作用点。'});
+ add(S,seg(u,.56,.84),'s2ele1',text(258,438,'大小：看线段长短','tm','线段长度按标度对应力的大小。'));
+ add(S,seg(u,.64,.92),'s2ele2',text(330,478,'方向：看箭头 · 作用点：看箭尾或箭头','tm','这三项合称力的三要素。'));
+ add(S,seg(u,.52,.78),'s2mini',{type:'solid',x:548,y:205,r:26,fill:GE_AMBER,tip:'力的示意图中的小球。'});
+ add(S,seg(u,.58,.86),'s2miniv',{type:'vec',x1:548,y1:205,x2:548,y2:290,color:GE_RED,width:5,label:'G',lx:28,tip:'力的示意图只画作用点和方向，不要求按标度准确表示大小。'});
+ add(S,seg(u,.72,.96),'s2minit',text(548,330,'示意图：不严格标度','tm','只需要明确表示力的作用点和方向。'));
+});
+step(12,'由于地球的吸引而使物体受到的力叫作重力，施力物体是地球，方向竖直向下。物体受到的重力 G 与质量 m 的关系是 G=mg，其中 g 是自由落体加速度。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s3title',text(340,62,'重力：地球对物体的吸引作用','th','重力的施力物体是地球，受力物体是所研究的物体。'));
+ add(S,seg(u,.1,.3),'s3ground',{type:'lines',lines:[[[60,425],[620,425]]],color:GE_GRAY,width:4,x:60,y:425,w:560,h:2,tip:'地面附近的示意图。'});
+ const fy=145+70*seg(u,.22,.85);
+ add(S,seg(u,.12,.35),'s3obj',{type:'solid',x:180,y:fy,r:28,fill:GE_AMBER,inlabel:'m',tip:'橙色小球表示质量为 m 的物体。'});
+ add(S,seg(u,.18,.42),'s3path',{type:'lines',lines:[[[180,120],[180,405]]],color:GE_GRAY,width:2,dash:true,x:180,y:120,w:1,h:285,tip:'灰虚线表示竖直方向。'});
+ add(S,seg(u,.28,.62),'s3g',{type:'vec',x1:180,y1:fy,x2:180,y2:fy+105,color:GE_RED,width:5,label:'G',lx:26,tip:'红色箭头从物体中心画出，表示物体受到的重力，方向竖直向下。'});
+ add(S,seg(u,.32,.6),'s3earth',{type:'solid',x:590,y:350,r:42,fill:GE_BLUE,label:'地球',tip:'重力的施力物体是地球。'});
+ add(S,seg(u,.5,.82),'s3card',box(285,142,240,170,'frame','','G=mg 是重力大小与质量的关系。'));
+ add(S,seg(u,.56,.84),'s3form',text(405,190,'G = mg','th','G 的单位是牛顿（N），m 的单位是千克（kg）。'));
+ add(S,seg(u,.66,.92),'s3units',text(405,232,'g 的单位：N/kg','tm','g 是自由落体加速度，也常写成 9.8 m/s²。'));
+ add(S,seg(u,.72,.96),'s3units2',text(405,264,'1 N/kg = 1 m/s²','tm','两种写法在力学单位制中等价。'));
+ add(S,seg(u,.78,1),'s3note',text(340,484,'自由下落且不计空气阻力时，物体只受重力作用','tm','这是教材对自由落体运动条件的表述。'));
+});
+step(12,'竖直向下不是泛泛的“垂直向下”，而是沿铅垂线指向地面（近似指向地心）。斜面上铅垂线依然竖直；“垂直”必须说明垂直于哪个面，不能代替“竖直”，这是易错点。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.25),'s4title',text(340,62,'竖直向下 ≠ 垂直向下','th','竖直向下以铅垂线为准，不以某个接触面为准。'));
+ add(S,seg(u,.1,.32),'s4ceil',{type:'lines',lines:[[[90,95],[260,95]]],color:GE_GRAY,width:4,x:90,y:95,w:170,h:2,tip:'铅垂线上端固定。'});
+ add(S,seg(u,.16,.45),'s4plumb',{type:'lines',lines:[[[175,95],[175,330]]],color:GE_GRAY,width:2.5,dash:true,x:175,y:95,w:1,h:235,tip:'灰虚线表示铅垂线，静止时悬线沿竖直方向。'});
+ add(S,seg(u,.3,.6),'s4bob',{type:'solid',x:175,y:350,r:18,fill:GE_AMBER,label:'铅锤',tip:'铅锤静止时，悬线方向就是竖直方向。'});
+ add(S,seg(u,.36,.66),'s4down',{type:'vec',x1:205,y1:170,x2:205,y2:310,color:GE_RED,width:5,label:'竖直向下',lx:60,tip:'重力方向沿铅垂线向下。'});
+ add(S,seg(u,.42,.68),'s4slope',{type:'poly',points:[[330,410],[590,285],[640,410]],fill:'rgba(100,116,139,.15)',color:GE_GRAY,width:2.5,tip:'灰色斜面只是一个接触面。接触面倾斜时，竖直方向并不垂直于它。'});
+ add(S,seg(u,.5,.78),'s4block',{type:'poly',points:[[445,300],[510,278],[530,315],[465,337]],fill:'rgba(2,132,199,.25)',color:GE_BLUE,width:2,tip:'斜面上的物体。'});
+ add(S,seg(u,.56,.84),'s4vertical',{type:'vec',x1:480,y1:230,x2:480,y2:350,color:GE_RED,width:5,label:'重力方向',lx:70,tip:'即使在斜面上，重力仍然竖直向下。'});
+ add(S,seg(u,.62,.9),'s4wrong',{type:'vec',x1:420,y1:228,x2:470,y2:318,color:GE_PURPLE,width:4,dash:true,label:'垂直斜面',lx:-72,ly:-12,tip:'紫色虚线表示“垂直于斜面向下”的错误理解，它不是重力方向。'});
+ add(S,seg(u,.72,.95),'s4x1',{type:'lines',lines:[[[438,270],[466,298]],[[466,270],[438,298]]],color:GE_RED,width:4,x:438,y:270,w:28,h:28,tip:'红叉表示这种说法错误。'});
+ add(S,seg(u,.82,1),'s4note',text(340,485,'判断重力方向：看铅垂线，不看接触面','th','“垂直”必须说明垂直于哪个面，不能代替“竖直”。'));
+});
+step(12,'灰色小箭头表示物体各部分所受重力。从效果上看，可认为这些重力集中于一点，这一点叫重心，图中用橙点标记。均匀细棒在中点、均匀球体在球心、均匀圆柱体在轴线中点。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.24),'s5title',text(340,62,'重心：重力作用的等效集中点','th','从效果上看，可认为物体各部分受到的重力集中于重心。'));
+ const small=(x,y,id)=>add(S,seg(u,.15,.45),id,{type:'vec',x1:x,y1:y,x2:x,y2:y+32,color:GE_GRAY,width:2.5,head:8,aw:4,tip:'灰色小箭头表示物体某一部分受到的重力。'});
+ add(S,seg(u,.12,.35),'s5rod',box(72,230,150,30,'gray','','均匀细直棒。'));
+ small(102,250,'s5r1');small(147,250,'s5r2');small(192,250,'s5r3');
+ add(S,seg(u,.48,.78),'s5c1',{type:'solid',x:147,y:245,r:7,fill:GE_AMBER,tip:'橙点表示重心。均匀细棒的重心在棒的中点。'});
+ add(S,seg(u,.55,.84),'s5rodlabel',text(147,326,'均匀细棒','tm','重心在棒的中点。'));
+ add(S,seg(u,.16,.38),'s5ball',{type:'solid',x:340,y:245,r:58,fill:'rgba(2,132,199,.28)',tip:'均匀球体。'});
+ small(315,225,'s5b1');small(365,225,'s5b2');small(340,265,'s5b3');
+ add(S,seg(u,.55,.84),'s5c2',{type:'solid',x:340,y:245,r:7,fill:GE_AMBER,tip:'均匀球体的重心在球心。'});
+ add(S,seg(u,.6,.88),'s5balllabel',text(340,326,'均匀球体','tm','重心在球心。'));
+ add(S,seg(u,.16,.38),'s5cyl',box(480,205,125,86,'frame','','均匀圆柱体的侧面示意。'));
+ add(S,seg(u,.2,.42),'s5axis',{type:'lines',lines:[[[480,248],[605,248]]],color:GE_BLUE,width:2,dash:true,x:480,y:248,w:125,h:1,tip:'蓝色虚线是圆柱体的轴线。'});
+ small(510,270,'s5y1');small(565,270,'s5y2');
+ add(S,seg(u,.62,.9),'s5c3',{type:'solid',x:542,y:248,r:7,fill:GE_AMBER,tip:'均匀圆柱体的重心在轴线的中点。'});
+ add(S,seg(u,.64,.9),'s5cyllabel',text(542,326,'均匀圆柱体','tm','重心在轴线的中点。'));
+ add(S,seg(u,.72,.96),'s5lab',text(340,406,'均匀规则物体：重心在几何中心','th','质量均匀分布且形状规则时，重心最容易确定。'));
+ add(S,seg(u,.82,1),'s5note',text(340,470,'重心不是多出来的一个物体，而是等效作用点','tm','它体现“各部分重力集中作用于一点”的等效思想。'));
+});
+step(11,'重心位置跟形状和质量分布有关：均匀规则物体在几何中心；载重汽车装货多少、位置改变，重心也会移动。圆环的重心在环心，甚至不在物体本身上。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.24),'s6title',text(340,64,'重心在哪里？看形状，也看质量分布','th','质量均匀分布的物体，重心位置只跟形状有关。'));
+ add(S,seg(u,.12,.38),'s6ringbody',{type:'ring',x:155,y:267,r:65,thickness:26,color:GE_BLUE,tip:'蓝色圆环。材料只分布在环上，环心处没有材料。'});
+ add(S,seg(u,.32,.62),'s6ringc',{type:'lines',lines:crossLines(155,267,13),color:GE_AMBER,width:4,x:142,y:254,w:26,h:26,tip:'橙色十字标记重心。圆环的重心在环心，不在物体材料上。'});
+ add(S,seg(u,.45,.75),'s6ringl',text(155,390,'圆环：重心可以在物体外','tm','重心是等效作用点，不要求一定落在材料上。'));
+ const shift=55*seg(u,.4,.82);
+ add(S,seg(u,.18,.42),'s6truck',box(375,260,215,72,'gray','','汽车本身和货物共同组成研究对象。'));
+ add(S,seg(u,.2,.44),'s6truckname',text(482,278,'载重汽车','tm','汽车本身和货物共同组成研究对象。'));
+ add(S,seg(u,.18,.42),'s6wheel1',{type:'solid',x:420,y:340,r:15,fill:GE_GRAY,tip:'车轮示意。'});
+ add(S,seg(u,.18,.42),'s6wheel2',{type:'solid',x:545,y:340,r:15,fill:GE_GRAY,tip:'车轮示意。'});
+ add(S,seg(u,.3,.62),'s6cargo',box(402+shift,208,86,52,'frame','货物','货物的装载位置改变，汽车整体的质量分布也改变。'));
+ add(S,seg(u,.46,.82),'s6cgmove',{type:'vec',x1:465,y1:302,x2:520,y2:302,color:GE_AMBER,width:4,tip:'装货位置改变时，整车重心位置随之改变。'});
+ add(S,seg(u,.5,.84),'s6cg1',{type:'lines',lines:crossLines(465,302,8),color:GE_GRAY,width:3,x:457,y:294,w:16,h:16,tip:'灰十字表示原来的整车重心位置。'});
+ add(S,seg(u,.58,.9),'s6cg2',{type:'lines',lines:crossLines(520,302,9),color:GE_AMBER,width:3.5,x:511,y:293,w:18,h:18,tip:'橙十字表示货物移动后的整车重心位置。'});
+ add(S,seg(u,.62,.92),'s6cglabel',text(493,356,'重心移动','tm','货物位置改变，整车重心也移动。'));
+ add(S,seg(u,.68,.95),'s6truckl',text(482,405,'载重汽车：重心随装载改变','tm','质量分布不均匀时，重心由形状和质量分布共同决定。'));
+ add(S,seg(u,.82,1),'s6note',text(340,484,'均匀规则 → 几何中心；不均匀或形状复杂 → 要重新确定','th','橙色十字是重心的标记。'));
+});
+step(12,'不规则薄板可用悬挂法找重心：先从 A 点悬挂，静止时重心必在过 A 的竖直线 AB 上；再换 D 点悬挂得到竖直线 DE。把两次画线叠在同一薄板上，交点 C 就是重心。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.2),'s7title',text(340,58,'悬挂法：两次真实悬挂，再叠画找交点','th','静止悬挂时，重力与悬线拉力平衡，重心必在悬线的竖直延长线上。'));
+ const p1=hangingPts(GE_SHAPE,0,.72,150,138),p2=hangingPts(GE_SHAPE,2,.72,360,138);
+ add(S,seg(u,.08,.28),'s7stands',{type:'lines',lines:[[[105,104],[195,104]],[[315,104],[405,104]]],color:GE_GRAY,width:5,x:105,y:104,w:300,h:1,tip:'上方横杆用来悬挂薄板。'});
+ add(S,seg(u,.12,.34),'s7hang1',{type:'poly',points:p1,fill:'rgba(2,132,199,.16)',color:GE_BLUE,width:2.5,tip:'第一次真实悬挂：薄板绕 A 点摆动，静止后重心位于 A 点正下方。'});
+ add(S,seg(u,.18,.42),'s7hang2',{type:'poly',points:p2,fill:'rgba(5,150,105,.13)',color:GE_GREEN,width:2.5,tip:'第二次真实悬挂：改从 D 点悬挂，薄板会转成另一种姿态。'});
+ add(S,seg(u,.16,.38),'s7string1',{type:'lines',lines:[[[150,104],[150,138]]],color:GE_GRAY,width:2.5,x:150,y:104,w:1,h:34,tip:'悬线竖直。'});
+ add(S,seg(u,.22,.44),'s7string2',{type:'lines',lines:[[[360,104],[360,138]]],color:GE_GRAY,width:2.5,x:360,y:104,w:1,h:34,tip:'悬线竖直。'});
+ add(S,seg(u,.2,.48),'s7a',{type:'solid',x:150,y:138,r:6,fill:GE_PURPLE,label:'A',tip:'第一次悬挂点 A。'});
+ add(S,seg(u,.26,.52),'s7d',{type:'solid',x:360,y:138,r:6,fill:GE_GREEN,label:'D',tip:'第二次悬挂点 D。'});
+ add(S,seg(u,.3,.68),'s7ab',{type:'lines',lines:[[[150,138],[150,292]]],color:GE_PURPLE,width:2.5,dash:true,x:150,y:138,w:1,h:154,tip:'第一次静止时画下的竖直线 AB。'});
+ add(S,seg(u,.36,.72),'s7de',{type:'lines',lines:[[[360,138],[360,292]]],color:GE_GREEN,width:2.5,dash:true,x:360,y:138,w:1,h:154,tip:'第二次静止时画下的竖直线 DE。'});
+ add(S,seg(u,.42,.72),'s7bl',text(164,294,'B','tm','竖直线 AB 的另一端标记。'));
+ add(S,seg(u,.46,.76),'s7el',text(374,294,'E','tm','竖直线 DE 的另一端标记。'));
+ add(S,seg(u,.48,.78),'s7lab1',text(150,330,'第一次：从 A 悬挂','ts','薄板静止后，竖直线穿过重心。'));
+ add(S,seg(u,.5,.8),'s7lab2',text(360,330,'第二次：从 D 悬挂','ts','换点悬挂得到另一条竖直线。'));
+ const po=scaleMovePts(GE_SHAPE,.62,545,282),co=centroidOf(po),ao=po[0],doo=po[2];
+ add(S,seg(u,.56,.84),'s7overlay',{type:'poly',points:po,fill:'rgba(217,119,6,.13)',color:GE_AMBER,width:2.5,tip:'把两次画线叠回同一块薄板；这里线条相对页面倾斜，是因为薄板被摆回同一方向。'});
+ add(S,seg(u,.62,.9),'s7abo',{type:'lines',lines:[rayThrough(ao,co,90)],color:GE_PURPLE,width:2.4,dash:true,x:470,y:210,w:150,h:150,tip:'叠画后的第一次画线 AB。'});
+ add(S,seg(u,.66,.94),'s7deo',{type:'lines',lines:[rayThrough(doo,co,90)],color:GE_GREEN,width:2.4,dash:true,x:470,y:210,w:150,h:150,tip:'叠画后的第二次画线 DE。'});
+ add(S,seg(u,.72,1),'s7center',{type:'lines',lines:crossLines(co[0],co[1],10),color:GE_RED,width:4,x:co[0]-10,y:co[1]-10,w:20,h:20,tip:'两条线的交点 C 就是薄板重心。'});
+ add(S,seg(u,.78,1),'s7cl',text(610,272,'C：重心','th','C 是 AB 与 DE 的交点。'));
+ add(S,seg(u,.8,1),'s7lab3',text(545,388,'叠画结果','ts','两块演示薄板上的竖直线叠到同一薄板。'));
+ add(S,seg(u,.82,1),'s7tip',text(340,450,'竖直线按悬挂时相对地面的方向画；叠画后在同一薄板上可能倾斜','ts','“竖直”指画线当时相对地面竖直。'));
+ add(S,seg(u,.86,1),'s7note',text(340,494,'一次悬挂定一条线，两次悬挂定一个点','tm','利用的是二力平衡和重力作用线通过重心。'));
+});
+
+chapter('2 · 弹力');
+step(11,'推、拉、提、举等相互作用常发生在物体接触时，拉力、压力、支持力都叫接触力。物体在力的作用下形状或体积发生改变，这种变化叫作形变；有些形变明显，有些很微小。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s8title',text(340,62,'接触力与形变','th','拉力、压力、支持力都是接触力。'));
+ add(S,seg(u,.1,.32),'s8floor',{type:'lines',lines:[[[55,350],[300,350]],[[370,350],[625,350]]],color:GE_GRAY,width:4,x:55,y:350,w:570,h:2,tip:'地面。'});
+ add(S,seg(u,.12,.36),'s8box',box(145,282,96,66,'gray','箱子','箱子与人通过绳子接触。'));
+ add(S,seg(u,.18,.48),'s8rope',{type:'lines',lines:[[[72,304],[145,304]]],color:GE_PURPLE,width:4,x:72,y:304,w:73,h:1,tip:'紫色线表示绳子。'});
+ add(S,seg(u,.25,.58),'s8pull',{type:'vec',x1:145,y1:304,x2:82,y2:304,color:GE_BLUE,width:4,label:'拉力',ly:-24,tip:'蓝色箭头从箱子和绳的连接处画出；绳对箱子的拉力沿绳向左，是接触力。'});
+ add(S,seg(u,.28,.55),'s8hand',{type:'solid',x:62,y:304,r:13,fill:GE_AMBER,tip:'手拉着绳子。'});
+ const squish=seg(u,.32,.72),h0=88,h=h0-28*squish;
+ add(S,seg(u,.32,.55),'s8shape0',box(440,260,120,88,'frame','','线框表示海绵原来的形状。'));
+ add(S,seg(u,.32,.55),'s8orig',text(500,372,'线框：原形状','ts','未被压时的高度。'));
+ const sy8=260+(h0-h);
+ add(S,seg(u,.32,.62),'s8shape',{type:'poly',points:[[452,sy8],[548,sy8],[548,sy8+h],[452,sy8+h]],fill:'rgba(217,119,6,.35)',color:GE_AMBER,width:2,tip:'橙色海绵受压后高度变小。'});
+ add(S,seg(u,.42,.68),'s8shapel',text(500,sy8+h/2,'海绵','tm','被压缩后的海绵。'));
+ add(S,seg(u,.42,.76),'s8press',{type:'vec',x1:500,y1:sy8-76,x2:500,y2:sy8,color:GE_BLUE,width:5,label:'压力',lx:44,tip:'蓝色箭头从海绵上表面的接触位置画出，表示手对海绵的压力，压力也是接触力。'});
+ add(S,seg(u,.68,.94),'s8def',text(340,428,'形状或体积的改变 → 形变','th','有些形变肉眼明显，有些必须用放大方法才能观察。'));
+ add(S,seg(u,.78,1),'s8micro',text(340,480,'桌面、玻璃也会被压出微小形变，只是不易觉察','tm','教材用平面镜反射光点或特殊光通过有机玻璃来观察微小形变。'));
+});
+step(12,'绿色箭头表示弹力。发生弹性形变的物体要恢复原状，会对与它接触的物体产生弹力。判断方向要先明确是谁形变、哪个物体受力：弹力方向与形变物体恢复原状的趋势一致，产生条件是接触加弹性形变。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s9title',text(340,60,'弹力来自“想恢复原状”的形变物体','th','弹力产生的条件：接触 + 弹性形变。'));
+ add(S,seg(u,.1,.3),'s9wall1',box(590,115,32,120,'gray','墙','弹簧右端固定。'));
+ add(S,seg(u,.12,.34),'s9cart1',box(110,168,105,58,'gray','小车','与弹簧接触的小车。'));
+ add(S,seg(u,.16,.44),'s9spr1',{type:'spring',x:215,y:195,len:375,orient:'h',coils:9,amp:16,color:GE_BLUE,width:3.5,tip:'蓝色弹簧两端分别连接小车和墙，当前处于被拉长状态。'});
+ add(S,seg(u,.22,.5),'s9nat1',{type:'lines',lines:[[[215,132],[505,132]]],color:GE_GRAY,width:2,dash:true,x:215,y:132,w:290,h:1,tip:'灰虚线标出未形变时的大致长度；实际弹簧比它长，所以被拉长。'});
+ add(S,seg(u,.34,.72),'s9f1',{type:'vec',x1:215,y1:197,x2:295,y2:197,color:GE_GREEN,width:5,label:'弹力 F',ly:-42,tip:'绿色箭头从弹簧与小车的接触位置画出。被拉长的弹簧要收缩恢复，对小车产生向右的拉力。'});
+ add(S,seg(u,.52,.86),'s9txt1',text(340,265,'拉长：弹簧要收缩，对小车施加向右的拉力','tm','先明确是弹簧形变、小车受力，再判断弹力方向。'));
+ add(S,seg(u,.22,.42),'s9wall2',box(56,330,32,118,'gray','墙','弹簧左端固定。'));
+ const comp=seg(u,.48,.82),cartX=310-55*comp,len2=cartX-88;
+ add(S,seg(u,.25,.48),'s9cart2',box(cartX,383,105,58,'gray','小车','与弹簧接触的小车。压缩弹簧时，小车被推向墙的一侧。'));
+ add(S,seg(u,.28,.58),'s9spr2',{type:'spring',x:88,y:410,len:len2,orient:'h',coils:7,amp:16,color:GE_BLUE,width:3.5,tip:'蓝色弹簧两端接触墙和小车，当前处于被压缩状态。'});
+ add(S,seg(u,.34,.68),'s9nat2',{type:'lines',lines:[[[88,462],[378,462]],[[88,454],[88,470]],[[378,454],[378,470]]],color:GE_GRAY,width:2,dash:true,x:88,y:454,w:290,h:16,tip:'灰色虚线标出弹簧未形变时的原长；当前长度比它短，所以被压缩。'});
+ add(S,seg(u,.42,.72),'s9nat2l',text(438,462,'虚线：原长','ts','与原长比较，可看出弹簧被压缩。'));
+ add(S,seg(u,.58,.92),'s9f2',{type:'vec',x1:cartX+52,y1:412,x2:cartX+142,y2:412,color:GE_GREEN,width:5,label:'弹力 F',ly:-48,tip:'绿色箭头从小车中心画出。被压缩的弹簧要伸长恢复，对小车产生向右的推力。'});
+ add(S,seg(u,.76,1),'s9cond',text(340,500,'产生条件：接触 ＋ 弹性形变','th','只接触而没有弹性形变，不会产生弹力。'));
+});
+step(12,'判断弹力方向要先明确受力物体：压力和支持力垂直于接触面；绳子的拉力沿绳，并指向绳子收缩的方向。压力作用在被压的物体上，支持力作用在被支持的物体上。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s10title',text(340,60,'弹力方向：看接触面，或看绳','th','绿色箭头表示弹力。'));
+ add(S,seg(u,.1,.3),'s10floor',{type:'lines',lines:[[[55,330],[220,330]]],color:GE_GRAY,width:4,x:55,y:330,w:165,h:2,tip:'水平接触面。'});
+ add(S,seg(u,.16,.38),'s10block',box(94,270,88,58,'gray','物体','水平面上的物体。'));
+ add(S,seg(u,.28,.6),'s10n1',{type:'vec',x1:138,y1:328,x2:138,y2:248,color:GE_GREEN,width:5,label:'支持力',lx:55,tip:'绿色箭头从物体与地面的接触处画出。支持力作用在物体上，垂直于水平接触面向上。'});
+ add(S,seg(u,.36,.66),'s10p1',{type:'vec',x1:164,y1:330,x2:164,y2:382,color:GE_GREEN,width:4,label:'压力',lx:42,tip:'绿色箭头从地面接触处画出。物体对地面的压力作用在地面上，垂直于接触面向下。'});
+ add(S,seg(u,.44,.72),'s10who1',text(202,276,'受力：物体','ts','支持力作用在被支持的物体上。'));
+ add(S,seg(u,.48,.76),'s10who2',text(214,386,'受力：地面','ts','压力作用在被压的地面上。'));
+ add(S,seg(u,.48,.78),'s10cap1',text(138,442,'垂直于接触面','tm','压力和支持力都这样判断。'));
+ add(S,seg(u,.12,.34),'s10slope',{type:'poly',points:[[270,365],[455,285],[500,365]],fill:'rgba(100,116,139,.14)',color:GE_GRAY,width:2.5,tip:'斜面接触面。'});
+ add(S,seg(u,.2,.45),'s10blk2',{type:'poly',points:[[354,283],[414,262],[432,296],[372,317]],fill:'rgba(2,132,199,.22)',color:GE_BLUE,width:2,tip:'斜面上的物体。'});
+ add(S,seg(u,.38,.7),'s10n2',{type:'vec',x1:402,y1:306,x2:362,y2:244,color:GE_GREEN,width:5,label:'支持力',lx:-54,tip:'绿色箭头从物体与斜面的接触处画出。支持力作用在斜面上的物体，垂直于斜面，不是竖直向上。'});
+ add(S,seg(u,.48,.74),'s10who3',text(385,410,'支持力受力物体：斜面上的物体','ts','先明确受力物体，再画支持力方向。'));
+ add(S,seg(u,.52,.8),'s10cap2',text(385,442,'斜面上也不是“竖直向上”','tm','仍然垂直于接触面。'));
+ add(S,seg(u,.16,.38),'s10rope',{type:'lines',lines:[[[575,120],[575,265]]],color:GE_PURPLE,width:4,x:575,y:120,w:1,h:145,tip:'紫色竖直线表示绳子。'});
+ add(S,seg(u,.24,.5),'s10hang',box(535,265,80,58,'gray','物体','绳下悬挂的物体。'));
+ add(S,seg(u,.42,.74),'s10t',{type:'vec',x1:575,y1:264,x2:575,y2:190,color:GE_GREEN,width:5,label:'拉力',lx:42,tip:'绳对物体的拉力沿绳向上，即指向绳子收缩的方向。'});
+ add(S,seg(u,.6,.88),'s10cap3',text(575,442,'绳的拉力沿绳','tm','指向绳子收缩的方向。'));
+ add(S,seg(u,.76,1),'s10sum',text(340,503,'先找接触面或绳 → 再按恢复趋势定方向','th','不要凭感觉随手画箭头。'));
+});
+step(11,'撤去作用力后能恢复原状的形变叫弹性形变；形变过大、超过弹性限度，撤去作用力后不能完全恢复原状。弹簧实验只在弹性限度内讨论，超过限度，原来的比例关系不再可靠。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s11title',text(340,60,'弹性形变与弹性限度','th','能不能恢复原状，是判断是否仍为弹性形变的关键。'));
+ add(S,seg(u,.08,.25),'s11h1',text(90,116,'原状','tm','未受拉力时的弹簧。'));
+ add(S,seg(u,.08,.25),'s11h2',text(330,116,'拉伸中','tm','受拉力而伸长。'));
+ add(S,seg(u,.08,.25),'s11h3',text(570,116,'撤去拉力','tm','撤去作用力后的形状。'));
+ add(S,seg(u,.12,.32),'s11a1',{type:'spring',x:52,y:155,len:105,orient:'h',coils:6,amp:12,color:GE_BLUE,width:3,tip:'原来的弹簧长度。'});
+ add(S,seg(u,.22,.48),'s11a2',{type:'spring',x:255,y:155,len:155,orient:'h',coils:6,amp:12,color:GE_BLUE,width:3,tip:'在弹性限度内被拉长。'});
+ add(S,seg(u,.5,.78),'s11a3',{type:'spring',x:522,y:155,len:105,orient:'h',coils:6,amp:12,color:GE_GREEN,width:3,tip:'撤去拉力后恢复原长，这是弹性形变。'});
+ add(S,seg(u,.56,.84),'s11ok',text(340,205,'能恢复原状 → 弹性形变','th','绿色表示恢复原状。'));
+ add(S,seg(u,.62,.88),'s11b1',{type:'spring',x:52,y:310,len:105,orient:'h',coils:6,amp:12,color:GE_BLUE,width:3,tip:'原来的弹簧长度。'});
+ add(S,seg(u,.66,.92),'s11b2',{type:'spring',x:255,y:310,len:185,orient:'h',coils:6,amp:12,color:GE_RED,width:3,tip:'形变过大，已经超过弹性限度。'});
+ add(S,seg(u,.78,1),'s11b3',{type:'spring',x:500,y:310,len:135,orient:'h',coils:6,amp:12,color:GE_PURPLE,width:3,tip:'撤去拉力后仍比原长长，说明没有完全恢复。'});
+ add(S,seg(u,.86,1),'s11bad',text(340,360,'超过弹性限度 → 不能完全恢复','th','此后不能简单套用胡克定律。'));
+ add(S,seg(u,.9,1),'s11warn',text(340,485,'教材实验与 F=kx 都以“弹性限度内”为前提','tm','这个条件必须写清。'));
+});
+
+chapter('3 · 胡克定律');
+step(13,'把弹簧上端固定，在下端挂不同质量的钩码。静止时弹簧弹力大小等于钩码重力；记录多组弹力 F 和伸长量 x，在 F-x 图像中描点，实验点近似落在一条过原点的直线上。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.2),'s12title',text(340,54,'实验：探究弹簧弹力与形变量的关系','th','测量多组弹力 F 与伸长量 x，再作 F-x 图像。'));
+ const f=seg(u,.15,.92),mg=100+200*f,mkg=mg/1000,F=mkg*9.8,x=F/50;
+ add(S,seg(u,.08,.24),'s12stand',{type:'lines',lines:[[[55,92],[300,92]],[[62,92],[62,470]],[[40,470],[315,470]]],color:GE_GRAY,width:4,x:40,y:92,w:275,h:378,tip:'铁架台和横杆示意。'});
+ add(S,seg(u,.12,.3),'s12ruler',{type:'lines',lines:[[[275,115],[275,440]]],color:GE_GRAY,width:2,x:275,y:115,w:1,h:325,tip:'刻度尺，用来读弹簧下端位置。'});
+ for(let i=0;i<=8;i++)add(S,seg(u,.12,.3),'s12tick'+i,{type:'lines',lines:[[[267,125+i*36],[275,125+i*36]]],color:GE_GRAY,width:1.5,x:267,y:125+i*36,w:8,h:1,tip:'刻度线示意，间隔不代表真实厘米数。'});
+ const top=112,len=72+x*900,bottom=top+len,natural=top+72;
+ add(S,seg(u,.14,.34),'s12spr',{type:'spring',x:150,y:top,len,coils:8,amp:13,color:GE_BLUE,width:3.5,tip:'弹簧上端固定，下端伸长。图中伸长被放大。'});
+ add(S,seg(u,.18,.4),'s12nat',{type:'lines',lines:[[[105,natural],[238,natural]]],color:GE_GRAY,width:2,dash:true,x:105,y:natural,w:133,h:1,tip:'虚线是弹簧原长时下端的位置。'});
+ add(S,seg(u,.2,.5),'s12mass',box(112,bottom+5,76,44,'gray',Math.round(mg)+' g','钩码质量随实验改变。'));
+ add(S,seg(u,.32,.66),'s12gv',{type:'vec',x1:158,y1:bottom+27,x2:158,y2:bottom+86,color:GE_RED,width:4,label:'G=mg',lx:54,tip:'红色箭头从钩码中心附近画出，表示钩码所受重力。'});
+ add(S,seg(u,.42,.72),'s12fv',{type:'vec',x1:142,y1:bottom+27,x2:142,y2:bottom-25,color:GE_GREEN,width:4,label:'F',lx:-24,tip:'绿色箭头从钩码中心附近画出。静止平衡时，弹簧对钩码的拉力大小等于钩码重力。'});
+ add(S,seg(u,.5,.82),'s12xv',{type:'vec',x1:246,y1:natural,x2:246,y2:bottom,color:GE_RED,width:3.5,head:9,tip:'红色跨度表示伸长量 x。'});
+ add(S,seg(u,.56,.86),'s12xl',text(260,(natural+bottom)/2,'x','tm','伸长量：现在长度减原长。'));
+ const gx0=375,gy0=420,gw=250,gh=285,gx=xx=>gx0+xx/.065*gw,gy=FF=>gy0-FF/3.2*gh;
+ add(S,seg(u,.18,.36),'s12axes',{type:'lines',lines:[[[gx0,gy0],[gx0+gw+12,gy0]],[[gx0,gy0],[gx0,gy0-gh-10]]],color:GE_GRAY,width:2,x:gx0,y:gy0-gh-10,w:gw+12,h:gh+10,tip:'F-x 图像坐标轴。横轴是伸长量 x，纵轴是弹力 F。'});
+ add(S,seg(u,.22,.4),'s12xlab',text(gx0+gw+30,gy0,'x/m','ts','横轴单位是米。'));
+ add(S,seg(u,.22,.4),'s12ylab',text(gx0-22,gy0-gh-8,'F/N','ts','纵轴单位是牛顿。'));
+ for(const xx of [0,.02,.04,.06])add(S,seg(u,.2,.38),'s12gx'+xx,text(gx(xx),gy0+20,xf(xx),'ts','横轴刻度，单位 m。'));
+ for(const FF of [0,1,2,3])add(S,seg(u,.2,.38),'s12gy'+FF,text(gx0-18,gy(FF),String(FF),'ts','纵轴刻度，单位 N。'));
+ add(S,seg(u,.34,.58),'s12line',{type:'lines',lines:[[[gx(0),gy(0)],[gx(.064),gy(3.2)]]],color:GE_RED,width:2.5,x:gx(0),y:gy(3.2),w:gx(.064)-gx(0),h:gy0-gy(3.2),tip:'淡红直线表示理想关系 F=kx。'});
+ const pts=[[.0191,.98],[.0398,1.96],[.0583,2.94]];
+ pts.forEach((p,i)=>add(S,seg(u,.48+i*.12,.68+i*.12),'s12p'+i,{type:'solid',x:gx(p[0]),y:gy(p[1]),r:5,fill:GE_BLUE,tip:'蓝色点是根据一组 F 与 x 描出的实验数据示意点，带有读数误差，因此只是近似在直线上。'}));
+ if(x<=.065&&F<=3.2)add(S,seg(u,.66,.95),'s12cur',{type:'hollow',x:gx(x),y:gy(F),r:8,color:GE_AMBER,width:3,tip:'橙色圈表示当前钩码在理想关系中的位置，用于把装置和图像对应起来。'});
+ add(S,seg(u,.78,1),'s12concl',text(495,493,'实验点近似在过原点的直线上','th','这说明在弹性限度内 F 与 x 成正比。'));
+});
+step(14,'回顾：重力 G=mg，方向竖直向下，作用点可看作重心；弹力产生于接触和弹性形变，方向要结合受力物体，按形变物体恢复原状的趋势判断。胡克定律只在弹性限度内成立：F=kx。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s13title',text(340,52,'本节回顾：把“力”说清楚','th','认识一个力，要说清施力物体、受力物体、大小、方向和作用点。'));
+ add(S,seg(u,.08,.28),'s13r1',box(55,82,570,78,'frame','','重力卡片。'));
+ add(S,seg(u,.12,.32),'s13i1',{type:'vec',x1:105,y1:105,x2:105,y2:145,color:GE_RED,width:4,tip:'重力方向竖直向下。'});
+ add(S,seg(u,.12,.32),'s13t1',text(340,108,'① 重力：G = mg，方向竖直向下','th','重力的施力物体是地球，单位是牛顿。'));
+ add(S,seg(u,.16,.36),'s13t1b',text(340,139,'g 是自由落体加速度 · 1 N/kg = 1 m/s²','ts','重力大小与质量成正比。'));
+ add(S,seg(u,.24,.44),'s13r2',box(55,178,570,78,'frame','','重心卡片。'));
+ add(S,seg(u,.28,.48),'s13i2',{type:'lines',lines:crossLines(105,217,13),color:GE_AMBER,width:4,x:92,y:204,w:26,h:26,tip:'橙色十字表示重心。'});
+ add(S,seg(u,.28,.48),'s13t2',text(340,204,'② 重心：重力的等效作用点','th','均匀规则物体的重心在几何中心。'));
+ add(S,seg(u,.32,.52),'s13t2b',text(340,235,'位置与形状、质量分布有关 · 可以不在物体上','ts','圆环的重心在环心。'));
+ add(S,seg(u,.4,.6),'s13r3',box(55,274,570,78,'frame','','弹力卡片。'));
+ add(S,seg(u,.44,.64),'s13i3',{type:'spring',x:78,y:315,len:58,orient:'h',coils:5,amp:9,color:GE_BLUE,width:2.8,tip:'弹簧形变产生弹力。'});
+ add(S,seg(u,.44,.64),'s13t3',text(340,300,'③ 弹力：接触 ＋ 弹性形变','th','压力、支持力垂直于接触面；绳的拉力沿绳。'));
+ add(S,seg(u,.48,.68),'s13t3b',text(340,331,'方向要结合受力物体，按恢复趋势判断 · 微小形变也可能存在','ts','判断方向先找接触面或绳。'));
+ add(S,seg(u,.56,.76),'s13r4',box(55,370,570,86,'frame','','胡克定律卡片。'));
+ const mx=95,my=410;
+ add(S,seg(u,.6,.8),'s13mini',{type:'lines',lines:[[[mx,my+28],[mx,my-28]],[[mx,my+28],[mx+56,my+28]],[[mx,my+28],[mx+48,my-18]]],color:GE_RED,width:2.5,x:mx,y:my-28,w:56,h:56,tip:'小型 F-x 图像：过原点的直线表示正比关系。'});
+ add(S,seg(u,.6,.8),'s13t4',text(345,398,'④ 胡克定律：F = kx（弹性限度内）','th','F 单位 N，x 单位 m，k 单位 N/m。'));
+ add(S,seg(u,.64,.84),'s13t4b',text(345,430,'k 是劲度系数 · k 越大，弹簧越“硬”','ts','超过弹性限度，比例关系不再可靠。'));
+ add(S,seg(u,.82,1),'s13go',text(340,506,'到下面的实验台：挂钩码、记数据、看 F-x 图线','th','观察理想弹簧的正比关系。'));
+});

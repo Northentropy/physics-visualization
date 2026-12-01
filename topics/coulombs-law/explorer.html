@@ -1,0 +1,49 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：库仑定律实验台</h2>
+<p class="sub" style="margin-bottom:8px">调两个点电荷的电荷量、电性和距离，看库仑定律计算出的力怎样变化；右侧曲线专门用来检查平方反比的数量关系。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把 q₁、q₂ 都调为 2.0 μC，电性都选正；距离先调为 1.0 m，看清读数后只把距离调为 2.0 m。",
+  "keep": "两个电荷量和电性不变，只改变距离。",
+  "watch": "力的读数是否约变为原来的 1/4；右侧平方反比曲线上的橙点怎样沿曲线移动。"
+ },
+ {
+  "task": "把距离固定为 1.0 m、q₂ 固定为 2.0 μC，把 q₁ 从 2.0 μC 调为 4.0 μC。",
+  "keep": "q₂、电性和距离不变，只改变 q₁。",
+  "watch": "力的大小是否约变为原来的 2 倍，确认读数符合“与电荷量乘积成正比”的计算关系。"
+ },
+ {
+  "task": "保持 q₁=q₂=2.0 μC、距离 1.0 m 不变；先都选正，再把 q₂ 改成负，最后把 q₁ 也改成负。",
+  "keep": "电荷量大小和距离不变，只改变电性组合。",
+  "watch": "力的大小是否不变；箭头方向怎样在排斥和吸引之间切换。"
+ },
+ {
+  "task": "保持 q₁=q₂=2.0 μC 且都为正，把距离依次调为 0.5 m、1.0 m、2.0 m，并记录三个力读数。",
+  "keep": "两个电荷量和电性不变，只改变距离。",
+  "watch": "0.5 m、1.0 m、2.0 m 对应的力是否约成 4∶1∶0.25；这只是库仑定律预测值的自查，不是真实实验验证。"
+ },
+ {
+  "task": "把 q₁、q₂ 都调到 8.0 μC，距离调到 0.2 m；再把距离调到 2.0 m。",
+  "keep": "电性不变，只比较近距离和远距离两个极端设置。",
+  "watch": "读数跨越多大数量级；箭头为何必须做对数压缩，不能按真实比例画。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 420" role="img" aria-label="库仑定律交互实验动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="第一个点电荷的电荷量大小，单位是微库仑。"><label><span>q₁ 大小</span><output id="oq1">2.0 μC</output></label><input id="inQ1" type="range" min="0.5" max="8" step="0.5" value="2"></div>
+<div class="ctl" data-tip="选择第一个点电荷的电性。正负只影响方向，不改变力的大小公式中电荷量的大小。"><label><span>q₁ 电性</span></label><div class="modebar" id="sign1pick" style="margin-top:4px"><button data-s1="1" class="on">正 +</button><button data-s1="-1">负 −</button></div></div>
+<div class="ctl" data-tip="第二个点电荷的电荷量大小，单位是微库仑。"><label><span>q₂ 大小</span><output id="oq2">2.0 μC</output></label><input id="inQ2" type="range" min="0.5" max="8" step="0.5" value="2"></div>
+<div class="ctl" data-tip="选择第二个点电荷的电性。同种相斥，异种相吸。"><label><span>q₂ 电性</span></label><div class="modebar" id="sign2pick" style="margin-top:4px"><button data-s2="1" class="on">正 +</button><button data-s2="-1">负 −</button></div></div>
+<div class="ctl" data-tip="两个点电荷中心之间的距离 r。"><label><span>距离 r</span><output id="or">1.0 m</output></label><input id="inR" type="range" min="0.2" max="2" step="0.1" value="1"></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">本实验台按 F=kq₁q₂/r² 计算并显示预测值，k 取 9.0×10⁹ N·m²/C²；这不是对库仑定律的实验验证。箭头长度经过对数压缩，方向和相对趋势可看，具体大小以读数为准。</p>
+</section>

@@ -1,0 +1,50 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+.explorer button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：双波源干涉实验台</h2>
+<p class="sub" style="margin-bottom:8px">调两波源间距和波长，看圆形波前与稳定条纹怎样变化；点击水波槽任意点，或用按钮准确标记加强点、减弱点，核对 r₁、r₂、波程差和振幅系数。切到不同频率，观察为什么不能形成稳定干涉图样。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持同频相干、波源间距 6 cm、波长 1.2 cm，先连续播放几秒，再分别点击“加强点”和“减弱点”。",
+  "keep": "波源间距、波长和相干模式不变，只切换两个标记按钮并读数。",
+  "watch": "加强点的 Δr/λ 是否接近整数、振幅系数是否接近 1；减弱点的 Δr/λ 是否接近 0.5 或 1.5 等半整数、振幅系数是否接近 0。"
+ },
+ {
+  "task": "保持波长 1.2 cm，把波源间距从 6 cm 先调到 4 cm，再调到 8 cm。",
+  "keep": "波长和同频相干模式不变；每次调节后观察完整图样。",
+  "watch": "波源间距变大时，红实线和红虚线数量、相邻条纹间距和弯曲程度怎样变化；中心竖直加强线是否始终存在。"
+ },
+ {
+  "task": "保持波源间距 6 cm，把波长从 1.2 cm 先调到 0.8 cm，再调到 2 cm。",
+  "keep": "波源间距和同频相干模式不变，只改波长。",
+  "watch": "圆形波前间距是否始终等于波长；波长变短时条纹是否变密，波长变长时条纹是否变疏。"
+ },
+ {
+  "task": "恢复波源间距 6 cm、波长 1.2 cm，在水波槽中央竖直线附近和偏离中央的位置各点一次。",
+  "keep": "两个滑块和同频相干模式不变，只改变点击位置。",
+  "watch": "中央竖直线上 Δr 是否为 0；偏离后 r₁、r₂ 怎样变化，读数给出的强弱和所在条纹是否一致。"
+ },
+ {
+  "task": "切换到“频率不同”，连续观察至少十秒，再切回“同频相干”。",
+  "keep": "波源间距 6 cm、波长 1.2 cm 不变，只切换频率模式。",
+  "watch": "频率不同模式下红色稳定条纹是否消失，下方振动曲线的强弱是否随时间改变；切回同频后稳定条纹是否恢复。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 590" role="img" aria-label="双波源干涉实验"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="同频相干时两波源频率相同、相位差保持为 0；频率不同模式用于观察为什么不能形成稳定干涉图样。"><label><span>波源模式</span></label><div class="modebar" style="margin-top:4px"><button class="on" data-wimode="coherent">同频相干</button><button data-wimode="different">频率不同</button></div></div>
+<div class="ctl" data-tip="两个点波源之间的距离。使用页面统一的厘米尺度。"><label><span>波源间距 d</span><output id="owid">6 cm</output></label><input id="wiD" type="range" min="4" max="8" step="0.5" value="6"></div>
+<div class="ctl" data-tip="同频相干时两列波的波长相同。圆形波前相邻波峰间距会严格等于这个值。"><label><span>波长 λ</span><output id="owilambda">1.2 cm</output></label><input id="wiLambda" type="range" min="0.8" max="2" step="0.1" value="1.2"></div>
+<div class="ctl" data-tip="准确把红点放到一条一阶加强线或减弱线上；仅同频相干模式可用，频率不同模式没有稳定加强、减弱区。"><label><span>准确标记</span></label><div class="modebar" style="margin-top:4px"><button id="wiPickStrong">加强点</button><button id="wiPickWeak">减弱点</button></div></div>
+<div class="ctl" data-tip="暂停或继续动画；重置只把计时清零，不改变实验参数和标记点。"><label><span>动画</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">画面是俯视水波槽的理想模型：蓝色实线圆为波峰，灰色虚线圆为波谷，半径随时间均匀增大，相邻波峰间距等于波长。红色实线和虚线只在同频相干时显示，位置分别按 |r₁−r₂|=nλ 与 |r₁−r₂|=(2n+1)λ/2 逐点求解。点击槽内任意点可查看 r₁、r₂、|Δr|；同频相干时还显示 |Δr|/λ 和振幅系数 |cos(πΔr/λ)|。振幅系数接近 1 表示明显加强，接近 0 表示明显减弱；不在精确条纹上的点处于中间强弱。频率不同模式固定 f₂/f₁=1.18，波速相同，因此两列波波长也不同，强弱会随时间变化，不形成稳定干涉图样。</p>
+</section>

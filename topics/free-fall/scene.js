@@ -1,0 +1,216 @@
+/* 自由落体运动 · 分步导览。每一步开头先清掉上一步残留，运动坐标直接写成进度 u 的函数。 */
+registerType('solid',(it,T,o,tp)=>`<g${o}${tp}><circle cx="${it.x}" cy="${it.y}" r="${it.r}" fill="${it.fill}"/>${it.inlabel?T(it.x,it.y,it.inlabel,'tm'):''}${it.label?T(it.x,it.y+it.r+16,it.label,'ts'):''}</g>`,{centered:true});
+registerType('bigtext',(it,T,o,tp)=>`<g${o}${tp}><text x="${it.x}" y="${it.y}" text-anchor="middle" dominant-baseline="central" font-size="${it.size||22}" font-weight="${it.weight||650}" fill="${it.color||'var(--text)'}">${esc(it.s)}</text></g>`);
+registerType('rect',(it,T,o,tp)=>`<g${o}${tp}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="${it.rx||8}" fill="${it.fill||'var(--surface1)'}" stroke="${it.stroke||'var(--border-strong)'}" stroke-width="${it.sw||1}"/>${it.label?T(it.x+it.w/2,it.y+it.h/2,it.label,it.tc||'tm'):''}</g>`);
+registerType('lines',(it,T,o,tp)=>`<g${o}${tp}>${it.lines.map(p=>`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${it.color}" stroke-width="${it.width||2.5}" stroke-linecap="round" stroke-linejoin="round"${it.dash?' stroke-dasharray="7 6"':''}/>`).join('')}</g>`);
+registerType('vec',(it,T,o,tp)=>{
+ const dx=it.x2-it.x1,dy=it.y2-it.y1,len=Math.max(1,Math.hypot(dx,dy)),ux=dx/len,uy=dy/len;
+ const ex=it.x2-ux*11,ey=it.y2-uy*11,px=-uy,py=ux,aw=Math.min(7,Math.max(4,(it.width||3)*1.8));
+ const p1=[it.x2,it.y2],p2=[ex+px*aw,ey+py*aw],p3=[ex-px*aw,ey-py*aw];
+ const lx=(it.x1+it.x2)/2+(it.lx||0),ly=(it.y1+it.y2)/2+(it.ly||0)-12;
+ return`<g${o}${tp}><line x1="${it.x1}" y1="${it.y1}" x2="${ex}" y2="${ey}" stroke="${it.color}" stroke-width="${it.width||3}" stroke-linecap="round"/><polygon points="${p1.join(',')} ${p2.join(',')} ${p3.join(',')}" fill="${it.color}"/>${it.label?`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="650" fill="${it.color}">${esc(it.label)}</text>`:''}</g>`});
+registerType('paper',(it,T,o,tp)=>`<g${o}${tp}><g transform="translate(${it.x} ${it.y}) rotate(${it.rot||0})"><path d="M-28 -20 L24 -24 L30 17 L-24 22 Z" fill="#e7e5df" stroke="#9ca3af" stroke-width="1.4"/><path d="M-18 -9 L16 -12 M-16 1 L20 -2 M-14 11 L18 8" stroke="#b6b0a6" stroke-width="1.4" stroke-linecap="round"/></g>${it.label?T(it.x,it.y+39,it.label,'ts'):''}</g>`,{centered:true});
+registerType('crumpled',(it,T,o,tp)=>`<g${o}${tp}><g transform="translate(${it.x} ${it.y})"><circle cx="-7" cy="-5" r="12" fill="#d8d3c8"/><circle cx="7" cy="-4" r="11" fill="#c9c3b8"/><circle cx="0" cy="8" r="12" fill="#e7e2d8"/><path d="M-13 -2 L2 4 L13 -7 M-4 -15 L3 15" stroke="#9d968b" stroke-width="1.5" fill="none"/></g>${it.label?T(it.x,it.y>380?it.y-34:it.y+31,it.label,'ts'):''}</g>`,{centered:true});
+registerType('feather',(it,T,o,tp)=>{
+ const rot=it.rot||0,c=it.fill||'#d97706';
+ return`<g${o}${tp}><g transform="translate(${it.x} ${it.y}) rotate(${rot})"><path d="M0 -24 C-21 -13 -23 14 0 28 C23 14 21 -13 0 -24 Z" fill="${c}" opacity=".82"/><path d="M0 -25 L0 32" stroke="#8a4b12" stroke-width="2" stroke-linecap="round"/><path d="M0 -12 L-12 -4 M0 -4 L-14 5 M0 4 L-13 13 M0 -12 L12 -4 M0 -4 L14 5 M0 4 L13 13" stroke="#fff7ed" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></g>${it.label?T(it.x,it.y+43,it.label,'ts'):''}</g>`},{centered:true});
+const BLUE='#0284c7',CYAN='#0891b2',GREEN='#059669',AMBER='#d97706',RED='#dc2626',PURPLE='#7c3aed',GRAYC='#64748b',IRON='#475569';
+const wipe=(S,u)=>delList(S,u,Object.keys(S),0,.22);
+const vec=(x1,y1,x2,y2,color,label,tip,more={})=>({type:'vec',x1,y1,x2,y2,color,label,tip,...more});
+const rct=(x,y,w,h,fill,label,tip,more={})=>({type:'rect',x,y,w,h,fill,label,tip,...more});
+const big=(x,y,s,size,color,tip,more={})=>({type:'bigtext',x,y,s,size,color,tip,...more});
+const ln=(lines,color,tip,more={})=>({type:'lines',lines,color,tip,...more});
+
+chapter('1 · 从常识到质疑');
+step(11,'两张同样的纸，一张展开、一张揉成团，从同一高度同时松手。质量几乎相同，纸团却往往先落地——日常下落快慢还会受空气阻力影响。',(S,u)=>{
+ add(S,seg(u,0,.2),'s1title',big(340,48,'同样的纸，为什么落得快慢不同？',21,'var(--text)','纸的质量几乎相同，差别主要在形状和空气阻力。'));
+ add(S,seg(u,.05,.25),'s1ground',ln([[[70,455],[610,455]]],GRAYC,'地面。',{width:3}));
+ add(S,seg(u,.08,.28),'s1release',ln([[[105,108],[575,108]]],GRAYC,'虚线表示同一释放高度。',{width:1.8,dash:true}));
+ const f=seg(u,.18,.92);
+ const py=120+130*Math.pow(f,.75),cy=120+315*Math.pow(f,1.45);
+ add(S,seg(u,.12,.28),'s1paper',{type:'paper',x:220,y:py,rot:8*Math.sin(u*8),label:'展开的纸',tip:'展开的纸受空气阻力影响明显。蓝色短箭头表示空气阻力示意。'});
+ add(S,seg(u,.12,.28),'s1crumpled',{type:'crumpled',x:460,y:cy,label:'纸团',tip:'同一张纸揉成团后，迎风面积变小，空气阻力影响减弱。'});
+ add(S,seg(u,.32,.55),'s1drag1',vec(250,py+28,250,py-14,CYAN,'','空气阻力方向向上。这里只是示意。',{width:2.5,lx:28}));
+ add(S,seg(u,.32,.55),'s1drag2',vec(190,py+22,190,py-8,CYAN,'','空气阻力方向向上。这里只是示意。',{width:2.5,lx:-28}));
+ add(S,seg(u,.45,.68),'s1drag3',vec(460,cy+24,460,cy+4,CYAN,'','纸团也受空气阻力，但影响较小。',{width:2.2}));
+ add(S,seg(u,.84,1),'s1impact',ln([[[440,449],[430,439]],[[480,449],[490,439]],[[460,450],[460,438]]],AMBER,'橙色短线表示纸团接触地面的瞬间。',{width:2.5}));
+ add(S,seg(u,.86,1),'s1landtext',text(548,426,'纸团先落地','th','纸团已经接触地面，展开的纸还在半空。'));
+ add(S,seg(u,.62,.86),'s1result',rct(120,468,440,46,'rgba(2,132,199,.1)','质量几乎相同 · 形状不同 · 下落表现不同','蓝色短箭头表示空气阻力示意。',{stroke:BLUE}));
+ add(S,seg(u,.82,1),'s1q',text(340,528,'下落快慢不只由轻重决定','th','要弄清原因，需要把空气阻力的影响分离出来。'))});
+step(12,'石头比树叶落得快，这类日常观察让亚里士多德认为：物体下落的快慢跟轻重有关，重的物体下落得快。这个符合常识的论断，此后近两千年一直被奉为经典。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,.05,.25),'s2title',big(340,52,'亚里士多德的论断：重的物体下落得快',20,'var(--text)','这是教材介绍的历史观点，不是正确结论。'));
+ add(S,seg(u,.15,.35),'s2panel',rct(76,88,528,72,'rgba(217,119,6,.1)','“物体下落的快慢跟它的轻重有关”','教材所述亚里士多德观点。',{stroke:AMBER,rx:15}));
+ add(S,seg(u,.28,.48),'s2stone',{type:'solid',x:190,y:285,r:34,fill:IRON,label:'石头 · 重',tip:'石头比树叶下落得快，是人们常观察到的现象。'});
+ add(S,seg(u,.28,.48),'s2leaf',{type:'feather',x:488,y:274,fill:'#65a30d',rot:-12,label:'树叶 · 轻',tip:'树叶受空气阻力影响很大，日常看起来落得慢。'});
+ add(S,seg(u,.42,.62),'s2fast',vec(190,230,190,312,RED,'快','这是亚里士多德基于日常现象得出的看法。',{width:4,lx:-30}));
+ add(S,seg(u,.42,.62),'s2slow',vec(488,238,488,290,BLUE,'慢','树叶落得慢，其实与空气阻力密切相关。',{width:3,lx:30}));
+ add(S,seg(u,.56,.78),'s2time',ln([[[110,420],[570,420]]],GRAYC,'时间线示意：这一论断长期被接受。',{width:3}));
+ add(S,seg(u,.62,.84),'s2t1',text(110,448,'古希腊','ts','最早研究落体问题的代表人物之一是亚里士多德。'));
+ add(S,seg(u,.68,.9),'s2t2',text(570,448,'近两千年后','ts','教材表述：其后两千年里大家都奉为经典。'));
+ add(S,seg(u,.84,1),'s2wrong',big(340,498,'符合常识 ≠ 一定正确',21,RED,'常识需要接受逻辑和实验的检验。'))});
+step(13,'伽利略用逻辑反驳：若大石头速度为 8、小石头为 4，捆在一起后，小石头会“拖慢”大石头，整体应小于 8；但组合体更重，又应大于 8。同一论断推出相互矛盾的结论。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s3title',big(340,47,'伽利略的逻辑反驳',22,'var(--text)','8 和 4 是教材用于逻辑比较的设想数值，不是实际测量值。'));
+ add(S,seg(u,.1,.3),'s3leftcard',rct(48,82,250,300,'rgba(2,132,199,.07)','',{rx:16,stroke:'var(--border-strong)'}));
+ add(S,seg(u,.1,.3),'s3rightcard',rct(382,82,250,300,'rgba(220,38,38,.07)','',{rx:16,stroke:'var(--border-strong)'}));
+ add(S,seg(u,.18,.36),'s3bigstone',{type:'solid',x:132,y:150,r:31,fill:IRON,label:'大石头',tip:'设想大石头下落速度为 8。'});
+ add(S,seg(u,.18,.36),'s3smallstone',{type:'solid',x:226,y:160,r:18,fill:'#94a3b8',label:'小石头',tip:'设想小石头下落速度为 4。'});
+ add(S,seg(u,.3,.48),'s3v8',vec(92,215,232,215,BLUE,'8','大石头单独下落的速度设想值。',{width:5,lx:0}));
+ add(S,seg(u,.34,.52),'s3v4',vec(112,282,192,282,CYAN,'4','小石头单独下落的速度设想值。箭头较短表示较慢。',{width:4,lx:0}));
+ add(S,seg(u,.46,.64),'s3combine',{type:'solid',x:492,y:151,r:37,fill:IRON,label:'捆在一起',tip:'两块石头捆在一起后，总质量比大石头更大。'});
+ add(S,seg(u,.46,.64),'s3smallbind',{type:'solid',x:529,y:178,r:17,fill:'#94a3b8',tip:'小石头被绑在大石头上。'});
+ add(S,seg(u,.56,.76),'s3slowcase',vec(420,232,520,232,RED,'< 8？','若小石头拖慢大石头，组合体应比 8 小。',{width:4,lx:0}));
+ add(S,seg(u,.62,.82),'s3fastcase',vec(420,302,560,302,GREEN,'> 8？','若越重越快，组合体更重，应比 8 大。',{width:5,lx:0}));
+ add(S,seg(u,.72,.88),'s3arr',arrow(300,225,378,225,[325,205],[355,205],'把两块石头捆在一起思考。'));
+ add(S,seg(u,.74,.9),'s3note',text(173,344,'箭头长度只比较快慢','ts','这里用水平箭头做大小比较，不表示水平运动。'));
+ add(S,seg(u,.78,.94),'s3contr',big(507,360,'既小于 8，又大于 8？',20,RED,'同一前提推出相互矛盾的结论。'));
+ add(S,seg(u,.9,1),'s3rule',text(340,456,'相互矛盾 → 原来的“重物更快”论断站不住','th','伽利略由此指出亚里士多德看法中的问题。'))});
+step(12,'伽利略认为：若排除空气阻力，重物与轻物应该下落得同样快。更重要的是，他没有停在推理上，而是用实验检验猜想，把逻辑推理、数学演算和实验结合起来——这成为近代科学方法的核心。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s4title',big(340,52,'伽利略的方法：推理与实验相结合',21,'var(--text)','教材强调：这种方法为物理学研究奠定基础。'));
+ const xs=[100,270,440,590],labels=['观察与质疑','逻辑推理','实验检验','修正认识'],tips=['从日常现象和既有论断出发，提出问题。','用严密的逻辑检验观点是否自相矛盾。','让实验事实检验猜想，而不是只靠权威。','根据证据形成新的认识。'];
+ labels.forEach((s,i)=>{add(S,seg(u,.12+i*.08,.3+i*.08),'s4box'+i,rct(xs[i]-68,145,136,82,i%2?'rgba(217,119,6,.1)':'rgba(2,132,199,.09)',s,tips[i],{rx:15,stroke:i%2?AMBER:BLUE,tc:'th'}));
+  if(i<3)add(S,seg(u,.3+i*.08,.45+i*.08),'s4arr'+i,vec(xs[i]+72,186,xs[i+1]-72,186,GRAYC,'','研究方法的推进顺序。',{width:2.5}))});
+ add(S,seg(u,.48,.68),'s4core',rct(140,286,400,74,'rgba(5,150,105,.1)','逻辑推理（含数学演算） + 实验','教材称这是近代科学极为有益的科学方法核心。',{stroke:GREEN,rx:16,tc:'th'}));
+ add(S,seg(u,.65,.86),'s4spirit',text(340,403,'批判精神是创新所必需的','th','不是盲目否定，而是用逻辑和证据检验。'));
+ add(S,seg(u,.8,1),'s4note',text(340,472,'结论要靠证据站稳，而不是靠“听起来合理”','tm','这也是学习物理时应有的态度。'))});
+step(13,'落体太快，滴水计时难以直接测量。伽利略让铜球沿阻力很小的斜面滚下，“冲淡”重力；上百次实验表明，在倾角一定时，不同质量小球加速度相同，再把结论合理外推到竖直下落。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.2),'s5title',big(340,47,'用斜面“冲淡”重力',21,'var(--text)','斜面实验便于测量，再把结论外推到竖直下落。'));
+ const x0=115,y0=150,x1=535,y1=382;
+ add(S,seg(u,.1,.3),'s5slope',ln([[[x0,y0],[x1,y1]],[[x1,y1],[x1,420],[x0,420]]],GRAYC,'阻力很小的斜面。支架只是示意。',{width:3.5}));
+ const f=seg(u,.25,.92),d=f*f;
+ const bx=x0+(x1-x0)*d+8,by=y0+(y1-y0)*d-14;
+ add(S,seg(u,.18,.3),'s5ball',{type:'solid',x:bx,y:by,r:16,fill:AMBER,label:'铜球',tip:'铜球沿斜面滚下。斜面上的加速度比竖直下落小，运动较慢，便于计时。'});
+ [0.25,0.5,0.75].forEach((k,i)=>{const xx=x0+(x1-x0)*k*k+8,yy=y0+(y1-y0)*k*k-14;
+  add(S,seg(u,.32+i*.08,.46+i*.08),'s5ghost'+i,{type:'solid',x:xx,y:yy,r:8,fill:'rgba(217,119,6,.42)',tip:'等时间间隔的位置示意：间距越来越大，说明在加速。'})});
+ add(S,seg(u,.5,.68),'s5ticks',text(340,431,'小点：等时间间隔的位置示意，间距越来越大','ts','斜面运动较慢，便于用当时的计时工具测量。'));
+ add(S,seg(u,.52,.72),'s5vert',ln([[[600,382],[600,95]]],GRAYC,'竖直方向的虚线表示斜面倾角增大到 90° 的极限情形。',{width:2.5,dash:true}));
+ add(S,seg(u,.66,.86),'s5ext',vec(590,150,590,278,RED,'外推到 90°','伽利略把斜面实验的结论合理外推到自由下落。',{width:3,lx:-72}));
+ add(S,seg(u,.78,1),'s5res',rct(118,442,444,56,'rgba(5,150,105,.1)','倾角一定：换质量、换高度，加速度相同','这是教材所述伽利略上百次斜面实验的结果。',{stroke:GREEN,rx:14}));
+});
+
+chapter('2 · 牛顿管与自由落体');
+step(13,'牛顿管实验更直接：有空气时，铁片下落快、羽毛慢；抽走空气后，两者从同一高度同时下落、同时到达底部。差别不是轻重本身，而是空气阻力的影响。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.2),'s6title',big(340,45,'牛顿管：把空气阻力的影响拿掉',21,'var(--text)','牛顿管是两端封闭的玻璃管，可抽出空气。'));
+ add(S,seg(u,.08,.26),'s6tubeA',rct(92,82,176,344,'rgba(2,132,199,.05)','', '有空气的玻璃管。',{rx:28,stroke:BLUE,sw:1.6}));
+ add(S,seg(u,.08,.26),'s6tubeB',rct(412,82,176,344,'rgba(5,150,105,.05)','', '抽出空气后的玻璃管。',{rx:28,stroke:GREEN,sw:1.6}));
+ add(S,seg(u,.12,.3),'s6la',text(180,96,'甲 · 有空气','th','空气阻力会明显影响羽毛。'));
+ add(S,seg(u,.12,.3),'s6lb',text(500,96,'乙 · 真空','th','没有空气阻力的影响。'));
+ const f=seg(u,.22,.94),startBottom=170,endBottom=390,travel=endBottom-startBottom;
+ const drop=travel*f*f,dropSlow=travel*(0.55*f)*(0.55*f);
+ const bottomA=startBottom+drop,bottomSlow=startBottom+dropSlow,bottomB=startBottom+drop;
+ add(S,seg(u,.16,.3),'s6ironA',rct(151,bottomA-16,26,16,IRON,'','铁片。',{rx:3,stroke:'none'}));
+ add(S,seg(u,.16,.3),'s6featherA',{type:'feather',x:217,y:bottomSlow-32,fill:'#e0a33e',rot:12*Math.sin(u*8),tip:'有空气时，羽毛受阻力影响大，落得慢。'});
+ add(S,seg(u,.16,.3),'s6ironB',rct(471,bottomB-16,26,16,IRON,'','铁片。',{rx:3,stroke:'none'}));
+ add(S,seg(u,.16,.3),'s6featherB',{type:'feather',x:537,y:bottomB-32,fill:'#e0a33e',rot:-8*Math.sin(u*7),tip:'真空中羽毛和铁片下落同样快。'});
+ add(S,seg(u,.15,.28),'s6bottomA',ln([[[108,394],[252,394]]],GRAYC,'管底。',{width:3}));
+ add(S,seg(u,.15,.28),'s6bottomB',ln([[[428,394],[572,394]]],GRAYC,'管底。',{width:3}));
+ add(S,seg(u,.72,.92),'s6same',rct(394,434,212,42,'rgba(5,150,105,.14)','真空中：同时到达','没有空气阻力时，轻重物体下落同样快。',{stroke:GREEN}));
+ add(S,seg(u,.62,.84),'s6diff',rct(76,434,210,42,'rgba(2,132,199,.12)','有空气时：铁片先到底','日常看到的差异来自空气阻力。',{stroke:BLUE}));
+});
+step(12,'没有空气阻力时，所有物体下落快慢都一样；有空气时，阻力对不同物体影响不同，才会看到快慢差别。因此不能说“下落快慢与质量无条件无关”，条件就是只受重力或空气阻力可忽略。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s7title',big(340,50,'关键在条件：有没有空气阻力',21,'var(--text)','正确结论必须带适用条件。'));
+ add(S,seg(u,.12,.32),'s7badbox',rct(76,105,528,78,'rgba(220,38,38,.08)','',{rx:15,stroke:RED}));
+ add(S,seg(u,.2,.4),'s7bad',big(340,132,'✕ 物体下落快慢与质量无关',21,RED,'这句话漏掉条件，容易被理解成无条件成立，因此不准确。'));
+ add(S,seg(u,.3,.48),'s7bad2',text(340,166,'漏掉条件，说法就不严密','tm','日常环境中空气阻力经常不能忽略。'));
+ add(S,seg(u,.42,.62),'s7goodbox',rct(76,230,528,118,'rgba(5,150,105,.09)','',{rx:15,stroke:GREEN}));
+ add(S,seg(u,.5,.7),'s7good1',text(340,263,'✓ 只受重力（或空气阻力可忽略）','th','这是自由落体或近似自由落体的条件。'));
+ add(S,seg(u,.58,.78),'s7good2',text(340,303,'轻重不同的物体下落同样快','th','教材结论：如果没有空气阻力，所有物体下落快慢都一样。'));
+ add(S,seg(u,.7,.88),'s7cause',rct(112,398,456,60,'rgba(2,132,199,.08)','日常快慢不同 → 主要原因是空气阻力影响不同','这是因果关系，不能反过来说质量永远无关。',{stroke:BLUE,rx:14}));
+});
+step(12,'物体只在重力作用下、从静止开始下落的运动，叫作自由落体运动。严格说只在真空中发生；有空气时，若阻力很小可以忽略，下落可近似看作自由落体。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s8title',big(340,49,'自由落体运动的定义',22,'var(--text)','定义里有两个条件：只受重力、从静止开始。'));
+ add(S,seg(u,.1,.3),'s8vacuum',rct(185,82,310,252,'rgba(2,132,199,.05)','','真空环境示意。',{rx:24,stroke:BLUE,sw:1.4}));
+ const f=seg(u,.35,.9),by=128+132*f*f;
+ add(S,seg(u,.16,.32),'s8ball',{type:'solid',x:340,y:by,r:24,fill:BLUE,label:'小球',tip:'小球从静止开始下落。'});
+ add(S,seg(u,.2,.38),'s8v0',text(340,107,'v₀ = 0','th','初速度为 0：从静止开始。'));
+ add(S,seg(u,.3,.52),'s8gforce',vec(390,by-2,390,by+64,AMBER,'重力','橙色箭头表示物体受到的重力，方向竖直向下。',{width:4,lx:34}));
+ add(S,seg(u,.42,.62),'s8noair',ln([[[235,207],[296,249]],[[235,249],[296,207]]],RED,'叉号表示不存在空气阻力。',{width:5}));
+ add(S,seg(u,.45,.65),'s8noairt',text(265,276,'无空气阻力','tm','严格自由落体只在真空中发生。'));
+ add(S,seg(u,.58,.78),'s8defbox',rct(92,372,496,78,'rgba(5,150,105,.1)','只受重力 + 从静止开始 = 自由落体运动','教材定义。',{stroke:GREEN,rx:16,tc:'th'}));
+ add(S,seg(u,.78,1),'s8approx',text(340,486,'空气阻力很小可忽略时 → 可近似看作自由落体','tm','近似是否成立，要看阻力影响是否足够小。'))});
+
+chapter('3 · 自由落体加速度');
+step(12,'实验表明，在同一地点，一切物体自由下落的加速度都相同，叫作自由落体加速度，也叫重力加速度，用 g 表示。它的方向竖直向下，大小可以用实验测定。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s9title',big(340,48,'自由落体加速度 g',23,'var(--text)','g 也叫重力加速度。'));
+ add(S,seg(u,.12,.3),'s9m1',{type:'solid',x:205,y:137,r:17,fill:BLUE,inlabel:'m',label:'轻物体',tip:'质量较小的物体。'});
+ add(S,seg(u,.12,.3),'s9m2',{type:'solid',x:475,y:137,r:28,fill:PURPLE,inlabel:'2m',label:'重物体',tip:'质量较大的物体。'});
+ add(S,seg(u,.28,.5),'s9a1',vec(205,180,205,292,AMBER,'g','橙色箭头表示加速度。自由下落时，轻重物体加速度相同。',{width:5,lx:28}));
+ add(S,seg(u,.28,.5),'s9a2',vec(475,180,475,292,AMBER,'g','两条橙色箭头一样长：加速度相同。',{width:5,lx:28}));
+ add(S,seg(u,.45,.65),'s9same',rct(190,304,300,44,'rgba(217,119,6,.13)','同一地点 · 一切物体 · a 相同','自由落体加速度与物体质量无关，但前提是没有空气阻力。',{stroke:AMBER,rx:13}));
+ add(S,seg(u,.6,.78),'s9gx',ln([[[110,474],[580,474]]],GRAYC,'v-t 图横轴表示时间。',{width:2}));
+ add(S,seg(u,.6,.78),'s9gy',ln([[[110,474],[110,356]]],GRAYC,'v-t 图纵轴表示速度。',{width:2}));
+ add(S,seg(u,.68,.88),'s9vt',ln([[[110,474],[550,364]]],GREEN,'自由落体的 v-t 图线是过原点的直线，斜率为 g。',{width:4}));
+ add(S,seg(u,.82,1),'s9vttext',text(340,510,'v-t 图线斜率 = g · 方向竖直向下','th','图线斜率表示加速度；方向不能由平面图像完整显示，另用文字标明。'))});
+step(12,'g 在地球表面不同地点一般略有不同：赤道海平面 9.780 m/s²，北京 9.801 m/s²，北极 9.832 m/s²。一般计算可取 9.8 m/s²，估算时也可取 10 m/s²。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s10title',big(340,48,'g 的大小：不同地点略有差异',21,'var(--text)','数值取自教材表格。'));
+ add(S,seg(u,.1,.3),'s10dir',vec(94,105,94,205,AMBER,'竖直向下','重力加速度方向竖直向下。',{width:4,lx:-45}));
+ const xmin=9.775,xmax=9.835,x0=150,x1=600,y=270;
+ const gx=v=>x0+(v-xmin)/(xmax-xmin)*(x1-x0);
+ add(S,seg(u,.18,.36),'s10axis',ln([[[x0,y],[x1,y]]],GRAYC,'数轴只截取 9.775 到 9.835 的狭窄范围，用来放大微小差异。',{width:3}));
+ [9.78,9.8,9.832].forEach((v,i)=>{const xx=gx(v);add(S,seg(u,.22,.4),'s10tick'+i,ln([[[xx,y-9],[xx,y+9]]],GRAYC,'数轴刻度。',{width:2}));add(S,seg(u,.25,.42),'s10tickl'+i,text(xx,y+27,v.toFixed(3),'ts','单位是 m/s²。'))});
+ const pts=[['赤道海平面 · 0°',9.780,BLUE,128],['北京 · 39°56′',9.801,GREEN,196],['北极 · 90°',9.832,RED,104]];
+ pts.forEach((p,i)=>{const xx=gx(p[1]);
+  add(S,seg(u,.34+i*.12,.5+i*.12),'s10dot'+i,{type:'solid',x:xx,y,r:8,fill:p[2],tip:p[0]+'的 g 为 '+p[1].toFixed(3)+' m/s²。'});
+  add(S,seg(u,.38+i*.12,.55+i*.12),'s10lab'+i,text(xx,p[3],p[0]+'  '+p[1].toFixed(3),'tm','教材表格中的重力加速度数值。'))});
+ add(S,seg(u,.66,.84),'s10calc',rct(126,348,428,60,'rgba(2,132,199,.1)','一般计算：g = 9.8 m/s² · 估算可取 10 m/s²','教材说明：没有特别说明时按 9.8 m/s² 计算。',{stroke:BLUE,rx:14}));
+ add(S,seg(u,.74,.92),'s10trend',text(340,428,'总体规律：纬度越高，g 一般越大','tm','这是从教材表格数据中读出的总体趋势，不是严格单调的普遍定律。'));
+ add(S,seg(u,.82,1),'s10note',text(340,455,'差异很小，但精确测量时不能忽略','th','图中数轴截取了很窄范围，差异被放大以便观察。'))});
+
+chapter('4 · 规律与回顾');
+step(12,'自由落体是初速度为 0 的匀加速直线运动，所以匀变速直线运动公式都适用。代入 v₀=0、a=g，得到 v=gt；下落高度 h=½gt²（教材中位移写作 x=½gt²）。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s11title',big(340,46,'自由落体：匀变速直线运动的特例',21,'var(--text)','初速度为 0，加速度恒为 g。'));
+ add(S,seg(u,.12,.32),'s11base1',rct(60,100,180,64,'rgba(2,132,199,.09)','v₀ = 0','从静止开始。',{stroke:BLUE,rx:13,tc:'th'}));
+ add(S,seg(u,.18,.38),'s11base2',rct(60,190,180,64,'rgba(217,119,6,.1)','a = g','加速度恒定，方向竖直向下。',{stroke:AMBER,rx:13,tc:'th'}));
+ add(S,seg(u,.34,.52),'s11arr1',vec(244,132,315,132,GRAYC,'','代入匀变速直线运动公式。',{width:2.4}));
+ add(S,seg(u,.34,.52),'s11arr2',vec(244,222,315,222,GRAYC,'','代入匀变速直线运动公式。',{width:2.4}));
+ add(S,seg(u,.45,.65),'s11vbox',rct(330,96,290,80,'rgba(5,150,105,.11)','v = gt','速度随时间均匀增大。',{stroke:GREEN,rx:15,tc:'th'}));
+ add(S,seg(u,.55,.75),'s11hbox',rct(330,205,290,86,'rgba(124,58,237,.1)','h = ½gt²','下落高度随时间的二次方增大；教材用 x 表示位移。',{stroke:PURPLE,rx:15,tc:'th'}));
+ add(S,seg(u,.62,.8),'s11gx',ln([[[95,474],[590,474]]],GRAYC,'横轴表示时间 t。',{width:2}));
+ add(S,seg(u,.62,.8),'s11gy',ln([[[95,474],[95,330]]],GRAYC,'纵轴表示速度 v。',{width:2}));
+ add(S,seg(u,.72,.9),'s11line',ln([[[95,474],[560,352]]],GREEN,'v=gt 的图像：过原点的直线，斜率为 g。',{width:4}));
+ add(S,seg(u,.86,1),'s11note',text(340,510,'v 与 t 成正比 · h 与 t² 成正比','th','这是伽利略猜想并得到实验支持的均匀变化规律。'))});
+step(13,'取 g=9.8 m/s²：1 s 末速度 9.8 m/s、下落 4.9 m；2 s 末 19.6 m/s、19.6 m；3 s 末 29.4 m/s、44.1 m。速度随时间均匀增大，下落高度随时间二次方增大。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.2),'s12title',big(340,45,'同样 1 s，下落间距越来越大',21,'var(--text)','数值按 g=9.8 m/s² 计算。'));
+ const top=90,scale=7.5,xb=145;
+ add(S,seg(u,.1,.28),'s12ruler',ln([[[xb,top],[xb,top+44.1*scale]]],GRAYC,'竖直刻度表示下落高度，长度按 4.9 m、19.6 m、44.1 m 的比例绘制。',{width:3}));
+ const vals=[[0,0,0],[1,9.8,4.9],[2,19.6,19.6],[3,29.4,44.1]];
+ vals.forEach((r,i)=>{const yy=top+r[2]*scale;
+  add(S,seg(u,.14+i*.13,.3+i*.13),'s12ball'+i,{type:'solid',x:xb,y:yy,r:i?9:7,fill:i?BLUE:GRAYC,tip:`t=${r[0]} s，v=${r[1]} m/s，h=${r[2]} m。`});
+  add(S,seg(u,.18+i*.13,.34+i*.13),'s12tl'+i,text(xb-42,yy,'t='+r[0]+' s','ts','从释放开始计时。'))});
+ add(S,seg(u,.48,.68),'s12gap1',vec(192,top+4.9*scale,192,top+19.6*scale,PURPLE,'第 2 个 1 s','紫色括号表示这一秒内的下落距离。',{width:3,lx:62}));
+ add(S,seg(u,.58,.78),'s12gap2',vec(215,top+19.6*scale,215,top+44.1*scale,RED,'第 3 个 1 s','同样 1 s，下落距离更大。',{width:3,lx:62}));
+ add(S,seg(u,.22,.4),'s12head1',text(365,106,'时间 t','th','单位 s。'));
+ add(S,seg(u,.22,.4),'s12head2',text(470,106,'速度 v','th','单位 m/s。'));
+ add(S,seg(u,.22,.4),'s12head3',text(585,106,'高度 h','th','单位 m。'));
+ vals.slice(1).forEach((r,i)=>{const yy=156+i*78;
+  add(S,seg(u,.28+i*.13,.45+i*.13),'s12row'+i,rct(300,yy-26,330,52,i%2?'rgba(2,132,199,.06)':'rgba(100,116,139,.07)','',`第 ${i+1} 秒末的数值。`,{rx:10,stroke:'var(--border)'}));
+  add(S,seg(u,.33+i*.13,.5+i*.13),'s12rt'+i,text(365,yy,r[0]+' s','tm','时间。'));
+  add(S,seg(u,.36+i*.13,.53+i*.13),'s12rv'+i,text(470,yy,r[1].toFixed(1)+' m/s','tm','v=gt。'));
+  add(S,seg(u,.39+i*.13,.56+i*.13),'s12rh'+i,text(585,yy,r[2].toFixed(1)+' m','tm','h=½gt²。'))});
+ add(S,seg(u,.76,1),'s12rule',rct(298,414,334,58,'rgba(5,150,105,.1)','v 均匀增大 · h 按 t² 增大','所以连续相等时间内的下落距离越来越大。',{stroke:GREEN,rx:13}))});
+step(14,'回顾：亚里士多德的“重物更快”被伽利略的逻辑和实验推翻；无空气阻力时轻重物体下落一样快。自由落体只受重力、从静止开始，a=g 竖直向下，v=gt、h=½gt²。到下面亲手做对比实验。',(S,u)=>{
+ wipe(S,u);
+ add(S,seg(u,0,.22),'s13title',big(340,48,'自由落体运动 · 回顾',23,'var(--text)','把历史认识、定义和公式串起来。'));
+ add(S,seg(u,.14,.32),'s13c1',rct(58,96,270,116,'rgba(220,38,38,.07)','',{rx:15,stroke:RED}));
+ add(S,seg(u,.2,.4),'s13t1',text(193,126,'① 常识需要检验','th','亚里士多德观点符合常识，却被逻辑矛盾推翻。'));
+ add(S,seg(u,.25,.45),'s13p1',text(193,168,'逻辑推理 + 实验检验','tm','伽利略方法的核心。'));
+ add(S,seg(u,.3,.48),'s13c2',rct(352,96,270,116,'rgba(5,150,105,.08)','',{rx:15,stroke:GREEN}));
+ add(S,seg(u,.36,.56),'s13t2',text(487,126,'② 条件决定结论','th','无空气阻力时，轻重物体下落一样快。'));
+ add(S,seg(u,.41,.61),'s13p2',text(487,168,'日常差异多因空气阻力','tm','不能把结论说成无条件成立。'));
+ add(S,seg(u,.46,.64),'s13c3',rct(58,244,270,122,'rgba(2,132,199,.08)','',{rx:15,stroke:BLUE}));
+ add(S,seg(u,.52,.72),'s13t3',text(193,274,'③ 定义','th','只在重力作用下、从静止开始。'));
+ add(S,seg(u,.57,.77),'s13p3',text(193,318,'a = g · 方向竖直向下','tm','一般计算取 9.8 m/s²。'));
+ add(S,seg(u,.62,.8),'s13c4',rct(352,244,270,122,'rgba(217,119,6,.08)','',{rx:15,stroke:AMBER}));
+ add(S,seg(u,.68,.86),'s13t4',text(487,274,'④ 规律','th','初速度为 0 的匀加速直线运动。'));
+ add(S,seg(u,.73,.91),'s13p4',text(487,318,'v = gt · h = ½gt²','tm','教材中位移写作 x = ½gt²。'));
+ add(S,seg(u,.84,1),'s13go',rct(150,421,380,58,'rgba(217,119,6,.15)','到下面实验台亲手验证','调高度和质量，打开或关闭“空气阻力效果示意”。',{stroke:AMBER,rx:15,tc:'th'}))});

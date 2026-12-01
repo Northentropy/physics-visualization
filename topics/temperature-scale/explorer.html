@@ -1,0 +1,67 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #tsHeatBtns,#tsScaleBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#tsPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#tsPanel h3{margin:0 0 6px;font-size:17px}
+#tsModes{display:flex;flex-wrap:wrap;max-width:100%}
+#tsModes button{flex:0 0 auto;white-space:nowrap}
+#tsHeatBtns,#tsScaleBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#tsScaleBtns{grid-template-columns:repeat(5,max-content)}
+#tsHeatBtns.hidden,#tsScaleBtns.hidden{display:none}
+.numctl input{width:100%;font:inherit;font-size:16px;padding:7px 9px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:9px}
+</style>
+<h2 style="margin-top:0">试一试：热平衡趋同与温标换算</h2>
+<p class="sub" style="margin-bottom:8px">先让两个温度不同的同种物体接触传热，拖动初始温度和质量，观察高温物体降温、低温物体升温并最终温度相同；再切换到温标换算器，双向核对摄氏温度和热力学温度。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"在“热平衡模拟”中保持 A、B 质量都为 1.0 kg，把 A 初温设为 80 ℃、B 初温设为 20 ℃，点击开始。",
+  "keep":"两个质量滑块不动，也不要在中途改初温。",
+  "watch":"A 曲线是否下降、B 曲线是否上升，最后是否都趋近 50 ℃；趋平后界面是否提示达到热平衡。"
+ },
+ {
+  "task":"重置后保持初温 80 ℃和 20 ℃不变，把 A 质量调到 2.0 kg、B 质量调到 0.5 kg，再开始。",
+  "keep":"初始温度不变，只改质量。",
+  "watch":"最终温度是否更靠近 A 的初温，约 68 ℃；质量较大的 A 温度变化是否更小。"
+ },
+ {
+  "task":"在质量不相同的一组实验结束后，看两个物体的温度和内能相对条。",
+  "keep":"保持已经达到热平衡，不再启动或重置。",
+  "watch":"两者温度是否相同；内能相对条是否因质量不同而仍不同，从而分清温度相同不等于内能相同。"
+ },
+ {
+  "task":"重置后把 A、B 的初温对调，再开始一次。",
+  "keep":"质量保持不变，只交换冷热。",
+  "watch":"热量箭头是否始终从温度较高的一侧指向温度较低的一侧，而不是固定从 A 到 B。"
+ },
+ {
+  "task":"进入“温标换算”，输入摄氏温度 27 ℃，再用开尔文输入框输入 2.5 K。",
+  "keep":"一次只改一个输入框，观察另一个框自动跟着变。",
+  "watch":"27 ℃是否对应 300.15 K；2.5 K 是否对应 −270.65 ℃；温度差提示是否仍为 1 ℃ = 1 K。"
+ }
+]
+</script>
+<div class="modebar" id="tsModes"><button data-tsmode="heat" class="on" data-tip="模拟两个同种物体接触传热并趋近热平衡。">热平衡模拟</button><button data-tsmode="scale" data-tip="双向换算摄氏温度和热力学温度。">温标换算</button></div>
+<div id="tsHeatBtns"><button id="tsStart" data-tip="开始或暂停热平衡模拟。">▶ 开始</button><button id="tsReset" data-tip="回到滑块设定的初始温度。">重置</button><button data-tspair="equal" data-tip="一键设为等质量、80 ℃和20 ℃。">等质量示例</button><button data-tspair="heavy" data-tip="一键设为 A 2.0 kg、B 0.5 kg。">大质量示例</button></div>
+<div id="tsScaleBtns" class="hidden"><button data-tscelsius="0">0 ℃</button><button data-tscelsius="27">27 ℃</button><button data-tscelsius="100">100 ℃</button><button data-tskelvin="2.5">2.5 K</button><button data-tscelsius="-273.15">−273.15 ℃</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="温度和温标实验台"><g id="xscene"></g></svg>
+<div class="controls" id="tsHeatControls">
+<div class="ctl" data-tip="A 物体的初始温度。改动后会自动重置模拟。"><label><span>A 初温</span><output id="tsOTA">80 ℃</output></label><input id="tsTA" type="range" min="0" max="100" step="1" value="80"></div>
+<div class="ctl" data-tip="B 物体的初始温度。改动后会自动重置模拟。"><label><span>B 初温</span><output id="tsOTB">20 ℃</output></label><input id="tsTB" type="range" min="0" max="100" step="1" value="20"></div>
+<div class="ctl" data-tip="两个物体设为同种物质，因此质量越大热容量越大。"><label><span>A 质量</span><output id="tsOMA">1.0 kg</output></label><input id="tsMA" type="range" min="0.5" max="3" step="0.1" value="1"></div>
+<div class="ctl" data-tip="两个物体设为同种物质，因此质量越大热容量越大。"><label><span>B 质量</span><output id="tsOMB">1.0 kg</output></label><input id="tsMB" type="range" min="0.5" max="3" step="0.1" value="1"></div>
+<div class="ctl" data-tip="只改变动画快慢，不改变最终平衡温度。"><label><span>模拟速度</span><output id="tsOSpeed">1.0×</output></label><input id="tsSpeed" type="range" min="0.5" max="4" step="0.5" value="1"></div>
+</div>
+<div class="controls hidden" id="tsScaleControls">
+<div class="ctl numctl" data-tip="输入摄氏温度 t，开尔文温度 T 会按 T=t+273.15 K 自动更新。"><label><span>摄氏温度 t</span><output>℃</output></label><input id="tsCVal" type="number" min="-273.15" max="3000" step="0.01" value="27"></div>
+<div class="ctl numctl" data-tip="输入热力学温度 T，摄氏温度 t 会按 t=T−273.15 ℃ 自动更新。"><label><span>热力学温度 T</span><output>K</output></label><input id="tsKVal" type="number" min="0" max="3273.15" step="0.01" value="300.15"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="tsPanel" aria-live="polite"></div>
+<p class="note">教学模型：热平衡模拟把两个物体视为同种物质、与外界绝热、热容量只随质量改变，并忽略物态变化；温度趋同曲线只表示定性过程和能量守恒给出的最终温度，不用于推算真实传热时间。内能相对条只用于同种物质、同温度下比较质量不同的影响，不表示内能从 0 ℃起算。温标换算严格使用 T=t+273.15 K；教材本节没有展开绝对零度的微观含义或不可达性，本实验台也不加入理想气体外推细节。</p>
+</section>

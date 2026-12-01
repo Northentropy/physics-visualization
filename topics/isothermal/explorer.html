@@ -1,0 +1,58 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #itBtns{grid-template-columns:1fr 1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#itPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#itPanel h3{margin:0 0 6px;font-size:17px}
+#itBtns{display:grid;grid-template-columns:repeat(4,max-content);gap:8px;margin:8px 0}
+#itTable{margin-top:10px;border-collapse:collapse;font-size:14px}
+#itTable td,#itTable th{border:1px solid var(--border-strong);padding:4px 12px;text-align:center}
+#itTable th{background:var(--surface1)}
+#itPiston{cursor:ew-resize;touch-action:none}
+</style>
+<h2 style="margin-top:0">试一试：拖活塞探究 p 与 V 的关系</h2>
+<p class="sub" style="margin-bottom:8px">拖动注射器的活塞（或用滑块）改变封闭空气柱的体积，实时看压强按 pV=C 变化、分子撞壁变密变疏、p-V 图上的点沿等温线移动、p-1/V 图上的点沿过原点直线移动。用“记录一组数据”把多组数据记下来，检验 p 与 V 的乘积是否不变。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"把活塞从空气柱长度 10 cm 缓慢拖到 5 cm（滑块或直接在图上拖动活塞）。",
+  "keep":"不要松手后再来回拖，一次压到位；观察过程中不看图，只看压强读数。",
+  "watch":"压强读数是否从 1.00×10⁵ Pa 变为约 2.00×10⁵ Pa；体积减半，压强是否恰好翻倍。"
+ },
+ {
+  "task":"分别在长度 10 cm、8 cm、5 cm 附近各按一次“记录一组数据”。",
+  "keep":"每次记录前只改体积，不改别的；记录后看表格最后一列。",
+  "watch":"三组数据的 pV 乘积是否都约等于 20×10⁵ Pa·mL；乘积不变正是玻意耳定律说的 C。"
+ },
+ {
+  "task":"把活塞从最左缓慢拖到最右，再拖回来，眼睛盯住左边 p-V 图中的红色动点。",
+  "keep":"只看 p-V 图，不看 p-1/V 图。",
+  "watch":"红点是否始终沿双曲线（等温线）移动，而不是沿直线移动；体积越小时点是否爬升越陡。"
+ },
+ {
+  "task":"再拖动一次活塞，这次盯住右边 p-1/V 图中的动点。",
+  "keep":"操作不变，只换观察对象。",
+  "watch":"点是否沿过原点的那条直线来回移动；对比两图，体会“双曲线猜想、直线检验”。"
+ },
+ {
+  "task":"把活塞压到最小长度 4 cm，观察针筒内的分子动画和撞壁闪点，再拉到 12 cm 对比。",
+  "keep":"只看分子数密度、箭头长短和右侧器壁的橙色撞壁闪点。",
+  "watch":"箭头长短是否不变（温度不变、平均动能不变）；4 cm 时分子是否更挤、撞壁闪点是否更多；想一想为什么体积不可能压到零。"
+ }
+]
+</script>
+<div id="itBtns"><button id="itRecord" data-tip="把当前体积、压强和乘积记入数据表，最多 8 组。">记录一组数据</button><button id="itClear" data-tip="清空数据表和图上的记录点。">清除记录</button><button data-itpreset="half" data-tip="一键把空气柱长度设为 5 cm（体积减半）。">压缩一半</button><button data-itpreset="full" data-tip="一键把空气柱长度设回 10 cm。">回到 10 cm</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="气体等温变化实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="封闭空气柱的长度；体积 V = l × S，横截面积 S 固定为 2 cm²。"><label><span>空气柱长度 l</span><output id="itOL">10.0 cm</output></label><input id="itL" type="range" min="4" max="12" step="0.1" value="10"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="itTableWrap" aria-live="polite"></div>
+<div id="itPanel" aria-live="polite"></div>
+<p class="note">教学模型：把注射器内空气柱视为质量不变、温度严格不变、横截面积均匀的气体，压强严格按 pV=C 计算；设长度 10 cm、体积 20 mL 时压强为 1.00×10⁵ Pa，故 C = 20×10⁵ Pa·mL（即 2.0×10⁶ Pa·mL）。分子数量、排布、箭头和撞壁闪点均为示意，不按真实比例；分子箭头长短不变表示温度不变、平均动能不变。p-V 图中的灰色虚线是“温度更高时的等温线”，仅按教材练习第 2 题的定性关系绘制，不代表具体温度数值。真实实验中压强很大或温度很低时反比规律会有偏差。</p>
+</section>

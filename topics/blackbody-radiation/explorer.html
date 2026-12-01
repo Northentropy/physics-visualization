@@ -1,0 +1,48 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：黑体辐射实验台</h2>
+<p class="sub" style="margin-bottom:8px">拖动温度滑块，观察黑体辐射曲线怎样随温度变化；可分别打开两条经典理论曲线，看它们各自“对一半”。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把温度从 1000 K 慢慢调到 4000 K。",
+  "keep": "两条经典理论曲线都保持关闭，只改变温度。",
+  "watch": "绿色峰值线是否向较短波长（图的左侧）移动；峰值波长读数是否约从 2.90 μm 变到 0.72 μm；相对总辐射功率是否约变为原来的 256 倍。"
+ },
+ {
+  "task": "把温度固定在 2500 K，打开“瑞利—金斯公式曲线”。",
+  "keep": "温度不变，只切换经典曲线显示。",
+  "watch": "紫色虚线在长波端是否与橙色实验曲线接近，而在短波端（图左）是否不断上冲、顶到图上沿被截断。"
+ },
+ {
+  "task": "保持 2500 K，关闭瑞利—金斯曲线，改开“维恩公式曲线”。",
+  "keep": "温度不变，只切换维恩公式显示。",
+  "watch": "绿色虚线在短波端是否与实验曲线几乎重合，而在长波端（图右）是否明显低于实验曲线。"
+ },
+ {
+  "task": "把温度调到约 5250 K，再对比 1500 K 时的读数。",
+  "keep": "两次都只改变温度。",
+  "watch": "峰值波长是否约为 0.55 μm（进入可见光范围）；相对总辐射功率读数是否约为 1500 K 时的 150 倍左右。"
+ },
+ {
+  "task": "把温度降回 1000 K，观察曲线形状。",
+  "keep": "经典曲线保持关闭。",
+  "watch": "峰值是否移到图的最右端附近（λmax≈2.90 μm，红外区），曲线是否明显偏“右”。"
+ }
+]
+</script>
+<div class="modebar" id="bbModes"><button data-bbmode="spectrum" class="on" data-tip="改变黑体温度，观察辐射曲线、峰值波长、总辐射功率和两条经典理论曲线。">黑体辐射曲线</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="黑体辐射实验台"><g id="xscene"></g></svg>
+<div class="controls" id="bbSpectrumControls">
+<div class="ctl" data-tip="黑体温度。温度升高时辐射最强处的波长变短，总辐射功率按 T 的四次方增长。"><label><span>黑体温度 T</span><output id="bbOT">3000 K</output></label><input id="bbT" type="range" min="1000" max="6000" step="50" value="3000"></div>
+<div class="ctl" data-tip="紫色虚线为瑞利—金斯公式：长波区与实验基本一致，短波紫外端发散。"><label><span>瑞利—金斯公式</span><output id="bbORJ">关闭</output></label><label style="justify-content:flex-start;gap:8px;color:var(--text)"><input id="bbRJ" type="checkbox" style="width:17px;height:17px;accent-color:var(--accent)">显示瑞利—金斯公式曲线</label></div>
+<div class="ctl" data-tip="绿色虚线为维恩公式：短波区与实验接近，长波区偏离较大。"><label><span>维恩公式</span><output id="bbOWien">关闭</output></label><label style="justify-content:flex-start;gap:8px;color:var(--text)"><input id="bbWien" type="checkbox" style="width:17px;height:17px;accent-color:var(--accent)">显示维恩公式曲线</label></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">横轴是线性波长（μm），向右为长波；纵轴为相对强度，当前曲线峰值归一为 1，只比较形状。维恩位移定律 λmax·T=b=2.898×10⁻³ m·K；总辐射功率按 P∝T⁴ 给出相对读数。紫外端在图左，经典瑞利—金斯曲线会冲出顶部、被图上沿截断来表示发散。</p>
+</section>

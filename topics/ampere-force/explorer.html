@@ -1,0 +1,63 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+.explorer [hidden]{display:none!important}
+</style>
+<h2 style="margin-top:0">试一试：安培力实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个探究：在 I—B 平面展开图中改变电流、磁场、导线长度和夹角，实时读安培力；再切到磁电式电流表，观察辐向磁场中线圈和指针怎样偏转。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“受力探究”中，设 B=1.00 T、l=0.20 m、θ=90°，把电流 I 从 1.0 A 调到 4.0 A。",
+  "keep": "磁场大小和方向、导线长度、夹角都不变，只改变电流大小。",
+  "watch": "F 是否从 0.20 N 增至 0.80 N；电流大小改变时，力的方向是否保持不变。"
+ },
+ {
+  "task": "把电流调回 2.0 A，再把导线长度 l 从 0.10 m 调到 0.40 m。",
+  "keep": "I、B、θ 和两者方向不变，只改变处在磁场中的直导线长度。",
+  "watch": "图中橙色导线变长时，F 是否按同一倍数从 0.20 N 增至 0.80 N。"
+ },
+ {
+  "task": "把 l 调回 0.20 m，把 B 从 0.50 T 调到 1.50 T，再切换一次磁场方向。",
+  "keep": "I、l、θ 和电流方向不变；先看大小，再只反向磁场。",
+  "watch": "B 增大时磁感线是否变密、F 是否正比增大；磁场反向后⊙/⊗是否互换。"
+ },
+ {
+  "task": "设 I=2.0 A、B=1.00 T、l=0.20 m，把 θ 依次调到 90°、60°、30°、0°。",
+  "keep": "I、B、l 都不变，只改变电流与磁场方向的夹角。",
+  "watch": "F 是否分别约等于 0.40 N、0.346 N、0.20 N、0 N；θ=0° 时是否明确显示不受力。"
+ },
+ {
+  "task": "先把电流方向和磁场方向都恢复正向，在 θ=90° 时记录力的方向，再只切换电流方向；随后把电流切回，再只切换磁场方向。",
+  "keep": "每次只反向一个因素，大小和其他方向不变。",
+  "watch": "只反向一个因素时 F 是否反向；用左手定则对照四指、掌心和拇指。"
+ },
+ {
+  "task": "切到“电流表原理”，把电流从 0 mA 慢慢调到 5 mA，再切换电流方向。",
+  "keep": "电表结构不变，只改变输入电流的大小或方向。",
+  "watch": "线圈和指针偏转角是否随电流增大；反向后是否向另一侧偏转；辐向磁场是否始终沿线圈平面。"
+ }
+]
+</script>
+<div class="modebar" id="afModes"><button data-afmode="wire" class="on" data-tip="探究直导线所受安培力的大小和方向。">受力探究</button><button data-afmode="meter" data-tip="观察磁电式电流表的辐向磁场、线圈、弹簧和指针。">电流表原理</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="安培力实验台"><g id="xscene"></g></svg>
+<div class="controls" id="wireControls">
+<div class="ctl" data-tip="电流大小。方向用右侧按钮单独切换。"><label><span>电流大小 I</span><output id="afOI">2.0 A</output></label><input id="afI" type="range" min="0" max="5" step="0.1" value="2"></div>
+<div class="ctl" data-tip="电流方向。正向沿橙色导线箭头；反向只改变方向，不改变大小。"><label><span>电流方向</span></label><div class="modebar" style="margin-top:4px"><button data-afcdir="1" class="on">正向</button><button data-afcdir="-1">反向</button></div></div>
+<div class="ctl" data-tip="匀强磁场的磁感应强度大小。磁感线越密表示 B 越大。"><label><span>磁感应强度 B</span><output id="afOB">1.00 T</output></label><input id="afB" type="range" min="0.2" max="2" step="0.05" value="1"></div>
+<div class="ctl" data-tip="磁场方向。正向沿青色箭头向右；反向只改变方向，不改变大小。"><label><span>磁场方向</span></label><div class="modebar" style="margin-top:4px"><button data-afbd="1" class="on">正向</button><button data-afbd="-1">反向</button></div></div>
+<div class="ctl" data-tip="处在磁场中的直导线长度，不是整个电路的导线总长。"><label><span>导线长度 l</span><output id="afOL">0.20 m</output></label><input id="afL" type="range" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+<div class="ctl" data-tip="θ 是正向电流方向与正向磁场方向的夹角。电流或磁场反向时，实际受力方向会跟着反转。"><label><span>I 与 B 的夹角 θ</span><output id="afOT">90°</output></label><input id="afT" type="range" min="0" max="180" step="1" value="90"></div>
+</div>
+<div class="controls" id="meterControls" hidden>
+<div class="ctl" data-tip="通入磁电式电流表的电流大小。真实表头允许通过的电流很弱，这里用 mA。"><label><span>表头电流</span><output id="afOMI">2.0 mA</output></label><input id="afMI" type="range" min="0" max="5" step="0.1" value="2"></div>
+<div class="ctl" data-tip="改变电流方向，线圈安培力矩和指针偏转方向都会反向。"><label><span>电流方向</span></label><div class="modebar" style="margin-top:4px"><button data-afmdir="1" class="on">正向接入</button><button data-afmdir="-1">反向接入</button></div></div>
+<div class="ctl" data-tip="回到零电流，观察指针回到零刻度。"><label><span>快速操作</span></label><button id="afMeterZero" type="button" style="margin-top:4px">断开电流归零</button></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">受力探究画面是 I—B 平面展开图：橙色是电流，青色是磁场，绿色⊙/⊗表示安培力垂直纸面向外或向里。默认正向磁场向右，θ 按正向电流相对正向磁场计算。力的大小按 F=I·l·B·sinθ 计算；符号大小只作相对显示，电流表受力箭头长度也只随电流作相对比较。电流表原理图为结构示意，偏转角用线性近似放大显示，不能作为真实电表校准数据。</p>
+<p class="note">例题（教材练习与应用第 3 题·电流天平）：线圈匝数为 n、水平边长为 l，通电流 I 平衡后使电流反向，需要在左盘增加质量为 m 的砝码才能再次平衡，则 B=mg/(2nIl)。代入 n=9、l=10.0 cm、I=0.10 A、m=8.78 g，得 B≈0.48 T——用天平“称出”磁感应强度。</p>
+</section>

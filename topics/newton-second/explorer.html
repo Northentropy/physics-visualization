@@ -1,0 +1,40 @@
+<section class="explorer card" aria-label="交互模拟器">
+<h2 style="margin-top:0">试一试：牛顿第二定律模拟器</h2>
+<p class="sub" style="margin-bottom:8px">这是一台按牛顿第二定律 a = F/m 直接计算的模拟器——用它来应用定律、建立直觉，而不是验证定律。两辆小车在光滑水平面上同时从静止出发，车头对齐，调节拉力和质量，看谁先到达终点。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把上车和下车的拉力都调为 8 N；上车质量调为 2 kg、下车质量调为 4 kg，然后同时开始。",
+  "keep": "两车拉力相同、都从静止出发且计时相同，只改变质量。",
+  "watch": "读数中 a₁、a₂是否约为 4 m/s² 和 2 m/s²；绿色速度箭头拉开差距的快慢，以及哪辆车先到终点。"
+ },
+ {
+  "task": "把两车质量都调为 2 kg；上车拉力调为 8 N、下车拉力调为 16 N，然后同时开始。",
+  "keep": "两车质量相同、出发状态相同，只改变拉力。",
+  "watch": "a₂是否为 a₁ 的 2 倍；相同时刻速度读数和到达终点的先后怎样反映这一倍数。"
+ },
+ {
+  "task": "上车设为 F₁=8 N、m₁=2 kg；下车设为 F₂=12 N、m₂=3 kg，然后同时开始。",
+  "keep": "出发状态、赛道和计时相同；两车的 F/m 都保持 4 m/s²。",
+  "watch": "虽然拉力和质量都不同，两车加速度读数是否相同、是否始终并驾齐驱。"
+ },
+ {
+  "task": "两车质量都保持 2 kg；上车拉力调为 0 N、下车拉力调为 8 N，然后同时开始。",
+  "keep": "两车质量、初始状态和赛道条件相同，只改变是否受拉力。",
+  "watch": "上车加速度是否为 0 并留在起点，下车是否持续加速；由此确认加速度由合力产生，而不是由“有没有运动”直接决定。"
+ }
+]
+</script>
+<div id="xp-race">
+<svg id="xsvg" viewBox="0 0 680 320" role="img" aria-label="两车对比模拟动画"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="上面小车受到的拉力。改变参数后两车会重新回到起点计时。"><label><span>上车拉力 F₁</span><output id="of1">8 N</output></label><input id="inF1" type="range" min="0" max="20" step="1" value="8"></div>
+<div class="ctl" data-tip="上面小车的质量。改变参数后两车会重新回到起点计时。"><label><span>上车质量 m₁</span><output id="om1">2 kg</output></label><input id="inM1" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+<div class="ctl" data-tip="下面小车受到的拉力。改变参数后两车会重新回到起点计时。"><label><span>下车拉力 F₂</span><output id="of2">8 N</output></label><input id="inF2" type="range" min="0" max="20" step="1" value="8"></div>
+<div class="ctl" data-tip="下面小车的质量。改变参数后两车会重新回到起点计时。"><label><span>下车质量 m₂</span><output id="om2">4 kg</output></label><input id="inM2" type="range" min="0.5" max="5" step="0.5" value="4"></div>
+<div class="ctl" data-tip="开始让两车同时从静止出发；重置让两车回到起点。"><label><span>模拟</span></label><div class="modebar" style="margin-top:4px"><button id="btnGo" class="on">▶ 开始</button><button id="btnReset">↺ 重置</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">光滑水平面、阻力忽略，车视为质点（这些都是简化）；画面为慢放。到达终点前，两车的快慢比例等于加速度之比；车到达终点后停下，速度归零并标注「已到终点」。红色箭头是拉力，从车头出发，长度与拉力大小成正比；绿色箭头是速度，长度与速度大小成正比。</p>
+</div>
+</section>

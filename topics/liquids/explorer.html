@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ .controls{grid-template-columns:1fr!important}
+ #lqBtns,#lqCombos{grid-template-columns:1fr!important}
+}
+.explorer>h2{line-height:1.3;margin-bottom:6px}.explorer>.sub{margin-top:0;line-height:1.65}
+#lqPanel{margin-top:12px;background:var(--sunk);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+#lqPanel h3{margin:0 0 6px;font-size:17px}
+#lqBtns,#lqCombos{display:grid;grid-template-columns:repeat(3,max-content);gap:8px;margin:8px 0}
+#lqBtns button.on,#lqCombos button.on{outline:2px solid var(--accent,#2563eb);font-weight:700}
+#lqCombos{margin-top:2px}
+</style>
+<h2 style="margin-top:0">试一试：细管中的液面升降，分子间距里的引力与斥力</h2>
+<p class="sub" style="margin-bottom:8px">“毛细现象”模式里，先选液体-固体组合，再拖动管内径：浸润组合管内液面上升、不浸润组合下降，管越细越明显；同时放大观察弯月面的弯曲方向。“表面层分子”模式里，拖动分子间距滑块，对照力-距离曲线看引力与斥力怎样随距离转换，理解表面层稀疏为什么导致收缩趋势。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task":"在毛细现象模式选“水-玻璃（浸润）”，把管内径从 4.0 mm 慢慢拖到 0.5 mm。",
+  "keep":"保持液体-固体组合不变，只动管内径。",
+  "watch":"管内液面相对于槽内水面升得越来越高；管越细，毛细现象越明显。"
+ },
+ {
+  "task":"把管内径固定在 1.0 mm 左右，依次点“水-玻璃（浸润）”和“水银-玻璃（不浸润）”。",
+  "keep":"管内径不变，只切换组合。",
+  "watch":"液柱方向翻转：浸润上升、不浸润下降；弯月面方向也跟着翻转：浸润向上弯（凹），不浸润向下弯（凸）。"
+ },
+ {
+  "task":"对比“水银-玻璃（不浸润）”和“水银-铅（浸润）”，液体同样是水银。",
+  "keep":"管内径不变，只看组合里的水银。",
+  "watch":"同一种液体，换了一种固体，毛细升降方向就不同——浸润与否由液体和固体两者共同决定。"
+ },
+ {
+  "task":"切到表面层分子模式，把分子间距从 0.85 r₀ 缓慢拖到 1.6 r₀，盯住右侧曲线上的圆点。",
+  "keep":"只动分子间距滑块，边看曲线边看两个分子之间的箭头。",
+  "watch":"小于 r₀ 时箭头互相推开（斥力），大于 r₀ 时箭头互相拉近（引力）——r₀ 是引力斥力的分界。"
+ },
+ {
+  "task":"把分子间距停在约 1.1 r₀（表面层情形），再停到约 0.9 r₀（内部情形），对比读数。",
+  "keep":"只比较这两个位置附近的状态读数。",
+  "watch":"1.1 r₀ 处显示“引力”、对应表面层稀疏情形——先有稀疏才有引力，引力使表面有收缩趋势，方向不能反。"
+ }
+]
+</script>
+<div id="lqBtns"><button data-lqmode="capillary" data-tip="调液体-固体组合和管内径，观察毛细升降和弯月面方向。">毛细现象</button><button data-lqmode="surface" data-tip="调分子间距，看引力与斥力转换，理解表面层收缩趋势。">表面层分子</button></div>
+<div id="lqCombos"><button data-lqcombo="waterGlass" data-tip="水浸润玻璃：管内液面上升，凹液面。">水-玻璃（浸润）</button><button data-lqcombo="mercuryGlass" data-tip="水银不浸润玻璃：管内液面下降，凸液面。">水银-玻璃（不浸润）</button><button data-lqcombo="mercuryLead" data-tip="教材例子：水银浸润铅——是否浸润取决于液体和固体两者。">水银-铅（浸润）</button></div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="液体毛细现象与表面层分子实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" id="lqDiaCtl" data-tip="细管的内径；教材实验结论：内径越小，毛细现象越明显。"><label><span>管内径</span><output id="lqOD">1.0 mm</output></label><input id="lqDia" type="range" min="0.5" max="4" step="0.1" value="1"></div>
+<div class="ctl" id="lqRCtl" data-tip="分子间距离 r 与平衡距离 r₀ 的比值；表面层分子稀疏，r 略大于 r₀。"><label><span>分子间距</span><output id="lqOR">1.10 r₀</output></label><input id="lqR" type="range" min="0.85" max="1.6" step="0.01" value="1.1"></div>
+</div>
+<div class="readout" id="readout"></div>
+<div id="lqPanel" aria-live="polite"></div>
+<p class="note">教学模型：毛细升降高度按“内径越小越明显”的定性比例绘制，不对应真实液体表面张力系数和接触角数值；弯月面只画弯曲方向（浸润凹、不浸润凸），不画精确接触角。水银-铅组合的升降方向按教材“水银浸润铅”给出，高度为示意。分子力-距离曲线为第一章分子作用力定性曲线的复用示意：r 略小于 r₀ 表现为斥力、略大于 r₀ 表现为引力，引力随距离继续增大先增后减；图中只画定性走向。两个模式都不展示真实分子尺寸的数值。</p>
+</section>

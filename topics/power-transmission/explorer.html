@@ -1,0 +1,57 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+@media(min-width:640px){.pt-actions{grid-column:span 2}}
+.pt-actions button{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style>
+<h2 style="margin-top:0">试一试：完整输电线模拟实验台</h2>
+<p class="sub" style="margin-bottom:8px">调节发电厂输送功率、升压后的输电电压和输电线总电阻，实时观察电流、线损、效率、线压降和降压变压器输入电压。升压匝数比随输电电压联动；降压匝数可自动整定到 220 V，也可锁定在教材设计题的 190:11，看负载增大时用户电压怎样下降。预设按钮可一键复现教材例题和设计题。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认的输送功率 100 kW、输电电压 4 kV、线阻 8 Ω，并选择“自动整定降压匝数”。",
+  "keep": "三个滑块和降压匝数模式都先保持默认。",
+  "watch": "电流是 25 A，线损是 5.00 kW，效率是 95.0%，降压变压器输入是 3.80 kV；升压比 1:16、降压比 190:11，正好是教材设计题。"
+ },
+ {
+  "task": "把输电电压从 4 kV 调到 1 kV。",
+  "keep": "保持输送功率 100 kW、线阻 8 Ω 不变。",
+  "watch": "电流变为 100 A，线损变为 80.0 kW，效率只剩 20.0%；输电电压变为原来的 1/4，电流增为 4 倍，线压降也增为 4 倍，线损增为 16 倍。"
+ },
+ {
+  "task": "把输电电压从 1 kV 调到 8 kV。",
+  "keep": "保持输送功率 100 kW、线阻 8 Ω 不变。",
+  "watch": "电流变为 12.5 A，线损变为 1.25 kW；与 4 kV 相比电压加倍，线损变为 1/4。"
+ },
+ {
+  "task": "把输电电压调回 4 kV，再把线阻从 8 Ω 调到 4 Ω。",
+  "keep": "保持输送功率 100 kW、输电电压 4 kV 不变。",
+  "watch": "电流仍是 25 A，但线损从 5.00 kW 减半为 2.50 kW；电阻减半只让损耗减半，不像电流那样有平方效果。"
+ },
+ {
+  "task": "点击“锁定降压匝数”，再把输送功率从 100 kW 调到 200 kW。",
+  "keep": "保持输电电压 4 kV、线阻 8 Ω 不变，降压变压器不再重新整定。",
+  "watch": "电流加倍为 50 A，线损变为 20.0 kW，线压降从 200 V 增为 400 V；用户电压从 220 V 降到约 208 V。"
+ },
+ {
+  "task": "依次点击“教材例题 1.1 kV”和“同题高压 11 kV”两个预设。",
+  "keep": "两次都保持预设给出的输送功率 200 kW、线阻 0.05 Ω，只改变输电电压。",
+  "watch": "电流约从 182 A 变为 18.2 A，线压降约从 9.09 V 变为 0.909 V，线损约从 1.65 kW 变为 16.5 W，正好是 1/100。"
+ }
+]
+</script>
+<div class="modebar" id="ptPresets"><button data-ptpreset="design" data-tip="教材练习第5题：100 kW、4 kV、8 Ω。">教材设计题 4 kV</button><button data-ptpreset="low" data-tip="教材练习第3题低压情形：200 kW、1.1 kV、0.05 Ω。">教材例题 1.1 kV</button><button data-ptpreset="high" data-tip="教材练习第3题高压情形：200 kW、11 kV、0.05 Ω。">同题高压 11 kV</button></div>
+<svg id="xsvg" style="touch-action:none" viewBox="0 0 680 430" role="img" aria-label="电能输送实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl pt-actions" data-tip="降压变压器匝数模式与动画控制。自动整定会按当前输入电压重新选择匝数；锁定降压匝数可观察负载变化引起的用户电压变化。"><label><span>匝数与动画</span></label><div class="modebar" style="margin-top:4px"><button data-ptratio="auto" class="on">自动整定降压匝数</button><button data-ptratio="lock">锁定降压匝数</button><button id="ptPlay">❚❚ 暂停</button><button id="ptReset">↺ 重置</button></div></div>
+<div class="ctl" data-tip="发电厂输出的输送功率 P。探究电压或电阻影响时要保持它不变；增大它也可模拟用户负载需求增大。"><label><span>输送功率 P</span><output id="ptOP">100 kW</output></label><input id="ptP" type="range" min="20" max="200" step="5" value="100"></div>
+<div class="ctl" data-tip="升压变压器输出、送入远距离输电线的电压 U2。P=UI 里的 U 就是这个输电电压，不是线压降。"><label><span>输电电压 U2</span><output id="ptOU">4 kV</output></label><input id="ptU" type="range" min="1" max="20" step="0.1" value="4"></div>
+<div class="ctl" data-tip="两条输电导线的总电阻 r。教材把它集中画为一个电阻。"><label><span>输电线总电阻 r</span><output id="ptOR">8 Ω</output></label><input id="ptR" type="range" min="0.05" max="20" step="0.05" value="8"></div>
+<div class="ctl" data-tip="发电机输出电压。教材设计题取 250 V，本实验台保持它不变，只改变升压后的输电电压。"><label><span>发电机电压</span><output>250 V</output></label><input type="range" min="250" max="250" step="1" value="250" disabled></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">教学模型：电压、电流按交流有效值处理；采用教材简化的集中电阻模型，P=UI 中的 U 是升压后的输电电压，输电线电压损失 ΔU=Ir，功率损失 P损=I²r，效率 η=(P−P损)/P。升降压变压器按理想变压器处理。自动整定模式下，降压匝数比按当前降压输入电压重新选择，使用户侧输出保持 220 V；锁定降压匝数模式固定使用教材设计题的 190:11，用户电压会随负载和线压降变化。输电线中的圆点表示能量输送的参考方向，不是直流电流方向；运动快慢按同一参考电流 25 A 与电流大小成比例。圆点是简化画法，不表示单个电子从发电厂流到用户。</p>
+</section>

@@ -1,0 +1,30 @@
+<section class="explorer card" aria-label="多用电表交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：多用电表操作台</h2>
+<p class="sub" style="margin-bottom:8px">这不是只看动画：先机械调零，再选挡、接表笔、必要时欧姆调零。指针位置按右侧电路实时计算，错误操作会给出后果。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {"task":"机械调零后，选直流电压 10 V 挡，用红接 P、黑接 Q 的并联方式测小灯泡电压","keep":"保持小灯泡正常供电，不改变电源和灯泡参数","watch":"指针是否指在直流刻度 15 附近，读数换算后是否为约 3.0 V"},
+ {"task":"换成测电流：选直流电流 500 mA 挡，断开电路并把电表串联进去","keep":"保持小灯泡电路和电流方向不变，让电流从红表笔流入","watch":"读数是否约 0.25 A；若把电流挡并联到灯两端会出现什么警告"},
+ {"task":"更换保险丝后继续：测 47 Ω 定值电阻，选 Ω×10，先短接表笔并欧姆调零，再接电阻两端","keep":"保持外部电源断开，不换倍率","watch":"欧姆刻度是否约 4.7，乘倍率后是否约 47 Ω，指针是否靠近中间区域"},
+ {"task":"不换倍率直接再测一次；然后换挡到 Ω×100 不重新调零也测一次，最后重新短接调零再测","keep":"同一个 47 Ω 电阻、同一个实验台","watch":"未调零时读数偏差有多大，重新调零后是否回到约 47 Ω"},
+ {"task":"测二极管：先黑接阳极红接阴极，再交换表笔测反向","keep":"保持同一欧姆挡，并完成欧姆调零","watch":"正向电阻较小、反向电阻很大；注意黑表笔在欧姆挡接内部电源正极一侧"},
+ {"task":"演示收尾规范：把选择开关打到 OFF；再看如果把电阻保持带电就用欧姆挡测会出现什么后果","keep":"不要再改变其他接线","watch":"状态提示为什么认为带电测电阻危险，以及为什么用完要复位"}
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 520" role="img" aria-label="多用电表与被测电路"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="先选要测的对象。测电压和测电流使用同一个 3.0 V 小灯泡电路。"><label><span>测量对象</span></label><div class="modebar" id="mmTargets" style="margin-top:4px;flex-wrap:wrap"><button data-mmtarget="voltage" class="on">小灯泡电压</button><button data-mmtarget="current">小灯泡电流</button><button data-mmtarget="resistor">47Ω 电阻</button><button data-mmtarget="diode">二极管</button></div></div>
+<div class="ctl" data-tip="相当于旋转选择开关。换挡会改变表内电路；欧姆挡换挡后需要重新调零。"><label><span>选择开关</span><output id="mmRangeOut">OFF</output></label><div class="modebar" id="mmRanges" style="margin-top:4px;flex-wrap:wrap"><button data-mmrange="off" class="on">OFF</button><button data-mmrange="dcv2.5">DCV 2.5</button><button data-mmrange="dcv10">DCV 10</button><button data-mmrange="dcv50">DCV 50</button><button data-mmrange="dca50m">DCA 50mA</button><button data-mmrange="dca500m">DCA 500mA</button><button data-mmrange="ohm1">Ω×1</button><button data-mmrange="ohm10">Ω×10</button><button data-mmrange="ohm100">Ω×100</button><button data-mmrange="acv500">ACV 500</button></div></div>
+<div class="ctl" data-tip="使用前调节指针定位螺丝，使指针指到左侧零刻度。"><label><span>使用前</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="mmMechZero" type="button">机械调零</button><button id="mmReset" type="button">全部复位</button><button id="mmFuse" type="button">更换保险丝</button></div></div>
+<div class="ctl" data-tip="表笔接法由测量对象决定。红色是正表笔，黑色是负表笔；欧姆挡时黑表笔连接内部电源正极一侧、红表笔连接负极一侧。"><label><span>表笔操作</span></label><div class="modebar" style="margin-top:4px;flex-wrap:wrap"><button id="mmConnectGood" type="button">接入</button><button id="mmConnectBad" type="button">错误接法</button><button id="mmShort" type="button">短接表笔</button><button id="mmOhmZero" type="button">欧姆调零</button><button id="mmUnplug" type="button">拔下表笔</button></div></div>
+<div class="ctl" data-tip="只有测电阻对象时用到。带电时用欧姆挡测电阻是错误操作。"><label><span>电阻外部电源</span><output id="mmPowerOut">接通</output></label><div class="modebar" style="margin-top:4px"><button id="mmPower" type="button">断开外部电源</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">左黑右红是表笔插孔；欧姆刻度红色、反向且不均匀，直流刻度蓝色、均匀。模拟电路：电源 3.0 V，小灯泡 12 Ω，定值电阻 47 Ω；电流表内阻取 0.10 Ω。欧姆挡中值刻度为 15，换挡会改变内部等效电阻。未调零偏差采用教学化固定偏移模型（0.08 满偏），只用于演示趋势；其余指针读数和警告按这些数值实时计算。</p>
+</section>

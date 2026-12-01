@@ -1,0 +1,56 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+.explorer .controls{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.explorer .modebar{display:flex}
+.explorer .modebar button{font-size:12px;padding:4px 7px;white-space:nowrap}
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：受迫振动与共振实验台</h2>
+<p class="sub" style="margin-bottom:8px">左侧是受周期性驱动的弹簧振子，右侧是它的共振曲线。调驱动力频率和阻尼大小，观察稳定后的振幅；点“扫频”让频率从低到高缓慢扫过固有频率。振子的固有频率固定为 1 Hz。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "保持默认驱动力频率 0.7 Hz、阻尼 8%，观察左侧振子和右侧绿色点的位置。",
+  "keep": "不要点扫频，也不要动两个滑块。",
+  "watch": "读数中的“稳定振动频率”是否始终等于 0.7 Hz；振子振动频率是否跟驱动端一致，而不是等于固有频率 1 Hz。"
+ },
+ {
+  "task": "点预设按钮 f=1 Hz，直接观察稳定状态画面和读数。",
+  "keep": "阻尼保持 8%，不要扫频。",
+  "watch": "绿色点是否落在 f₀ 竖线上；振幅读数和左侧振动范围是否明显大于 f=0.7 Hz 时。"
+ },
+ {
+  "task": "阻尼保持 8%，点一次“扫频”，完整看频率从 0.25 Hz 增加到 1.8 Hz。",
+  "keep": "扫频过程中不要再拖动频率滑块。",
+  "watch": "左侧振幅是否先增大后减小；右侧扫频记录的最大值是否出现在约 1 Hz。"
+ },
+ {
+  "task": "把阻尼调为 3%，重新扫频；结束后把扫频峰值和峰形与默认情况比较。",
+  "keep": "扫频范围不变，振子固有频率仍为 1 Hz。",
+  "watch": "共振峰是否更高、更尖；峰顶对应频率是否仍在约 1 Hz。"
+ },
+ {
+  "task": "把阻尼调为 12%，重新扫频。",
+  "keep": "扫频范围不变，振子固有频率仍为 1 Hz。",
+  "watch": "共振峰是否明显变低、变宽；峰顶是否仍接近 f驱=f固（轻阻尼精确峰位可略低于 f₀）。"
+ },
+ {
+  "task": "依次点 f=0.5 Hz、f=1 Hz、f=1.5 Hz 三个预设，直接读“相对振幅”；画面已按稳定状态显示。",
+  "keep": "任选一个阻尼保持不变。",
+  "watch": "三个频率中是否总是 f=1 Hz 附近最大；0.5 Hz 和 1.5 Hz 是否仍有较小而不是为零的响应，且 0.5 Hz 的位移响应大于 1.5 Hz。"
+ }
+]
+</script>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="受迫振动与共振实验台"><g id="xscene"></g></svg>
+<div class="controls">
+<div class="ctl" data-tip="周期性驱动力的频率。振子固有频率固定为 1 Hz。手动拖动会停止正在进行的扫频。"><label><span>驱动力频率 f驱</span><output id="ofreq">0.7 Hz</output></label><input id="inFreq" type="range" min="0.25" max="1.8" step="0.01" value="0.7"></div>
+<div class="ctl" data-tip="理想黏性阻尼模型中的阻尼比 ζ 的百分数。范围限制在轻阻尼 3%–12%；数值越小，共振峰越高越尖。改变后扫频记录会清空。"><label><span>阻尼比 ζ</span><output id="ozeta">8%</output></label><input id="inZeta" type="range" min="3" max="12" step="1" value="8"></div>
+<div class="ctl" data-tip="快速把驱动力频率设为三个代表值：低于、等于、高于固有频率。"><label><span>频率预设</span></label><div class="modebar" style="margin-top:4px"><button data-fvf="0.5">f=0.5 Hz</button><button data-fvf="1">f=1 Hz</button><button data-fvf="1.5">f=1.5 Hz</button></div></div>
+<div class="ctl" data-tip="扫频会用 12 秒把驱动力频率从 0.25 Hz 缓慢增加到 1.8 Hz，并记录理想稳态位移响应曲线上的点。"><label><span>观察与扫频</span></label><div class="modebar" style="margin-top:4px"><button id="xplay" class="on">❚❚ 暂停</button><button id="xreset">↺ 重置</button><button id="xsweep">▶ 扫频</button></div></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">实验台直接显示稳定后的受迫振动：稳定频率等于驱动力频率。电动机和传动杆只示意周期性驱动力的作用位置，不把驱动端位移作为曲线计算输入。振幅按恒力幅简谐驱动力下黏性阻尼振子的稳态位移响应计算，A(r)∝1/√((1−r²)²+(r/Q)²)，其中 r=f驱/f₀、Q=1/(2ζ)；阻尼百分比就是这个理想模型的阻尼比 ζ。为留在中学“f驱=f固时共振”的轻阻尼适用范围，阻尼限制在 3%–12%；这一范围内精确峰位最多比 f₀ 低约 1.5%，扫频读数仍表现为约 1 Hz。“相对振幅”以阻尼 3% 时的模型峰值为 1。扫频动画把真实实验中逐点等待稳定的过程压缩到 12 秒，因此记录点应理解为每个频率稳定后的结果。</p>
+</section>

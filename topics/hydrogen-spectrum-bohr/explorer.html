@@ -1,0 +1,53 @@
+<section class="explorer card" aria-label="交互实验台">
+<style>
+@media(max-width:480px){
+ .walk svg text.ts{font-size:15px}.walk svg text.tm{font-size:16px}.walk svg text.th{font-size:17px}.walk svg text.tiny{font-size:14px}
+ #xsvg text.ts{font-size:15px}#xsvg text.tm{font-size:16px}#xsvg text.th{font-size:17px}#xsvg text.tiny{font-size:14px}
+}
+</style>
+<h2 style="margin-top:0">试一试：氢原子能级跃迁实验台</h2>
+<p class="sub" style="margin-bottom:8px">选择跃迁的上下能级和方向，看电子怎样跃迁、放出或吸收的光子能量 hν、波长 λ 和所属谱线系。能级按 E<sub>n</sub>=−13.6/n² eV 计算（教材图4.4-6 的定量延伸）。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "把跃迁能级选为 3→2，方向保持“放出光子”，看一次跃迁。",
+  "keep": "只选这一次跃迁，方向不变。",
+  "watch": "放出光子的能量是否约 1.89 eV、波长约 656 nm（红光），电子是否从 n=3 跳到 n=2。"
+ },
+ {
+  "task": "依次试 4→2、5→2、6→2 的跃迁。",
+  "keep": "方向都保持“放出光子”。",
+  "watch": "波长是否约为 486 nm、434 nm、410 nm，颜色是否从青变蓝紫——它们同属巴耳末系。"
+ },
+ {
+  "task": "保持 3→2，把方向改成“吸收光子”。",
+  "keep": "能级不变，只换方向。",
+  "watch": "需要吸收的光子能量是否仍是约 1.89 eV，跃迁箭头是否改为向上。"
+ },
+ {
+  "task": "选择 6→1 的跃迁并放出光子。",
+  "keep": "方向保持放出。",
+  "watch": "光子能量是否约 13.2 eV、波长约 94 nm，落在紫外区，属于赖曼系而不是可见光。"
+ },
+ {
+  "task": "对比 4→3 和 3→2 两个跃迁的波长。",
+  "keep": "每次只改一个跃迁。",
+  "watch": "4→3 的波长是否远大于 3→2——能级越靠近顶部（n 越大），相邻能级间隔越小，光子能量越小、波长越长。"
+ },
+ {
+  "task": "把能级选到 2→1 放出光子，看波长是否进入紫外区。",
+  "keep": "方向保持放出。",
+  "watch": "波长是否约 122 nm（紫外），说明巴耳末系只是氢光谱在可见区的一部分。"
+ }
+]
+</script>
+<div class="controls">
+<div class="ctl" data-tip="选择跃迁前（高能级）的量子数 n。"><label><span>高能级 n<sub>高</sub></span><output id="hxOHi">3</output></label><select id="hxHi" style="width:100%"><option value="2">n = 2</option><option value="3" selected>n = 3</option><option value="4">n = 4</option><option value="5">n = 5</option><option value="6">n = 6</option></select></div>
+<div class="ctl" data-tip="选择跃迁后（低能级）的量子数 m，必须小于 n 高。"><label><span>低能级 n<sub>低</sub></span><output id="hxOLo">2</output></label><select id="hxLo" style="width:100%"><option value="1">n = 1</option><option value="2" selected>n = 2</option><option value="3">n = 3</option><option value="4">n = 4</option><option value="5">n = 5</option></select></div>
+<div class="ctl" data-tip="高能级向低能级跃迁放出光子；低能级向高能级跃迁需要吸收同样能量的光子。"><label><span>跃迁方向</span><output id="hxODir">放出光子</output></label><select id="hxDir" style="width:100%"><option value="emission" selected>放出光子</option><option value="absorption">吸收光子</option></select></div>
+<button id="hxFire" type="button" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--accent);color:#fff;font-weight:700;cursor:pointer">触发一次跃迁</button>
+</div>
+<svg id="xsvg" viewBox="0 0 680 430" role="img" aria-label="氢原子能级跃迁实验台"><g id="xscene"></g></svg>
+<div class="readout" id="readout"></div>
+<p class="note">说明：能级图按 En=−13.6/n² eV 计算，n=1～6；谱线波长由 ΔE=hc/λ 换算，巴耳末系（低能级 n=2）的波长与教材巴耳末公式结果一致。不同低能级对应不同谱线系：n=1 赖曼系（紫外）、n=2 巴耳末系（可见光）、n=3 帕邢系（红外）、n=4 布喇开系（红外）、n=5 普方系（红外）。</p>
+</section>

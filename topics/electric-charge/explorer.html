@@ -1,0 +1,52 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：静电感应实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个玩法：亲手操作静电感应——移近、分开、接地、移开，比较不同顺序的不同结果；再用验电器对比“靠近”和“接触”两种检测方式。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“静电感应”中，把 C 的电荷调为 +4、距离拉到 0（最近），保持 A、B 接触、不接地；稳定后只把距离拉到最大。",
+  "keep": "A、B 保持接触，全程不按接地。",
+  "watch": "C 靠近时 A 端和 B 端各出现什么符号、两片金属箔是否张开；C 拉远后符号和箔片是否恢复原样。"
+ },
+ {
+  "task": "重新让 C（+4）靠到最近，先点“分开 A、B”，再把距离拉到最大移开 C。",
+  "keep": "分开之前 C 一直停在最近处不动。",
+  "watch": "移开 C 之后 A、B 上的电荷符号是否消失；两片金属箔是否仍然张开。"
+ },
+ {
+  "task": "接着上一张卡的结果，点“并拢 A、B”。",
+  "keep": "C 保持在最远位置，不接地。",
+  "watch": "A、B 上的正负电荷是否重新中和、箔片是否闭合；想想为什么。"
+ },
+ {
+  "task": "并拢状态下让 C（+4）靠到最近，点“接地”，等箔片张角和读数稳定后再点“断开接地”，最后把 C 拉到最远。",
+  "keep": "顺序不能变：先接地，再断开，最后才移开 C。",
+  "watch": "接地时 B 端的正电荷去哪了；移开 C 后导体整体带什么电、箔片是否保持张开；和第 2 张卡的结果对比。"
+ },
+ {
+  "task": "切到“验电器检测”，带电体电荷调为 +5，分别试两种方式：点“靠近”再“移开”；点“接触”再“移开”。",
+  "keep": "两次用同样的电荷量和同一带电体。",
+  "watch": "“靠近”方式移开后箔片是否闭合；“接触”方式移开后箔片为什么仍然张开；把电荷量调到 +1 对比张角大小。"
+ }
+]
+</script>
+<div class="modebar" id="xecModes"><button data-xecmode="induct" class="on" data-tip="操作带电体 C、导体 A B 和接地线，探索感应起电。">静电感应</button><button data-xecmode="scope" data-tip="用验电器检测带电体，对比靠近和接触两种方式。">验电器检测</button></div>
+<svg id="xsvg" viewBox="0 0 680 380" role="img" aria-label="静电感应实验动画"><g id="xscene"></g></svg>
+<div id="xec-induct">
+<div class="controls">
+<div class="ctl" data-tip="带电体 C 所带的电荷。正数带正电，负数带负电，0 表示不带电。数值只表示相对多少。"><label><span>C 的电荷</span><output id="xoC">+4</output></label><input id="xqC" type="range" min="-6" max="6" step="1" value="4"></div>
+<div class="ctl" data-tip="C 与导体 A 的距离。0 是最近（不接触），拉到 6 相当于把 C 移开到很远。"><label><span>C 的距离</span><output id="xoD">最近</output></label><input id="xqD" type="range" min="0" max="6" step="1" value="6"></div>
+<div class="ctl" data-tip="分开或并拢两个导体。分开后，电荷就被困在各自一半上，不能再互相流动。"><label><span>导体 A、B</span></label><div class="modebar" style="margin-top:4px"><button id="xbJoin" class="on">并拢（接触）</button><button id="xbSplit">分开</button></div></div>
+<div class="ctl" data-tip="接地线连在导体 B 一端。接地时导体与大地之间可以交换电子。"><label><span>接地</span></label><div class="modebar" style="margin-top:4px"><button id="xbGndOn">接地</button><button id="xbGndOff" class="on">断开</button></div></div>
+</div>
+</div>
+<div id="xec-scope" hidden>
+<div class="controls">
+<div class="ctl" data-tip="带电体所带的电荷。正数带正电，负数带负电。数值只表示相对多少。"><label><span>带电体电荷</span><output id="xoS">+5</output></label><input id="xqS" type="range" min="-6" max="6" step="1" value="5"></div>
+<div class="ctl" data-tip="带电体相对验电器的操作：靠近不接触、接触、或移开。"><label><span>操作</span></label><div class="modebar" style="margin-top:4px"><button id="xsNear">靠近</button><button id="xsTouch">接触</button><button id="xsAway" class="on">移开</button></div></div>
+<div class="ctl" data-tip="用手摸一下验电器顶端，把上面的电荷放掉，回到不带电状态。"><label><span>复位</span></label><div class="modebar" style="margin-top:4px"><button id="xsReset">手摸放电</button></div></div>
+</div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note">画面是示意：正负号的数量只表示相对多少，不对应真实个数；金属内部实际只有自由电子移动，正离子不移动。实验台的电荷读数用相对等级表示，单位不是库仑。把“C 的距离”拉到最大相当于把带电体移开到很远。</p>
+</section>

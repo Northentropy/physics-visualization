@@ -1,0 +1,51 @@
+<section class="explorer card" aria-label="交互实验台">
+<h2 style="margin-top:0">试一试：交互实验台</h2>
+<p class="sub" style="margin-bottom:8px">两个玩法：用环绕运动的半径和周期反推中心天体质量；改变天体质量和半径，看表面重力加速度。</p>
+<script type="application/json" data-guided-tasks>
+[
+ {
+  "task": "在“称量中心天体”中点击“地球绕太阳”；保持 log₁₀(半径 r) 不动，把 log₁₀(周期 T) 增加 0.30（约相当于 T 变为 2 倍），再调回。",
+  "keep": "轨道半径 r 不变，只改变周期 T。",
+  "watch": "算出的中心天体质量怎样反向变化；T 变为 2 倍时，M 约变为原来的 1/4。"
+ },
+ {
+  "task": "重新点击“地球绕太阳”；保持 log₁₀(周期 T) 不动，把 log₁₀(半径 r) 增加 0.30（约相当于 r 变为 2 倍），再调回。",
+  "keep": "周期 T 不变，只改变轨道半径 r。",
+  "watch": "中心天体质量怎样随 r 增大而迅速增大；r 变为 2 倍时，M 是否约变为原来的 8 倍。"
+ },
+ {
+  "task": "依次点击“教材卫星”“月球绕地球”“地球绕太阳”，每次记录 r、T 和反推出的中心天体质量，再比较“相当于地球”“相当于太阳”。",
+  "keep": "计算方法不变：都用 M=4π²r³/(GT²)，都只改变观测对象。",
+  "watch": "为什么同一公式既能称地球又能称太阳；注意被约去的是环绕天体自己的质量，不是中心天体质量。"
+ },
+ {
+  "task": "切到“表面重力”，点击“地球”；保持半径倍数为 1 不变，把 log₁₀(质量倍数) 依次调为 -1、0、1。",
+  "keep": "天体半径不变，只改变天体质量。",
+  "watch": "质量倍数变为 0.1、1、10 时，g 是否也按同样倍数变化；红色重力箭头和“举重能力”怎样变。"
+ },
+ {
+  "task": "点击“地球”重置；保持质量倍数为 1 不变，把 log₁₀(半径倍数) 依次调为 -1、0、1。",
+  "keep": "天体质量不变，只改变天体半径。",
+  "watch": "半径倍数变为 0.1、1、10 时，g 是否约变为 100、1、0.01 倍；体会半径影响是平方反比，不是正比。"
+ }
+]
+</script>
+<div class="modebar" id="gmodes"><button data-mode="orbit" class="on" data-tip="输入环绕轨道半径 r 和周期 T，用万有引力公式反推中心天体质量。">称量中心天体</button><button data-mode="gravity" data-tip="改变天体相对地球的质量和半径，观察表面重力加速度变化。">表面重力</button></div>
+<svg id="xsvg" viewBox="0 0 680 330" role="img" aria-label="万有引力实验台"><g id="xscene"></g></svg>
+<div id="xp-orbit">
+<div class="modebar" id="gpreset" style="margin-top:0"><button data-p="sat" data-tip="教材练习数据：人造地球卫星 r=6.8×10³ km，T=5.6×10³ s。">教材卫星</button><button data-p="earthsun" class="on" data-tip="日地平均距离约 1.5×10¹¹ m，周期取 1 年。">地球绕太阳</button><button data-p="moon" data-tip="月球绕地球：轨道半径约 3.8×10⁸ m，周期约 27.3 天。">月球绕地球</button></div>
+<div class="controls">
+<div class="ctl" data-tip="滑杆调节的是 10 的指数：log₁₀r。这样同一个滑杆既能调近地卫星，也能调行星轨道。"><label><span>log₁₀(半径 r / m)</span><output id="oLogR">11.18</output></label><input id="inLogR" type="range" min="6" max="12" step="0.0001" value="11.1761"></div>
+<div class="ctl" data-tip="滑杆调节的是 10 的指数：log₁₀T。周期必须使用秒参与计算。"><label><span>log₁₀(周期 T / s)</span><output id="oLogT">7.50</output></label><input id="inLogT" type="range" min="3" max="8.5" step="0.0001" value="7.4988"></div>
+</div>
+</div>
+<div id="xp-gravity" hidden>
+<div class="controls">
+<div class="ctl" data-tip="天体质量相对于地球的倍数。滑杆调节 log₁₀(M/M地)，0 表示和地球相同。"><label><span>log₁₀(质量倍数)</span><output id="oLogM">0.00</output></label><input id="inLogM" type="range" min="-2" max="2" step="0.01" value="0"></div>
+<div class="ctl" data-tip="天体半径相对于地球的倍数。滑杆调节 log₁₀(R/R地)，0 表示和地球相同。"><label><span>log₁₀(半径倍数)</span><output id="oLogRad">0.00</output></label><input id="inLogRad" type="range" min="-1" max="1" step="0.01" value="0"></div>
+</div>
+<div class="modebar" id="gpreset2"><button data-g="moon" data-tip="月球质量约 0.0122 倍地球，半径约 0.267 倍地球。">月球</button><button data-g="earth" class="on" data-tip="质量、半径都取地球的 1 倍。">地球</button><button data-g="jupiter" data-tip="木星质量约 318 倍地球，半径约 11.2 倍地球；这里只按均匀球体表面重力公式估算。">木星</button></div>
+</div>
+<div class="readout" id="readout"></div>
+<p class="note" id="gnote">轨道画面为示意；轨道半径在画面中按对数压缩，不按真实长度比例。计算采用圆轨道近似。</p>
+</section>
